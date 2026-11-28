@@ -114,6 +114,8 @@ body.touch #touch{display:block}
 <script src="/assets/js/config-sheets.js"></script>
 <script src="musica.js"></script>
 <script src="dados.js"></script>
+<script src="../personagens.js"></script>
+<script src="personagens-dados.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -168,6 +170,7 @@ function caderno(back){
 $('bCad').onclick=()=>{audio();if(state==='play')caderno()};
 /* ---------------- cenas ---------------- */
 const IMG={},SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp'};
+D.CENAS.forEach(c=>{SRC['bg_'+c.id]='img/bg-'+c.id+'.webp'});
 const SH={det:{w:269,h:232,s:.47}};
 const K={left:0,right:0,jump:0,down:0,lamp:0,act:0};
 const P={x:90,y:G,vx:0,vy:0,face:1,ground:true,jumps:2,inv:0,an:0,land:0,hurt:0,hid:false,coy:0,jbuf:0};
@@ -180,7 +183,7 @@ function startScene(i){
   if(h.t==='patrol')SC.jd={x:900,dir:-1,wait:0,alert:0};
   if(h.t==='walker')SC.ws=Array.from({length:h.n},(_,k)=>({x:k?SC.W-600:700,dir:k?-1:1}));
   if(h.t==='wave')SC.wv={t:3,ph:'calm',lv:0};
-  Object.assign(P,{x:90,y:G,vx:0,vy:0,hid:false,inv:0,jumps:2});camX=0;fe=3;sceneHits=0;PART=[];
+  if(window.Pers)Pers.enter(SC,G);Object.assign(P,{x:90,y:G,vx:0,vy:0,hid:false,inv:0,jumps:2});camX=0;fe=3;sceneHits=0;PART=[];
   state='dialog';$('hud').classList.remove('hidden');ovClose();hudUp();
   speak([['narr',SC.intro]]).then(()=>{state='play'});
 }
@@ -220,7 +223,12 @@ function updHaz(dt){const h=SC.haz,px=P.x,pc=P.y-45;
 /* ---------------- desenho ---------------- */
 function hatch(x,y,w,h,gap,col,a){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.strokeStyle=col;ctx.globalAlpha=a||.25;ctx.lineWidth=1;ctx.beginPath();for(let i=-h;i<w;i+=gap){ctx.moveTo(x+i,y+h);ctx.lineTo(x+i+h,y)}ctx.stroke();ctx.restore()}
 function sky(c1,c2){const g=ctx.createLinearGradient(0,0,0,G);g.addColorStop(0,c1);g.addColorStop(1,c2);ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}
-function drawBG(){const t=SC.tema,cx=camX;
+/* Cenário com arte própria: se existir img/bg-<cena>.webp (altura 540, largura >= 960; piso em y≈470), ele substitui o desenho em código. */
+function drawBG(){const im=IMG['bg_'+SC.id];
+  if(!im)return drawBGproc();
+  const k=CH/im.height,w=Math.max(CW,im.width*k),off=SC.W>CW?(w-CW)*camX/(SC.W-CW):0;
+  ctx.drawImage(im,-off,0,w,CH)}
+function drawBGproc(){const t=SC.tema,cx=camX;
   if(t==='escritorio'){sky('#1a0f08','#3a2410');
     for(let k=-1;k<5;k++){const x=k*520-((cx*.5)%520)+60;ctx.fillStyle='#0d0803';ctx.fillRect(x,70,130,200);ctx.fillStyle='#1b2338';ctx.fillRect(x+8,78,114,184);ctx.fillStyle='#f0e6c4';ctx.beginPath();ctx.arc(x+84,120,16,0,7);ctx.fill();ctx.fillStyle='#0d0803';ctx.fillRect(x+63,78,4,184);ctx.fillRect(x+8,168,114,4)}
     for(let k=0;k<16;k++){const x=k*210-((cx*.9)%210)-40;ctx.fillStyle='#24160a';ctx.fillRect(x,G-290,150,290);ctx.strokeStyle=SEP.b;ctx.lineWidth=2;for(let r=0;r<5;r++){ctx.strokeRect(x,G-290+r*58,150,3);for(let b=0;b<9;b++){ctx.fillStyle=['#5a2a1a','#2a3a4a','#4a4a2a','#6a4a2a','#3a2a3a'][Math.floor(rnd(k*50+r*9+b)*5)];const bh=34+rnd(b+r*7+k)*18;ctx.fillRect(x+6+b*16,G-290+r*58+52-bh,12,bh)}}}}
@@ -259,7 +267,7 @@ function drawPlayer(){let f=5;const run=Math.abs(P.vx)>25,fem=S.gen==='f'&&IMG.d
   const al=P.hid?.35:(P.inv>0&&Math.sin(T*30)>0?.35:1),im=fem?IMG.detF:IMG.det;
   if(im){const sh=SH.det,s=sh.s,w=sh.w*s,h=sh.h*s;ctx.save();ctx.globalAlpha=al;ctx.translate(P.x,P.y+3);if(P.face<0)ctx.scale(-1,1);ctx.drawImage(im,f*sh.w,0,sh.w,sh.h,-w/2,-h,w,h);ctx.restore()}
   else{ctx.save();ctx.globalAlpha=al;drawFig(P.x,P.y,P.face,'#6a4a2a',true);ctx.restore()}}
-function drawGhosts(){if(SC.haz.t!=='ghost')return;for(const g of SC.g){ctx.save();ctx.globalAlpha=.55+Math.sin(T*3+g.ph)*.15;const gr=ctx.createRadialGradient(g.cx,g.cy,2,g.cx,g.cy,34);gr.addColorStop(0,'rgba(190,210,255,.9)');gr.addColorStop(1,'rgba(190,210,255,0)');ctx.fillStyle=gr;ctx.fillRect(g.cx-36,g.cy-36,72,72);ctx.fillStyle='#dfe8ff';ctx.beginPath();ctx.arc(g.cx,g.cy-4,13,0,7);ctx.fill();ctx.fillRect(g.cx-13,g.cy-4,26,22);ctx.fillStyle='#1a2338';ctx.fillRect(g.cx-7,g.cy-6,4,4);ctx.fillRect(g.cx+3,g.cy-6,4,4);ctx.restore()}}
+function drawGhosts(){if(SC.haz.t!=='ghost')return;for(const g of SC.g){if(g.cx==null)continue;ctx.save();ctx.globalAlpha=.55+Math.sin(T*3+g.ph)*.15;const gr=ctx.createRadialGradient(g.cx,g.cy,2,g.cx,g.cy,34);gr.addColorStop(0,'rgba(190,210,255,.9)');gr.addColorStop(1,'rgba(190,210,255,0)');ctx.fillStyle=gr;ctx.fillRect(g.cx-36,g.cy-36,72,72);ctx.fillStyle='#dfe8ff';ctx.beginPath();ctx.arc(g.cx,g.cy-4,13,0,7);ctx.fill();ctx.fillRect(g.cx-13,g.cy-4,26,22);ctx.fillStyle='#1a2338';ctx.fillRect(g.cx-7,g.cy-6,4,4);ctx.fillRect(g.cx+3,g.cy-6,4,4);ctx.restore()}}
 function render(dt){
   ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake*14,(Math.random()-.5)*shake*14);shake=Math.max(0,shake-dt)}
   ctx.clearRect(0,0,CW,CH);
@@ -269,8 +277,10 @@ function render(dt){
   for(const e of SC.ev)drawEv(e,SC.escuro);
   drawHaz(SC.escuro);
   for(const q of PART){ctx.fillStyle='rgba(230,210,166,'+(.6*(1-q.t/q.l))+')';ctx.fillRect(q.x,q.y-3,4,4)}
+  if(window.Pers)Pers.draw(ctx,T);
   drawPlayer();
   if(SC.escuro){ctx.restore();const lx=P.x-camX+P.face*18,ly=P.y-48,R=K.lamp?250:95;const g=ctx.createRadialGradient(lx,ly,8,lx,ly,R);g.addColorStop(0,'rgba(8,4,2,0)');g.addColorStop(.55,'rgba(8,4,2,'+(K.lamp?.2:.5)+')');g.addColorStop(1,'rgba(8,4,2,.96)');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);ctx.save();ctx.translate(-camX,0)}
+  if(window.Pers)Pers.balloons(ctx,T,camX,CW);
   drawGhosts();ctx.restore();
   /* vinheta sépia e clarão */
   const vg=ctx.createRadialGradient(CW/2,CH/2,CH*.4,CW/2,CH/2,CH*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,5,2,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,CW,CH);
@@ -279,7 +289,7 @@ function render(dt){
 /* ---------------- laço ---------------- */
 let last=0;
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/1000||.016);last=ts;T+=dt;
-  if(state==='play'&&SC){updPlayer(dt);updHaz(dt);
+  if(state==='play'&&SC){updPlayer(dt);updHaz(dt);if(window.Pers)Pers.update(dt,P);
     camX+=((P.x-CW*.42+P.face*60)-camX)*Math.min(1,dt*5);camX=Math.max(0,Math.min(SC.W-CW,camX));
     const e=nearEv(),pr=$('prompt');
     if(e){pr.textContent=(SC.escuro&&!K.lamp)?'Está escuro: segure C (☀)':(document.body.classList.contains('touch')?'Toque E · Examinar':'E · Examinar a prova');pr.classList.remove('hidden')}
@@ -407,6 +417,7 @@ if(matchMedia('(pointer:coarse)').matches||'ontouchstart' in window)document.bod
 /* ---------------- carga ---------------- */
 function loadAll(cb){const ks=Object.keys(SRC);let n=0;ks.forEach(k=>{const im=new Image();im.onload=()=>{IMG[k]=im;if(++n===ks.length)cb()};im.onerror=()=>{if(++n===ks.length)cb()};im.src=SRC[k]})}
 window.__t={S,D,get SC(){return SC},P,K,collect,startScene,indice,trialStart,vStep1,quiz,fimJogo,get TR(){return TR},get state(){return state},set state(v){state=v},tryEv,nav,present,press,get VK(){return VK},cenaFim};
+if(window.Pers&&window.PERS_CASO){Pers.init(PERS_CASO);Pers.onMeet=q=>{S.pers=S.pers||{};if(!S.pers[q.id]){S.pers[q.id]=1;save();toast('Personagem: '+q.nome)}}}
 loadAll(()=>{requestAnimationFrame(loop);titulo()});
 </script>
 </body>
