@@ -3,7 +3,7 @@
    O tribunal, as falas de Bentinho no banco e as cenas são INVENÇÃO DO JOGO (o livro não tem julgamento); o jogo diz isso na abertura. */
 const CASMURRO={
  titulo:'O Julgamento de Capitu',
- aviso:'O livro não tem tribunal. Este julgamento é uma invenção do jogo; as provas, porém, são trechos reais de Machado de Assis (domínio público).',
+ aviso:'Os balões dos personagens nas cenas são falas inventadas pelo jogo (paráfrases), não trechos do livro. O livro não tem tribunal. Este julgamento é uma invenção do jogo; as provas, porém, são trechos reais de Machado de Assis (domínio público).',
 
  /* ---------- PROVAS (14) — reunidas nas 4 cenas ---------- */
  EV:{

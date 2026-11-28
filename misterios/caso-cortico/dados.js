@@ -3,7 +3,7 @@
    Capítulos conferidos no mesmo texto. A redação do jornal e o editor são INVENÇÃO DO JOGO. */
 const CORTICO={
  titulo:'O Caso do Cortiço que Cresce',
- aviso:'A Gazeta e o editor são invenção do jogo. Os trechos entre aspas são de O Cortiço (Aluísio Azevedo, domínio público), conferidos no texto do livro. O livro tem passagens racistas e violentas, típicas do século XIX: o caso ensina a lê-las criticamente.',
+ aviso:'Os balões dos personagens nas cenas são falas inventadas pelo jogo (paráfrases), não trechos do livro. A Gazeta e o editor são invenção do jogo. Os trechos entre aspas são de O Cortiço (Aluísio Azevedo, domínio público), conferidos no texto do livro. O livro tem passagens racistas e violentas, típicas do século XIX: o caso ensina a lê-las criticamente.',
  EV:{
   romao:{cap:'I',nome:'O vendeiro que quer subir',cita:'“João Romão foi, dos treze aos vinte e cinco anos, empregado de um vendeiro [...]”',
    dica:'O livro começa pela origem de quem vai mandar no cortiço: um empregado que só pensa em enriquecer. O narrador explica o personagem pelo trabalho e pelo ambiente.',cons:['ascensão social','narrador onisciente']},
