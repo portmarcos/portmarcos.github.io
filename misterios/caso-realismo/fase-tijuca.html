@@ -67,6 +67,11 @@ input[type=text]{width:100%;padding:9px 12px;border-radius:8px;border:1px solid 
 body:not(.touch) #touch{display:none}
 #rot{position:fixed;inset:0;z-index:99;background:#0a0603;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:1.2rem}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
+
+.ci{display:inline-block;width:26px;height:26px;background:url(img/q1/caderno-icones.webp) 0 0/104px 26px no-repeat;vertical-align:-7px;margin-right:6px}
+.ci.t{background-position:-26px 0}.ci.p{background-position:-52px 0}.ci.c{background-position:-78px 0}
+.ci.g{width:44px;height:44px;background-size:176px 44px;vertical-align:-14px;margin-right:8px}
+.ci.g.t{background-position:-44px 0}.ci.g.p{background-position:-88px 0}.ci.g.c{background-position:-132px 0}
 </style>
 </head>
 <body>
@@ -76,7 +81,7 @@ body:not(.touch) #touch{display:none}
 <div id="hud" class="hidden">
   <span class="hs" id="hLamp"></span><span class="hs">Flores <b id="hPag">0/11</b></span><span class="hs">Pontos <b id="hPts">0</b></span>
   <span class="hs" id="hTask"></span><span class="sp"></span>
-  <button id="bMute" title="Som (M)">♪</button><button id="bCad" title="Caderno de provas (N)" style="width:auto;padding:0 10px">Caderno</button><button id="bPause" title="Pausa (Esc)">II</button>
+  <button id="bMute" title="Som (M)">♪</button><button id="bCad" title="Caderno de provas (N)" style="width:auto;padding:0 10px"><i class="ci"></i>Caderno</button><button id="bPause" title="Pausa (Esc)">II</button>
 </div>
 <div id="toast"></div><div id="prompt" class="hidden"></div>
 <div id="dlg" class="hidden"><img id="dImg" alt=""><div class="t"><div class="n" id="dNome"></div><div class="x" id="dTxt"></div></div><div class="k">Espaço ▶</div></div>
@@ -220,8 +225,8 @@ async function provaLeitura(id,cfg,hl){
 }
 function caderno(){
   if(state!=='play')return;const prev=state;state='modal';
-  let h='<h2 style="margin:.2em 0">Caderno de provas</h2><p style="margin:.3em 0;font-size:.9em">Cada leitura certa guarda uma prova do caso: <b>'+CASO_CFG.pergunta+'</b></p>';
-  for(const k of Object.keys(CASO)){const st=F.cl&&F.cl[k];h+='<div class="card" style="padding:8px 12px;margin:6px 0;font-size:.88em;line-height:1.35"><b>'+CASO_NOME[k]+'</b><br>'+(st===2?CASO[k]:st===1?'▒▒▒▒▒▒ (prova borrada: releia o trecho)':'<i>ainda não encontrada</i>')+'</div>'}
+  let h='<h2 style="margin:.2em 0"><i class="ci g"></i>Caderno de provas</h2><p style="margin:.3em 0;font-size:.9em">Cada leitura certa guarda uma prova do caso: <b>'+CASO_CFG.pergunta+'</b></p>';
+  for(const k of Object.keys(CASO)){const st=F.cl&&F.cl[k];h+='<div class="card" style="padding:8px 12px;margin:6px 0;font-size:.88em;line-height:1.35"><b>'+(st===2?'<i class="ci p"></i>':st===1?'<i class="ci t"></i>':'')+CASO_NOME[k]+'</b><br>'+(st===2?CASO[k]:st===1?'▒▒▒▒▒▒ (prova borrada: releia o trecho)':'<i>ainda não encontrada</i>')+'</div>'}
   ov(h+'<button class="btn" id="cdx">Fechar</button>');$('cdx').onclick=()=>{ovClose();state=prev};
 }
 function veredito(){return new Promise(res=>{
@@ -235,7 +240,7 @@ function veredito(){return new Promise(res=>{
       if(certo||erros>=2){
         if(!certo){sel.clear();CASO_CFG.certas.forEach(k=>sel.add(k))}
         const pts=certo?Math.max(100,400-erros*100):100;
-        ov('<h2>Caso fechado</h2><p>'+(certo?'Provas certas. ':'Era esta a combinação. ')+CASO_CFG.fecho+'</p><p style="font-size:.85em;opacity:.8">'+CASO_CFG.nota+'</p><button class="btn" id="vok">Continuar (+'+pts+')</button>');
+        ov('<h2><i class="ci g c"></i>Caso fechado</h2><p>'+(certo?'Provas certas. ':'Era esta a combinação. ')+CASO_CFG.fecho+'</p><p style="font-size:.85em;opacity:.8">'+CASO_CFG.nota+'</p><button class="btn" id="vok">Continuar (+'+pts+')</button>');
         $('vok').onclick=()=>{ovClose();state=prev;F.vered=true;addPts(pts,CW/2,200);toast('Caso fechado! +'+pts+' pontos',3200);res()};return}
       erros++;sel.clear();
       draw('Ainda não. '+CASO_CFG.dicas[Math.min(erros-1,1)]);
