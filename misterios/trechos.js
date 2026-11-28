@@ -36,7 +36,7 @@
       ctx.fillStyle='rgba(120,80,30,.08)';for(var k=0;k<5;k++)ctx.fillRect(-W/2+8,6+k*(H/5),W-16,2);
       ctx.fillStyle='#2a1a0a';ctx.textAlign='center';ctx.font='italic 17px Georgia,serif';
       ls.forEach(function(l,i){ctx.fillText(l,0,26+i*lh)});
-      ctx.fillStyle='#7a2a1a';ctx.font='bold 11px Georgia,serif';ctx.fillText((n.autor?n.autor+', ':'')+'cap. '+n.cap,0,H-10);
+      ctx.fillStyle='#7a2a1a';ctx.font='bold 11px Georgia,serif';ctx.fillText((n.autor?n.autor+', ':'')+(/^[IVXLC]+$/.test(n.cap)?'cap. ':'')+n.cap,0,H-10);
       if(n.lido){ctx.fillStyle='rgba(60,110,50,.9)';ctx.font='bold 14px Georgia,serif';ctx.textAlign='right';ctx.fillText('✓',W/2-10,18)}
       ctx.restore();
     });
