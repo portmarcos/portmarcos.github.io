@@ -300,9 +300,54 @@ async function perguntar(){
   await say(R.fala);
   await leitura({titulo:R.titulo,cita:R.cita,fonte:R.fonte,q:R.q});
   B.hp--;B.hurt=1.6;shake=.8;flash=1;thud();Z.lamps=Math.min(3);Z.lamps=Math.min(3,Z.lamps+1);hud();
-  if(B.hp<=0){B.ph='end';await say([['pan','Não... o teu raciocínio é mais forte que a minha surdez. Vives, pois, verme.'],['bras','Vivo? Já morri, Pandora. Mas deixei a minha memória.']]);startCine();return}
+  if(B.hp<=0){B.ph='end';await say([['pan','Não... o teu raciocínio é mais forte que a minha surdez. Vives, pois, verme.'],['bras','Vivo? Já morri, Pandora. Mas deixei a minha memória.']]);await veredito();startCine();return}
   B.r++;B.ph='fight';B.t=0;B.sp=1;B.sp2=2;B.sp3=3;toast(['','A Natureza se enfurece: rajadas de frio.','Última rodada: as vinhas da Natureza.'][B.r],3200);hud();
 }
+
+/* ============ Veredito final: junta as provas das nove zonas ============ */
+const VZ=[
+ {z:'bras',n:'Zona 1 · O enterro',t:'O luto no enterro de Brás foi de aparência e de interesse: onze amigos e um elogio de vinte apólices.',ok:0,
+  por:'Fala dos outros presentes ao enterro, não do que Brás faz com os outros.'},
+ {z:'infancia',n:'Zona 2 · O menino',t:'Em casa, quem pagava pelas maldades do menino Brás eram os escravizados, nunca ele.',ok:1},
+ {z:'marcela',n:'Zona 3 · Marcela',t:'O amor de Marcela custou a Brás onze contos de réis, dinheiro que ele foi coligir.',ok:0,
+  por:'Aqui é Brás quem paga a conta, e não outra pessoa.'},
+ {z:'coimbra',n:'Zona 4 · A viagem',t:'Brás protege a própria imagem: acha uma boa desculpa para dar menos ou cala o erro.',ok:1},
+ {z:'tijuca',n:'Zona 5 · A Tijuca',t:'Brás sempre acha algo que o absolva do mal que faz: uma frase de consolo ou a própria vítima.',ok:1},
+ {z:'virgilia',n:'Zona 6 · Virgília',t:'O caso de Brás e Virgília é governado por ambição e por hipocrisia.',ok:0,
+  por:'Mostra o casal, e não Brás empurrando a conta ou a culpa para outro.'},
+ {z:'quincas',n:'Zona 7 · Quincas Borba',t:'O Humanitismo serve para ficar em paz diante do sofrimento dos outros.',ok:1},
+ {z:'marcela-velha',n:'Zona 8 · Marcela, de novo',t:'A beleza de Marcela mudou com a doença; a paixão pelo lucro ficou.',ok:0,
+  por:'Fala de Marcela, e não de como Brás se livra da culpa.'},
+ {z:'eulalia',n:'Zona 9 · Eulália',t:'Há quem se esforce para parecer melhor diante dos outros, e não para ser.',ok:0,
+  por:'Fala da aparência de Nhã-loló e de Cotrim, e não de Brás.'}
+];
+function veredito(){return new Promise(res=>{
+  const prev=state;state='modal';
+  let pr={};try{pr=JSON.parse(localStorage.getItem('caso_realismo_provas')||'{}')}catch(e){}
+  const sel=new Set();let erros=0;
+  const draw=msg=>{
+    ov('<h2>O veredito de Pandora</h2><p><b>A tese a provar:</b> Brás faz os outros pagarem pelo que ele faz e sempre acha um jeito de se absolver. Escolha <b>três</b> das nove zonas cujas provas sustentam isso.</p>'+
+     VZ.map((v,i)=>{const g=pr[v.z];const st=g&&g.v?' · caso fechado':g?' · zona jogada':' · zona ainda não jogada';
+      return '<button class="opt'+(sel.has(i)?' ok':'')+'" data-i="'+i+'"><b>'+v.n+'</b><span style="opacity:.6;font-size:.8em">'+st+'</span><br>'+v.t+'</button>'}).join('')+
+     (msg?'<p style="color:#e8b08a">'+msg+'</p>':'')+'<button class="btn" id="vd">Dar o veredito ('+sel.size+'/3)</button>');
+    $('ov').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel.has(i))sel.delete(i);else if(sel.size<3)sel.add(i);draw(msg)});
+    $('vd').onclick=()=>{
+      if(sel.size!==3){draw('Escolha exatamente três zonas.');return}
+      const errados=[...sel].filter(i=>!VZ[i].ok);
+      if(!errados.length||erros>=2){
+        const certo=!errados.length;
+        const fechados=Object.values(pr).filter(g=>g&&g.v).length;
+        const pts=(certo?Math.max(150,450-erros*150):150)+fechados*20;
+        ov('<h2>Veredito dado</h2><p>'+(certo?'Provas certas.':'Eram estas as provas possíveis.')+' Quatro zonas sustentam a tese: <b>a infância</b> (os escravizados pagam), <b>a viagem</b> (a boa desculpa), <b>a Tijuca</b> (a própria vítima o absolve) e <b>Quincas Borba</b> (a filosofia que dá paz). Em qualquer três delas, o padrão é o mesmo: o custo vai para outro e a consciência fica limpa.</p>'+
+          '<p>As outras cinco zonas são verdadeiras e importantes, mas falam do enterro, do dinheiro de Brás, do casal, de Marcela e das aparências dos outros. Pandora tinha razão numa coisa: o narrador é suspeito. Só que o livro avisa. O defunto autor conta tudo isso sem pedir perdão, e é essa a ironia de Machado.</p>'+
+          '<p><b>+'+pts+' pontos</b>'+(fechados?' (inclui '+fechados*20+' por casos fechados nas zonas)':'')+'.</p><button class="btn" id="vok">Continuar</button>');
+        $('vok').onclick=()=>{ovClose();state=prev;addPts(pts,CW/2,200);toast('Veredito final! +'+pts+' pontos',3200);res()};return}
+      erros++;const m=VZ[errados[0]];sel.clear();
+      draw(erros===1?'Ainda não. '+m.n+' não serve: '+m.por:'Ainda não. Dica: procure as zonas em que Brás empurra a conta para outro ou se livra da culpa. São quatro; três bastam.');
+    };
+  };
+  draw('');
+})}
 /* ============ Desenho ============ */
 function drawBGImg(){
   const im=IMG.bgi;if(!im)return;
