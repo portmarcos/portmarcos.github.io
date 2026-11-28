@@ -67,6 +67,11 @@ input[type=text]{width:100%;padding:9px 12px;border-radius:8px;border:1px solid 
 body:not(.touch) #touch{display:none}
 #rot{position:fixed;inset:0;z-index:99;background:#0a0603;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:1.2rem}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
+
+.ci{display:inline-block;width:26px;height:26px;background:url(img/q1/caderno-icones.webp) 0 0/104px 26px no-repeat;vertical-align:-7px;margin-right:6px}
+.ci.t{background-position:-26px 0}.ci.p{background-position:-52px 0}.ci.c{background-position:-78px 0}
+.ci.g{width:44px;height:44px;background-size:176px 44px;vertical-align:-14px;margin-right:8px}
+.ci.g.t{background-position:-44px 0}.ci.g.p{background-position:-88px 0}.ci.g.c{background-position:-132px 0}
 </style>
 </head>
 <body>
@@ -76,7 +81,7 @@ body:not(.touch) #touch{display:none}
 <div id="hud" class="hidden">
   <span class="hs" id="hLamp"></span><span class="hs">Moedas <b id="hPag">0/11</b></span><span class="hs">Pontos <b id="hPts">0</b></span>
   <span class="hs" id="hTask"></span><span class="sp"></span>
-  <button id="bMute" title="Som (M)">♪</button><button id="bCad" title="Caderno de provas (N)" style="width:auto;padding:0 10px">Caderno</button><button id="bPause" title="Pausa (Esc)">II</button>
+  <button id="bMute" title="Som (M)">♪</button><button id="bCad" title="Caderno de provas (N)" style="width:auto;padding:0 10px"><i class="ci"></i>Caderno</button><button id="bPause" title="Pausa (Esc)">II</button>
 </div>
 <div id="toast"></div><div id="prompt" class="hidden"></div>
 <div id="dlg" class="hidden"><img id="dImg" alt=""><div class="t"><div class="n" id="dNome"></div><div class="x" id="dTxt"></div></div><div class="k">Espaço ▶</div></div>
@@ -94,7 +99,7 @@ const $=id=>document.getElementById(id);
 const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
- bgi:'img/q1/bg-estrada-coimbra.webp',marc:'img/q1/marcela.webp',retMarc:'img/q1/ret-marcela.webp',almo:'img/q1/almocreve.webp'};
+ bgi:'img/q1/bg-estrada-coimbra.webp',marc:'img/q1/marcela.webp',retMarc:'img/q1/ret-marcela.webp',almo:'img/q1/almocreve.webp',bgCais:'img/q1/bg-cais.webp',navio:'img/q1/navio.webp',caisBarril:'img/q1/cais-barril.webp',caisGaiv:'img/q1/cais-gaivota.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
 const IMG={};
 Object.assign(SRC,{dLiv:'img/q1/d/livros.webp'});
@@ -220,8 +225,8 @@ async function provaLeitura(id,cfg,hl){
 }
 function caderno(){
   if(state!=='play')return;const prev=state;state='modal';
-  let h='<h2 style="margin:.2em 0">Caderno de provas</h2><p style="margin:.3em 0;font-size:.9em">Cada leitura certa guarda uma prova do caso: <b>'+CASO_CFG.pergunta+'</b></p>';
-  for(const k of Object.keys(CASO)){const st=F.cl&&F.cl[k];h+='<div class="card" style="padding:8px 12px;margin:6px 0;font-size:.88em;line-height:1.35"><b>'+CASO_NOME[k]+'</b><br>'+(st===2?CASO[k]:st===1?'▒▒▒▒▒▒ (prova borrada: releia o trecho)':'<i>ainda não encontrada</i>')+'</div>'}
+  let h='<h2 style="margin:.2em 0"><i class="ci g"></i>Caderno de provas</h2><p style="margin:.3em 0;font-size:.9em">Cada leitura certa guarda uma prova do caso: <b>'+CASO_CFG.pergunta+'</b></p>';
+  for(const k of Object.keys(CASO)){const st=F.cl&&F.cl[k];h+='<div class="card" style="padding:8px 12px;margin:6px 0;font-size:.88em;line-height:1.35"><b>'+(st===2?'<i class="ci p"></i>':st===1?'<i class="ci t"></i>':'')+CASO_NOME[k]+'</b><br>'+(st===2?CASO[k]:st===1?'▒▒▒▒▒▒ (prova borrada: releia o trecho)':'<i>ainda não encontrada</i>')+'</div>'}
   ov(h+'<button class="btn" id="cdx">Fechar</button>');$('cdx').onclick=()=>{ovClose();state=prev};
 }
 function veredito(){return new Promise(res=>{
@@ -235,7 +240,7 @@ function veredito(){return new Promise(res=>{
       if(certo||erros>=2){
         if(!certo){sel.clear();CASO_CFG.certas.forEach(k=>sel.add(k))}
         const pts=certo?Math.max(100,400-erros*100):100;
-        ov('<h2>Caso fechado</h2><p>'+(certo?'Provas certas. ':'Era esta a combinação. ')+CASO_CFG.fecho+'</p><p style="font-size:.85em;opacity:.8">'+CASO_CFG.nota+'</p><button class="btn" id="vok">Continuar (+'+pts+')</button>');
+        ov('<h2><i class="ci g c"></i>Caso fechado</h2><p>'+(certo?'Provas certas. ':'Era esta a combinação. ')+CASO_CFG.fecho+'</p><p style="font-size:.85em;opacity:.8">'+CASO_CFG.nota+'</p><button class="btn" id="vok">Continuar (+'+pts+')</button>');
         $('vok').onclick=()=>{ovClose();state=prev;F.vered=true;addPts(pts,CW/2,200);toast('Caso fechado! +'+pts+' pontos',3200);res()};return}
       erros++;sel.clear();
       draw('Ainda não. '+CASO_CFG.dicas[Math.min(erros-1,1)]);
@@ -389,8 +394,8 @@ function updateWorld(dt){autoCP();updDes(dt);updPier(dt);
 }
 /* ============ Desenho ============ */
 function drawBGImg(){
-  const im=IMG.bgi;if(!im)return;
-  const h=Math.round(CH*1.08),w=Math.round(im.width*h/im.height),off=Math.max(0,w-CW)*Math.min(1,Math.max(0,camX/Math.max(1,WW-CW)));
+  const pz=PIER.on&&IMG.bgCais,im=pz?IMG.bgCais:IMG.bgi;if(!im)return;
+  const h=Math.round(CH*1.08),w=Math.round(im.width*h/im.height),off=pz?Math.max(0,w-CW)*Math.min(1,Math.max(0,(camX-2000)/Math.max(1,WW-CW-2000))):Math.max(0,w-CW)*Math.min(1,Math.max(0,camX/Math.max(1,WW-CW)));
   ctx.save();ctx.beginPath();ctx.rect(0,0,CW,G);ctx.clip();ctx.drawImage(im,-off,CH-h,w,h);
   const v=ctx.createLinearGradient(0,0,0,G);v.addColorStop(0,'rgba(20,10,5,.18)');v.addColorStop(1,'rgba(20,10,5,0)');ctx.fillStyle=v;ctx.fillRect(0,0,CW,G);ctx.restore();
 }
@@ -414,18 +419,18 @@ function drawFigures(){
   /* portão da Universidade */
   const ux=1750;ctx.fillStyle='#b8a074';ctx.fillRect(ux-70,G-150,140,150);ctx.fillStyle='#5a4228';ctx.beginPath();ctx.moveTo(ux-34,G);ctx.lineTo(ux-34,G-90);ctx.arc(ux,G-90,34,Math.PI,0);ctx.lineTo(ux+34,G);ctx.closePath();ctx.fill();
   ctx.fillStyle='#e9e2d0';ctx.fillRect(ux-60,G-178,120,22);ctx.fillStyle='#2a1c14';ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('UNIVERSIDADE',ux,G-162);
-  /* almocreve e jumento */
-  const ax=2600,b=Math.sin(T*2)*1.5;
+  /* almocreve e jumento (somem durante a corrida ao cais) */
+  if(!PIER.on){const ax=2600,b=Math.sin(T*2)*1.5;
   ctx.fillStyle='#8a8478';ctx.beginPath();ctx.ellipse(ax+40,G-48,40,22,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(ax+82,G-70,14,18,.4,0,7);ctx.fill();ctx.fillRect(ax+76,G-100,6,22);ctx.fillRect(ax+86,G-98,6,22);
   ctx.fillStyle='#6a665c';for(const lx of [ax+14,ax+26,ax+56,ax+68])ctx.fillRect(lx,G-32,7,32);ctx.fillStyle='#222';ctx.beginPath();ctx.arc(ax+88,G-72,2,0,7);ctx.fill();
   if(IMG.almo){const k=IMG.almo,s2=128/k.height;ctx.drawImage(k,ax-14-k.width*s2/2,G-126+b,k.width*s2,128)}else{
   ctx.fillStyle='#5a3a22';ctx.fillRect(ax-28,G-98+b,34,70);ctx.fillStyle='#e8c9a4';ctx.beginPath();ctx.arc(ax-11,G-110+b,12,0,7);ctx.fill();ctx.fillStyle='#8a6a3a';ctx.fillRect(ax-26,G-124+b,30,6);ctx.fillRect(ax-18,G-132+b,14,10);
   ctx.fillStyle='#3a2a1a';ctx.fillRect(ax-26,G-30,12,30);ctx.fillRect(ax-10,G-30,12,30);
-  }
-  /* estalagem em Veneza */
-  const vx=3200;ctx.fillStyle='#d0a070';ctx.fillRect(vx-70,G-130,140,130);ctx.fillStyle='#8f3d27';ctx.beginPath();ctx.moveTo(vx-82,G-130);ctx.lineTo(vx,G-176);ctx.lineTo(vx+82,G-130);ctx.closePath();ctx.fill();
+  }}
+  /* estalagem em Veneza (some durante a corrida ao cais) */
+  if(!PIER.on){const vx=3200;ctx.fillStyle='#d0a070';ctx.fillRect(vx-70,G-130,140,130);ctx.fillStyle='#8f3d27';ctx.beginPath();ctx.moveTo(vx-82,G-130);ctx.lineTo(vx,G-176);ctx.lineTo(vx+82,G-130);ctx.closePath();ctx.fill();
   ctx.fillStyle='#4a3a28';ctx.fillRect(vx-18,G-76,36,76);ctx.fillStyle='rgba(255,215,130,.85)';ctx.fillRect(vx-56,G-100,26,30);ctx.fillRect(vx+30,G-100,26,30);
-  ctx.fillStyle='#e9e2d0';ctx.fillRect(vx-34,G-158,68,18);ctx.fillStyle='#2a1c14';ctx.font='bold 11px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('LOCANDA',vx,G-145);
+  ctx.fillStyle='#e9e2d0';ctx.fillRect(vx-34,G-158,68,18);ctx.fillStyle='#2a1c14';ctx.font='bold 11px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('LOCANDA',vx,G-145);}
   /* cais final */
   const dx=3500;ctx.fillStyle='#4a3a2a';ctx.fillRect(dx-60,G-14,120,14);ctx.fillStyle='#2a1c14';ctx.fillRect(dx-6,G-130,12,116);
   ctx.fillStyle=F.porta?'#f4e4c0':'#bda98a';ctx.beginPath();ctx.moveTo(dx+6,G-128);ctx.lineTo(dx+90,G-70);ctx.lineTo(dx+6,G-34);ctx.closePath();ctx.fill();
@@ -524,13 +529,19 @@ function drawPier(){
   const f=Math.min(1,PIER.t/PIER.lim),dx=3500,sx=dx+90+f*150;
   ctx.save();ctx.translate(-camX,0);
   ctx.fillStyle='#17222f';ctx.fillRect(dx+20,G-6,700,CH);
+  if(IMG.navio){const nw=440*(1-f*.1),nh=nw*IMG.navio.height/IMG.navio.width;
+    ctx.save();ctx.translate(sx+110,G+30+Math.sin(T*1.6)*3);ctx.rotate(Math.sin(T*1.1)*.012);ctx.drawImage(IMG.navio,-nw/2,-nh,nw,nh);ctx.restore()}
+  else{
   ctx.fillStyle='#2b1a0e';ctx.beginPath();ctx.moveTo(sx-20,G-60);ctx.lineTo(sx+420,G-60);ctx.lineTo(sx+370,G+16);ctx.lineTo(sx+30,G+16);ctx.closePath();ctx.fill();
   ctx.strokeStyle='#caa468';ctx.lineWidth=2;ctx.stroke();
   for(const mx of [sx+110,sx+260]){ctx.fillStyle='#2a1c14';ctx.fillRect(mx,G-280,8,222);ctx.fillStyle='rgba(239,224,192,.92)';ctx.beginPath();ctx.moveTo(mx+8,G-270);ctx.quadraticCurveTo(mx+70+Math.sin(T*2)*6,G-190,mx+8,G-100);ctx.closePath();ctx.fill()}
   ctx.fillStyle='rgba(200,200,190,'+(.25+.1*Math.sin(T*3))+')';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(sx+330+i*16-f*20,G-90-i*22-(T*30%20),10+i*4,0,7);ctx.fill()}
+  }
   /* prancha que se ergue conforme o tempo passa */
   ctx.save();ctx.translate(dx+8,G-22);ctx.rotate(-f*.55);ctx.fillStyle='#8a6a3a';ctx.fillRect(0,-4,sx-dx+10,8);ctx.restore();
-  for(const b of PIER.bar){ctx.save();ctx.translate(b.x,G-19);ctx.rotate(b.rot);ctx.fillStyle='#6a4824';ctx.strokeStyle='#1c1007';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(0,0,19,0,7);ctx.fill();ctx.stroke();ctx.strokeStyle='#caa468';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-19,-6);ctx.lineTo(19,-6);ctx.moveTo(-19,6);ctx.lineTo(19,6);ctx.stroke();ctx.restore()}
+  for(const b of PIER.bar){if(IMG.caisBarril){const bw=40,bh=bw*IMG.caisBarril.height/IMG.caisBarril.width;ctx.save();ctx.fillStyle='rgba(30,16,6,.35)';ctx.beginPath();ctx.ellipse(b.x,G+1,22,5,0,0,7);ctx.fill();ctx.translate(b.x,G-bh/2+2);ctx.rotate(b.rot);ctx.drawImage(IMG.caisBarril,-bw/2,-bh/2,bw,bh);ctx.restore();continue}
+    ctx.save();ctx.translate(b.x,G-19);ctx.rotate(b.rot);ctx.fillStyle='#6a4824';ctx.strokeStyle='#1c1007';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(0,0,19,0,7);ctx.fill();ctx.stroke();ctx.strokeStyle='#caa468';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-19,-6);ctx.lineTo(19,-6);ctx.moveTo(-19,6);ctx.lineTo(19,6);ctx.stroke();ctx.restore()}
+  if(IMG.caisGaiv){const gx=camX+CW+60-((PIER.t*85+T*0)%(CW+220)),gy=96+Math.sin(T*2.2+gx*.01)*14,gw=34,gh=gw*IMG.caisGaiv.height/IMG.caisGaiv.width;ctx.save();ctx.translate(gx,gy);ctx.rotate(Math.sin(T*8)*.06);ctx.scale(-1,1);ctx.drawImage(IMG.caisGaiv,-gw/2,-gh/2,gw,gh);ctx.restore()}
   ctx.restore();
   /* HUD do relógio do navio */
   ctx.save();ctx.fillStyle='rgba(20,12,6,.8)';ctx.fillRect(CW/2-150,132,300,14);ctx.fillStyle=f>.75?'#c4271a':'#e8c25a';ctx.fillRect(CW/2-148,134,296*(1-f),10);
