@@ -94,7 +94,7 @@ const $=id=>document.getElementById(id);
 const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
- bgi:'img/q1/bg-infancia.webp',mv:'img/q1/marcela-velha.webp',retMv:'img/q1/ret-marcela-velha.webp',bgz:'img/q1/bg-ourives.webp'};
+ bgi:'img/q1/bg-infancia.webp',mv:'img/q1/marcela-velha.webp',lojaBg:'img/q1/bg-joalheria-int.webp',retMv:'img/q1/ret-marcela-velha.webp',bgz:'img/q1/bg-ourives.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
 const IMG={};
 Object.assign(SRC,{dPre:'img/q1/d/prensa.webp'});
@@ -495,7 +495,7 @@ function render(dt){
 /* ============ Joalheria (interior da Rua dos Ourives) ============ */
 async function enterLoja(){
   await say([['narr','Entrei numa loja para consertar o vidro do relógio, leitor, e encontrei o meu passado atrás do balcão.']]);
-  LOJA.on=true;P.x=130;P.y=G;P.vx=0;P.vy=0;P.face=1;camX=0;toast('Dentro da joalheria: converse com Marcela, observe o balcão e a vitrine.',4200);
+  LOJA.on=true;P.x=235;P.y=G;P.vx=0;P.vy=0;P.face=1;camX=0;toast('Dentro da joalheria: converse com Marcela, observe o balcão e a vitrine.',4200);
 }
 async function sairLoja(){
   const falta=['inveja','frango','placida'].filter(k=>!F[k]).length;
@@ -511,13 +511,14 @@ function updLoja(dt){
 }
 INTER.push(
  {id:'lojain',x:1750,r:140,txt:'AÇÃO · Entrar na joalheria',done:()=>false,act:()=>enterLoja()},
- {id:'lojaout',loja:true,x:70,r:80,txt:'AÇÃO · Sair para a rua',done:()=>false,act:()=>sairLoja()},
- {id:'vitrine',loja:true,x:290,r:80,txt:'AÇÃO · Olhar a vitrine',done:()=>F.vit,act:async()=>{
+ {id:'lojaout',loja:true,x:205,r:70,txt:'AÇÃO · Sair para a rua',done:()=>false,act:()=>sairLoja()},
+ {id:'vitrine',loja:true,x:95,r:70,txt:'AÇÃO · Olhar a vitrine',done:()=>F.vit,act:async()=>{
    await say([['det','Anéis, broches e um relógio sem vidro. As etiquetas de preço estão riscadas e escritas de novo, mais altas.'],['bras','Joias finas por preços baratos, dizia ela. A vitrine contava outra história, leitor.']]);
    F.vit=true;addPts(30,CW/2,200);toast('Pista: os preços foram trocados. Marcela negocia, e não por acaso.',3600)}}
 );
 function drawLoja(){
   const t=T;
+  if(IMG.lojaBg){ctx.drawImage(IMG.lojaBg,-60,0,1080,CH)}else{
   let g=ctx.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#2e1d0f');g.addColorStop(1,'#5e4024');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);
   ctx.fillStyle='rgba(0,0,0,.14)';for(let x=0;x<CW;x+=52)ctx.fillRect(x,0,26,G-72);
   ctx.fillStyle='#24150a';ctx.fillRect(0,G-72,CW,72);ctx.fillStyle='#8a6034';ctx.fillRect(0,G-76,CW,5);
@@ -537,15 +538,21 @@ function drawLoja(){
   for(let i=0;i<5;i++){const jx=vx+22+i*21,jy=G-96+(i%2)*12;ctx.fillStyle=['#ffd98a','#d8e8ff','#ff9a8a','#ffd98a','#b8f0c8'][i];ctx.beginPath();ctx.arc(jx,jy,5,0,7);ctx.fill();const sp=Math.max(0,Math.sin(t*3+i*1.7));if(sp>.8){ctx.strokeStyle='rgba(255,250,220,'+(sp-.6)+')';ctx.beginPath();ctx.moveTo(jx-9,jy);ctx.lineTo(jx+9,jy);ctx.moveTo(jx,jy-9);ctx.lineTo(jx,jy+9);ctx.stroke()}}
   /* mesa e cadeira */
   ctx.fillStyle='#5a3a20';ctx.fillRect(420,G-46,100,8);ctx.fillRect(430,G-38,8,38);ctx.fillRect(502,G-38,8,38);ctx.fillStyle='#6a4626';ctx.fillRect(540,G-70,12,70);ctx.fillRect(540,G-70,50,10);ctx.fillRect(578,G-70,12,70);
+  }
   /* Marcela atrás do balcão */
+  if(IMG.lojaBg){sheet('mv',SH.mv,5,540,352,false,1,1.22);
+    /* o balcão da arte volta por cima dela */
+    ctx.save();ctx.beginPath();ctx.rect(283,318,506,100);ctx.clip();ctx.drawImage(IMG.lojaBg,-60,0,1080,CH);ctx.restore()}
+  else{
   sheet('mv',SH.mv,5,790,G-60,false,1,1.35);
   /* balcão */
   ctx.fillStyle='#5a3a20';ctx.fillRect(630,G-86,300,78);ctx.fillStyle='#8a6034';ctx.fillRect(622,G-96,316,12);ctx.fillStyle='rgba(180,220,255,.25)';ctx.fillRect(640,G-90,280,34);
   for(let i=0;i<6;i++){const jx=660+i*46;ctx.fillStyle=['#ffd98a','#d8e8ff','#ff9a8a'][i%3];ctx.beginPath();ctx.arc(jx,G-72,5,0,7);ctx.fill()}
   ctx.fillStyle='#e8d6a8';ctx.beginPath();ctx.arc(870,G-112,14,0,7);ctx.fill();ctx.strokeStyle='#3a2410';ctx.lineWidth=2.4;ctx.stroke();ctx.beginPath();ctx.moveTo(870,G-112);ctx.lineTo(870,G-124);ctx.stroke();
+  }
   drawPlayer();drawPart();
   /* lampião oscilante */
-  const lx=480+Math.sin(t*.9)*14;ctx.strokeStyle='#2a1a0c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(480,0);ctx.lineTo(lx,70);ctx.stroke();ctx.fillStyle='#caa468';ctx.fillRect(lx-12,70,24,26);
+  const lx=480+Math.sin(t*.9)*14;if(!IMG.lojaBg){ctx.strokeStyle='#2a1a0c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(480,0);ctx.lineTo(lx,70);ctx.stroke();ctx.fillStyle='#caa468';ctx.fillRect(lx-12,70,24,26)}
   ctx.save();ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(lx,84,6,lx,84,260);gl.addColorStop(0,'rgba(255,214,130,.55)');gl.addColorStop(1,'rgba(255,170,70,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,CW,CH);ctx.restore();
   for(let i=0;i<26;i++){const px=(i*137+t*10*(1+i%3))%CW,py=(i*71+Math.sin(t+i)*20)%G;ctx.fillStyle='rgba(255,236,190,'+(.1+.1*Math.sin(t*2+i))+')';ctx.fillRect(px,py,2,2)}
   /* marcadores de interação */
