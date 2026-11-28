@@ -548,7 +548,7 @@ function comecar(){
   ovClose();state='play';$('hud').classList.remove('hidden');hud();
   say([['narr','Subi à Tijuca para descansar, leitor, e foi ali que conheci Eugênia, a flor da moita. Procure a página rasgada com a lamparina (segure C): ela também espanta as borboletas pretas. Colha as flores, leia, converse. Depois, a trilha para o Rio.']]);
 }
-function fim(){try{localStorage.removeItem(PROGKEY)}catch(e){}
+function fim(){try{localStorage.removeItem(PROGKEY)}catch(e){}try{const _p=JSON.parse(localStorage.getItem('caso_realismo_provas')||'{}');_p['tijuca']={v:!!F.vered,c:Object.keys(F.cl||{}).filter(k=>F.cl[k]===2).length};localStorage.setItem('caso_realismo_provas',JSON.stringify(_p))}catch(e){}
   state='end';$('hud').classList.add('hidden');
   const pct=Math.round((Z.leit/Z.tot)*100);
   try{const o=JSON.parse(localStorage.getItem(SAVE)||'{}');o.zonas=o.zonas||{};o.found=o.found||{};o.done=o.done||[];

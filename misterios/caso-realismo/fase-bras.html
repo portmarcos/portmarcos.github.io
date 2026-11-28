@@ -552,7 +552,7 @@ function comecar(){
   state='play';$('hud').classList.remove('hidden');hud();
   say([['narr','Caro leitor, o morto sou eu e o enterro é meu. Mas quem anda pelo cemitério é você: ache a página rasgada com a lamparina (segure C), conte meus amigos e fale comigo ao lado da cova.']]);
 }
-function fim(){try{localStorage.removeItem(PROGKEY)}catch(e){}
+function fim(){try{localStorage.removeItem(PROGKEY)}catch(e){}try{const _p=JSON.parse(localStorage.getItem('caso_realismo_provas')||'{}');_p['bras']={v:!!F.vered,c:Object.keys(F.cl||{}).filter(k=>F.cl[k]===2).length};localStorage.setItem('caso_realismo_provas',JSON.stringify(_p))}catch(e){}
   state='end';$('hud').classList.add('hidden');
   const pct=Math.round((Z.leit/Z.tot)*100);
   try{const o=JSON.parse(localStorage.getItem(SAVE)||'{}');o.zonas=o.zonas||{};o.found=o.found||{};o.done=o.done||[];if(!o.zonas[1]||o.zonas[1]<Z.pts)o.zonas[1]=Z.pts;o.found.z1=1;o.score=Object.values(o.zonas).reduce((x,y)=>x+y,0);localStorage.setItem(SAVE,JSON.stringify(o))}catch(e){}
