@@ -171,6 +171,9 @@ footer a{color:var(--muted)}
         <p style="margin-top:10px"><a href="caso-social/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 7, O Verso e o Grilhão (Romantismo social) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-regional/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 8, A Honra do Sertão (<i>Inocência</i>) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-periferia/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 9, A Voz de Quem Não Tinha Voz (Literatura contemporânea e periférica) — BNCC, plano, gabarito e atividades ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-barroco/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 12, O Pecador e o Pregador (Barroco) — BNCC, plano, gabarito e atividades ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-arcadismo/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 13, Os Pastores de Vila Rica (Arcadismo) — BNCC, plano, gabarito e atividades ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-parnaso/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 14, A Forma e o Mistério (Parnasianismo e Simbolismo) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-poetas/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 10, A Pedra, a Rosa e o Retrato (Poesia modernista pós-30) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-prosa/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 11, A Língua que Mergulha (Prosa modernista pós-45) — BNCC, plano, gabarito e atividades ▸</a></p>
       </div>
@@ -252,7 +255,22 @@ const CASOS = [
     resumo: 'Brasil, de 1946 a 1977. Um jagunço que fala, uma dona de casa que vê um cego, uma datilógrafa que mal sabe quem é. Reúna as provas em três cenas e monte a primeira página: o que muda quando a prosa mergulha?',
     tags: ['Guimarães Rosa, Clarice Lispector', 'Prosa modernista pós-45', '2º/3º ano EM', '3 cenas + redação', '~45 min'],
     save: 'caso_prosa_v1', capitulos: 6 },
-  { num: 12, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
+  { num: 12, titulo: 'O Pecador e o Pregador', url: 'caso-barroco/',
+    capa: 'caso-barroco/img/capa.webp',
+    resumo: 'Bahia, fim do século XVII. Um poeta satírico, um poeta arrependido e um pregador que fala com os peixes. Reúna as provas em três cenas e monte a Gazeta: o Barroco brasileiro só fala do céu?',
+    tags: ['Gregório de Matos, Padre Antônio Vieira', 'Barroco', '1º/2º ano EM', '3 cenas + redação', '~40 min'],
+    save: 'caso_barroco_v1', capitulos: 6 },
+  { num: 13, titulo: 'Os Pastores de Vila Rica', url: 'caso-arcadismo/',
+    capa: 'caso-arcadismo/img/capa.webp',
+    resumo: 'Minas e Rio, fim do século XVIII. Poetas da cidade se vestem de pastores, um critica o governador sob pseudônimo e outro canta a guerra no sul. Reúna as provas em três cenas e monte a Gazeta.',
+    tags: ['Gonzaga, Basílio da Gama, Cláudio Manuel da Costa', 'Arcadismo', '1º/2º ano EM', '3 cenas + redação', '~40 min'],
+    save: 'caso_arcadismo_v1', capitulos: 6 },
+  { num: 14, titulo: 'A Forma e o Mistério', url: 'caso-parnaso/',
+    capa: 'caso-parnaso/img/capa.webp',
+    resumo: 'Fim do século XIX. Poetas que lapidam o verso como um ourives e poetas que veem duas luas. Reúna as provas em três cenas e monte a Gazeta: forma perfeita ou mistério?',
+    tags: ['Bilac, Raimundo Correia, Cruz e Sousa, Alphonsus', 'Parnasianismo e Simbolismo', '2º/3º ano EM', '3 cenas + redação', '~40 min'],
+    save: 'caso_parnaso_v1', capitulos: 6 },
+  { num: 15, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
 ];
 
 function lerProgresso(c){
