@@ -170,6 +170,9 @@ footer a{color:var(--muted)}
         <p style="margin-top:10px"><a href="caso-urbano/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 6, O Preço do Amor (Romantismo urbano) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-social/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 7, O Verso e o Grilhão (Romantismo social) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-regional/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 8, A Honra do Sertão (<i>Inocência</i>) — BNCC, plano, gabarito e atividades ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-periferia/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 9, A Voz de Quem Não Tinha Voz (Literatura contemporânea e periférica) — BNCC, plano, gabarito e atividades ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-poetas/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 10, A Pedra, a Rosa e o Retrato (Poesia modernista pós-30) — BNCC, plano, gabarito e atividades ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-prosa/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 11, A Língua que Mergulha (Prosa modernista pós-45) — BNCC, plano, gabarito e atividades ▸</a></p>
       </div>
       <div class="panel">
         <h3>Habilidades trabalhadas</h3>
@@ -234,7 +237,22 @@ const CASOS = [
     resumo: 'Rio de Janeiro, 1872. Um romance leva o sertão de Mato Grosso para os leitores da Corte. Reúna as provas em três cenas e monte a Gazeta da Corte: o sertão é retrato ou paisagem de fora?',
     tags: ['Inocência, de Visconde de Taunay', 'Romantismo regionalista', '2º/3º ano EM', '3 cenas + redação', '~40 min'],
     save: 'caso_regional_v1', capitulos: 6 },
-  { num: 9, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
+  { num: 9, titulo: 'A Voz de Quem Não Tinha Voz', url: 'caso-periferia/',
+    capa: 'caso-periferia/img/capa.webp',
+    resumo: 'Brasil, de 1960 a 2019. Um diário de favela e um romance de fazenda dão voz a quem quase não era ouvido. Reúna as provas em três cenas e monte a primeira página: essas obras são só miséria ou são voz?',
+    tags: ['Quarto de Despejo, Torto Arado', 'Literatura contemporânea e periférica', '2º/3º ano EM', '3 cenas + redação', '~45 min'],
+    save: 'caso_periferia_v1', capitulos: 6 },
+  { num: 10, titulo: 'A Pedra, a Rosa e o Retrato', url: 'caso-poetas/',
+    capa: 'caso-poetas/img/capa.webp',
+    resumo: 'Brasil, de 1928 a 1966. Uma pedra, uma flor, um retrato e um rio dão forma a três poéticas modernistas. Reúna as provas em três cenas e monte a primeira página: cada poeta olha o mundo do mesmo jeito?',
+    tags: ['Drummond, Cecília Meireles, João Cabral', 'Poesia modernista pós-30', '2º/3º ano EM', '3 cenas + redação', '~45 min'],
+    save: 'caso_poetas_v1', capitulos: 6 },
+  { num: 11, titulo: 'A Língua que Mergulha', url: 'caso-prosa/',
+    capa: 'caso-prosa/img/capa.webp',
+    resumo: 'Brasil, de 1946 a 1977. Um jagunço que fala, uma dona de casa que vê um cego, uma datilógrafa que mal sabe quem é. Reúna as provas em três cenas e monte a primeira página: o que muda quando a prosa mergulha?',
+    tags: ['Guimarães Rosa, Clarice Lispector', 'Prosa modernista pós-45', '2º/3º ano EM', '3 cenas + redação', '~45 min'],
+    save: 'caso_prosa_v1', capitulos: 6 },
+  { num: 12, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
 ];
 
 function lerProgresso(c){

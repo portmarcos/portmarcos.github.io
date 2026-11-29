@@ -163,7 +163,7 @@ function play(o){
     function openQuiz(q){if(phase!=='obby')return;phase='quiz';K.l=K.r=K.j=0;const p=pares[q.i],og=o.orig(p)||{};let tent=0,ok=false;
       const ord=p.opts.map((t,i)=>({t:t,i:i}));/* embaralha opções */
       for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
-      ovOpen('<h2>★ Badge '+(q.i+1)+' · '+esc(p.titulo)+'</h2><div class="rl-k">TEXTO ORIGINAL · '+esc(og.fonte||'')+'</div><div class="rl-q1">'+esc(og.texto||'')+'</div>'+
+      ovOpen('<h2>★ Badge '+(q.i+1)+' · '+esc(p.titulo)+'</h2><div class="rl-k">'+esc(cfg.rotulo||'TEXTO ORIGINAL')+' · '+esc(og.fonte||'')+'</div><div class="rl-q1">'+esc(og.texto||'')+'</div>'+
         '<div class="rl-k">NO SERVIDOR 2026 · '+esc(p.quem)+'</div><div class="rl-msg">'+esc(p.hoje)+'</div>'+
         '<h3>'+esc(p.q)+'</h3><div id="rlOpts">'+ord.map((x,k)=>'<button class="rl-opt" data-i="'+x.i+'">'+'ABC'[k]+') '+esc(x.t)+'</button>').join('')+'</div><div id="rlFb"></div>');
       root.querySelectorAll('.rl-opt').forEach(b=>b.onclick=()=>{if(ok)return;const c=+b.dataset.i===p.ok;tent++;
