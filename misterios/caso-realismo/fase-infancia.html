@@ -545,7 +545,7 @@ function comecar(){
   ovClose();state='play';$('hud').classList.remove('hidden');hud();
   say([['narr','Cresci como crescem as magnólias e os gatos, leitor, e talvez com menos juízo. Procure a página rasgada com a lamparina (segure C), olhe o tacho, converse com Prudêncio e leia o que fiz. Depois, dê o salto.']]);
 }
-function fim(){try{localStorage.removeItem(PROGKEY)}catch(e){}
+function fim(){try{localStorage.removeItem(PROGKEY)}catch(e){}try{const _p=JSON.parse(localStorage.getItem('caso_realismo_provas')||'{}');_p['infancia']={v:!!F.vered,c:Object.keys(F.cl||{}).filter(k=>F.cl[k]===2).length};localStorage.setItem('caso_realismo_provas',JSON.stringify(_p))}catch(e){}
   state='end';$('hud').classList.add('hidden');
   const pct=Math.round((Z.leit/Z.tot)*100);
   try{const o=JSON.parse(localStorage.getItem(SAVE)||'{}');o.zonas=o.zonas||{};o.found=o.found||{};o.done=o.done||[];
