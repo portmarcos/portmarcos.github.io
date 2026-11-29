@@ -166,6 +166,7 @@ footer a{color:var(--muted)}
         <p style="margin-top:10px"><a href="caso-originais/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia completo do professor: fase de Quixadá (<i>O Quinze</i>) — BNCC, plano de aula, perguntas e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-casmurro/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 3, O Julgamento de Capitu (<i>Dom Casmurro</i>) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-cortico/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 4, O Caso do Cortiço (<i>O Cortiço</i>) — BNCC, plano, gabarito e atividades ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-guarani/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 5, O Índio de Papel (Romantismo indianista) — BNCC, plano, gabarito e atividades ▸</a></p>
       </div>
       <div class="panel">
         <h3>Habilidades trabalhadas</h3>
@@ -210,7 +211,12 @@ const CASOS = [
     resumo: 'Rio de Janeiro, século XIX. Um cortiço cresce ao lado de um sobrado. Reúna as provas em quatro cenas e monte a primeira página da Gazeta: o meio explica tudo?',
     tags: ['O Cortiço', 'Naturalismo', '2º/3º ano EM', '4 cenas + redação', '~50 min'],
     save: 'caso_cortico_v1', capitulos: 6 },
-  { num: 5, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
+  { num: 5, titulo: 'O Índio de Papel', url: 'caso-guarani/',
+    capa: 'caso-guarani/img/capa.webp',
+    resumo: 'Rio de Janeiro, 1857. Quatro obras do Romantismo inventam um herói indígena para o Brasil. Reúna as provas em quatro cenas e monte a Gazeta da Corte: é retrato ou invenção?',
+    tags: ['O Guarani, Iracema, I-Juca-Pirama, Os Timbiras', 'Romantismo indianista', '2º/3º ano EM', '4 cenas + redação', '~50 min'],
+    save: 'caso_indianista_v1', capitulos: 6 },
+  { num: 6, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
 ];
 
 function lerProgresso(c){
