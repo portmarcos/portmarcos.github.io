@@ -97,6 +97,8 @@ body.touch #touch{display:block}
 <script src="personagens-dados.js"></script>
 <script src="../impacto-casos.js"></script>
 <script src="../resumo.js"></script>
+<script src="../realidade.js"></script>
+<script src="realidade-dados.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -332,6 +334,11 @@ function cenaFim(){state='modal';$('prompt').classList.add('hidden');const bonus
   ov('<div class="carimbo">MATÉRIA APURADA</div><h2>Cena concluída: '+esc(SC.nome)+'</h2><p>Você reuniu todas as provas desta cena'+(bonus?' <b>sem tropeçar nenhuma vez (+50)</b>':'')+'.</p><p>Conceitos desta cena:</p><p>'+chips([...cs])+'</p><p>Provas no caderno: <b>'+nEv()+'/'+NEV+'</b>.</p><button class="btn" id="ix">Ir ao índice</button>');
   $('ix').onclick=()=>indice()}
 /* ---------------- índice ---------------- */
+/* ---------------- Servidor 2026 (virada glitch / intertextualidade) ---------------- */
+function entrarReal(auto){if(!window.Realidade||!window.REAL_CASO)return;ovClose();state='real';$('hud').classList.add('hidden');$('dlg').classList.add('hidden');$('prompt').classList.add('hidden');if(window.Musica&&Musica.suave)Musica.suave(.2);
+  Realidade.play({cfg:REAL_CASO,nome:S.nome,gen:S.gen,muted:()=>muted,orig:p=>{const e=D.EV[p.ev]||{};const cp=e.cap?(/^[IVXLC]+$/.test(e.cap)?', cap. '+e.cap:', '+e.cap):'';return{texto:e.cita||e.resumo||e.nome||'',fonte:(p.obra||REAL_CASO.obra||'')+cp}}}).then(r=>{
+    const prev=S.real?S.real.pts:0;if(r.pts>prev)pts(r.pts-prev);if(!S.real||r.pts>=prev)S.real={pts:r.pts,acertos:r.acertos,pulou:r.pulou};save();
+    if(window.Musica&&Musica.suave)Musica.suave(1);state='idx';indice();toast(r.pulou?'Você voltou ao livro.':'De volta ao livro! Servidor 2026: +'+r.pts+' pontos.',3200)})}
 function indice(){SC=null;state='idx';stopSpeak();$('dlg').classList.add('hidden');$('hud').classList.remove('hidden');$('hCena').innerHTML='<b>Índice do caso</b>';$('hEv').innerHTML='Provas <b>'+nEv()+'/'+NEV+'</b>';$('hFe').innerHTML='';$('hPts').textContent=S.score;$('prompt').classList.add('hidden');$('trial').classList.add('hidden');$('gz').classList.add('hidden');clearInterval(GT);
   const all=nEv()>=NEV;
   ov('<h2>Índice do caso</h2><p>Reúna as 14 provas nas quatro cenas. Depois a Mesa de Redação da Gazeta abre a edição extra.</p><div class="bar"><i style="width:'+Math.round(nEv()/NEV*100)+'%"></i></div><div class="grid">'+
@@ -341,6 +348,8 @@ function indice(){SC=null;state='idx';stopSpeak();$('dlg').classList.add('hidden
    '<button class="btn" id="cd">Caderno de provas</button><button class="btn sec" id="nv">Recomeçar do zero</button>');
   $('ov').querySelectorAll('.card[data-i]').forEach(b=>b.onclick=()=>{audio();startScene(+b.dataset.i)});
   if(all)$('cT').onclick=()=>{audio();mesaStart()};if(S.trialDone)$('cV').onclick=()=>{audio();vStep1()};
+  if(window.Realidade&&window.REAL_CASO&&(all||S.real)){const g=$('ov').querySelector('.grid');if(g){const b=document.createElement('button');b.className='card'+(S.real&&!S.real.pulou?' done':'');b.innerHTML='<b>★ Servidor 2026</b><p>Uma virada glitch: o livro encontra a realidade de hoje.</p><p class="src">'+(S.real?(S.real.pulou?'pulado · jogar agora':'visitado · +'+S.real.pts+' · jogar de novo'):'extra opcional · intertextualidade')+'</p>';b.onclick=()=>{audio();entrarReal()};g.appendChild(b)}}
+  if(all&&!S.real&&window.Realidade&&window.REAL_CASO&&!window.__realAuto){window.__realAuto=1;setTimeout(()=>{if(state==='idx'&&!false)entrarReal(true)},900)}
   $('cd').onclick=()=>caderno(indice);$('nv').onclick=()=>{if(confirm('Apagar o progresso deste caso e recomeçar?')){const n=S.nome,t=S.turma,g=S.gen;S=base();S.nome=n;S.turma=t;S.gen=g;save();indice()}}}
 $('bIdx').onclick=()=>{if(state==='play'||state==='modal'&&SC){audio();indice()}};
 /* ---------------- logo ---------------- */
@@ -408,7 +417,7 @@ function quiz(){let i=0,ok=0;const Q=D.QUIZ;
   show()}
 const PAT=sc=>sc>=3400?'Editor(a)-chefe da Gazeta':sc>=2800?'Redator(a) crítico(a)':sc>=2000?'Repórter investigativo(a)':'Foca em formação';
 function enviar(){if(S.sent)return;S.sent=true;save();try{if(typeof SHEETS_URL==='undefined'||!SHEETS_URL)return;const q=S.quiz||{ok:0,total:5};
-  fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({atividade:'Caso 5 · O Índio de Papel',nome:S.nome,turma:S.turma,acertos:q.ok,total:q.total,pct:Math.round(q.ok/q.total*100),abertas:'Aprendizagem: '+(window.Resumo?JSON.stringify(Resumo.dados(D,S)):'')+' · Pontos: '+S.score+' · Provas: '+nEv()+'/'+NEV+' · Tese: '+S.vk+' · Réplica: '+S.rep})}).catch(()=>{})}catch(e){}}
+  fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({atividade:'Caso 5 · O Índio de Papel',nome:S.nome,turma:S.turma,acertos:q.ok,total:q.total,pct:Math.round(q.ok/q.total*100),abertas:'Aprendizagem: '+(window.Resumo?JSON.stringify(Resumo.dados(D,S)):'')+' · Servidor2026: '+(S.real?S.real.pts+'pts/'+S.real.acertos+(S.real.pulou?' (pulou)':''):'nao')+' · Pontos: '+S.score+' · Provas: '+nEv()+'/'+NEV+' · Tese: '+S.vk+' · Réplica: '+S.rep})}).catch(()=>{})}catch(e){}}
 function fimJogo(){S.finished=true;save();enviar();const cs=new Set();Object.keys(S.ev).forEach(id=>D.EV[id].cons.forEach(c=>cs.add(c)));
   ov(logo()+'<h2>Edição encerrada</h2><p><b>'+esc(PAT(S.score))+'</b> · '+S.score+' pontos</p><p>Provas reunidas: <b>'+nEv()+'/'+NEV+'</b> · Tese: <b>'+esc((D.TESES.find(v=>v.k===S.vk)||{}).tit||'')+'</b> · Quiz: <b>'+S.quiz.ok+'/'+S.quiz.total+'</b></p>'+
    (window.Resumo?Resumo.html(D,S,["Por que os autores românticos retratam os indígenas com valores de cavaleiros medievais, e a quem isso interessa?", "Em Iracema, o que significa que o filho do casal (Moacir) seja uma alegoria do Brasil e que a mãe morra?", "Como o mesmo poema pode dar voz ao indígena (I-Juca-Pirama) e ainda assim ser escrito de fora?"]):'<h3>O que você aprendeu a ver</h3><p>'+chips([...cs])+'</p>')+'<p>O Indianismo criou o índio como herói do Brasil: corajoso, leal, trágico. Mas esse herói foi desenhado por autores brancos, com moldes europeus (cavalaria, epopeia, alegoria). A pergunta de fundo é <i>admirar é o mesmo que retratar?</i></p>'+
