@@ -31,7 +31,7 @@
     // 3) Transforma os selos "escape room" (e afins) em chips elegantes
     document.querySelectorAll('span').forEach(function (s) {
       var t = (s.textContent || '').trim().toLowerCase();
-      if ((t === 'escape room' || t === 'destaque' || t === 'jogo' || t === 'prova real' || t === 'literatura')
+      if ((t === 'escape room' || t === 'destaque' || t === 'jogo' || t === 'prova real' || t === 'literatura' || t === 'mistério literário' || t === 'plataforma')
           && s.className.indexOf('rounded-full') > -1) {
         s.classList.add('pm-badge');
         // remove o fundo "caixa" antigo, preservando a cor
