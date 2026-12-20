@@ -45,3 +45,10 @@
 /* Logo MC com leve brilho ao passar o mouse */
 .pm-logo{ transition:filter .3s, transform .3s; }
 a:hover > .pm-logo{ filter:brightness(1.08) saturate(1.1); transform:translateY(-1px); }
+
+/* Legibilidade: textos secundários dos cards mais claros e um pouco maiores */
+.text-slate-500{ color:#9aa8bd !important; }
+.text-slate-600{ color:#8a98ae !important; }
+a.rounded-2xl p.text-xs, a.group p.text-xs{ font-size:.8rem; line-height:1.45; }
+/* Menos brilho: o chip não pulsa */
+.pm-badge::before{ animation:none; box-shadow:none; }
