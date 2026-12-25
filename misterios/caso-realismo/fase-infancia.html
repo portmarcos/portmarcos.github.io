@@ -100,7 +100,7 @@ const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
  bgi:'img/q1/bg-infancia.webp',prud:'img/q1/prudencio.webp',retPrud:'img/q1/ret-prud-menino.webp',retQuincas:'img/q1/ret-quincas.webp',eul:'img/q1/eulalia.webp',ludg:'img/q1/ludgero-retrato.webp',ludgA:'img/q1/ludgero.webp',
- z_lp:'img/q1/z2/ludgero-poses.webp',z_dl:'img/q1/z2/det-luta.webp',z_dlf:'img/q1/z2/detf-luta.webp',z_bar:'img/q1/z2/barata.webp',z_men:'img/q1/z2/menino.webp',z_mesa:'img/q1/z2/mesa.webp',z_lousa:'img/q1/z2/lousa.webp',z_tacho:'img/q1/z2/tacho.webp',z_esp:'img/q1/z2/espadim.webp',z_p0:'img/q1/z2/porta-fechada.webp',z_p1:'img/q1/z2/porta-aberta.webp',z_cxb:'img/q1/z2/cx-baixa.webp',z_cxm:'img/q1/z2/cx-media.webp',z_cxa:'img/q1/z2/cx-alta.webp',z_bar2:'img/q1/z2/barril.webp',z_chao:'img/q1/z2/chao.webp',z_palm:'img/q1/z2/palm-a.webp',z_giz:'img/q1/z2/giz.webp',z_gizq:'img/q1/z2/giz-quebrado.webp',z_pena:'img/q1/z2/pena.webp'};
+ z_lp:'img/q1/z2/ludgero-poses.webp',z_bil:'img/realista/bilhetes.webp',z_dl:'img/q1/z2/det-luta.webp',z_dlf:'img/q1/z2/detf-luta.webp',z_bar:'img/q1/z2/barata.webp',z_men:'img/q1/z2/menino.webp',z_mesa:'img/q1/z2/mesa.webp',z_lousa:'img/q1/z2/lousa.webp',z_tacho:'img/q1/z2/tacho.webp',z_esp:'img/q1/z2/espadim.webp',z_p0:'img/q1/z2/porta-fechada.webp',z_p1:'img/q1/z2/porta-aberta.webp',z_cxb:'img/q1/z2/cx-baixa.webp',z_cxm:'img/q1/z2/cx-media.webp',z_cxa:'img/q1/z2/cx-alta.webp',z_bar2:'img/q1/z2/barril.webp',z_chao:'img/q1/z2/chao.webp',z_palm:'img/q1/z2/palm-a.webp',z_giz:'img/q1/z2/giz.webp',z_gizq:'img/q1/z2/giz-quebrado.webp',z_pena:'img/q1/z2/pena.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
 const IMG={};
 const Z2S={lp:{w:267,h:413,n:10},dl:{w:225,h:386,n:12},dlf:{w:196,h:400,n:12},bar:{w:378,h:322,n:6},men:{w:563,h:507,n:6}};
@@ -260,8 +260,11 @@ function drawBilhetes(){
     const lit=K.lamp?Math.max(0,1-Math.abs(P.x-b.x)/260):0,a=Math.min(1,.16+.1*Math.sin(T*3+i)+lit*1.1);
     ctx.save();ctx.globalAlpha=a;ctx.translate(b.x,G-16);ctx.rotate(-.15+i*.1);
     if(lit>.2){glow(0,0,48)}
-    ctx.fillStyle='#efe0bd';ctx.strokeStyle=SEP.d;ctx.lineWidth=1.6;ctx.fillRect(-14,-10,28,20);ctx.strokeRect(-14,-10,28,20);
-    ctx.strokeStyle='rgba(60,36,14,.7)';ctx.beginPath();for(let k=0;k<3;k++){ctx.moveTo(-9,-5+k*5);ctx.lineTo(9-k*3,-5+k*5)}ctx.stroke();ctx.restore()});
+    const bi=IMG.z_bil;
+    if(bi){const w=62;ctx.drawImage(bi,(lit>.55?1:0)*256,0,256,256,-w/2,-w*.62,w,w)}
+    else{ctx.fillStyle='#efe0bd';ctx.strokeStyle=SEP.d;ctx.lineWidth=1.6;ctx.fillRect(-14,-10,28,20);ctx.strokeRect(-14,-10,28,20);
+    ctx.strokeStyle='rgba(60,36,14,.7)';ctx.beginPath();for(let k=0;k<3;k++){ctx.moveTo(-9,-5+k*5);ctx.lineTo(9-k*3,-5+k*5)}ctx.stroke()}
+    ctx.restore()});
   ctx.restore();
 }
 async function gaveta(){
