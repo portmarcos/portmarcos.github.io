@@ -241,19 +241,26 @@ const KEY='caso_originais_v1';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
 /* ---------------- imagens ---------------- */
-const SRC={detF:'q1/detetive-f',det:'q1/detetive',cap:'q1/capanga',plat:'q1/k-plataforma',caixote:'q1/k-caixote',chao:'q1/k-chao',barril:'q1/k-barril',vapor:'q1/i-vapor',
-  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
+const SRC={detF:'real/detetive-f',det:'real/detetive',cap:'real/capanga',plat:'q1/k-plataforma',caixote:'real/caixote',chao:'q1/k-chao',barril:'real/barril',vapor:'q1/i-vapor',
+  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'real/lamparina',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
   bgCheg:'q3/bg-chegada-real',bgCana:'q3/bg-canavial-real',bgRio:'q3/bg-rio-real',bgSombra:'q3/bg-sombra-real',moendaR:'q3/moenda',tachosR:'q3/tachos',
-  carlos:'q3/carlos',cang:'q3/cang',trab:'q3/trab',cozi:'q3/cozi',usina:'kit/chefe-usina',
-  boi:'q3/boi',marimb1:'q3/marimb1',marimb2:'q3/marimb2',marimb3:'q3/marimb3',cobra:'q3/cobra',galo:'q3/galo',
-  carro:'q3/carro',tacho:'q3/tacho',cana:'q3/cana',garapa:'q3/garapa',engr:'q3/engr',
-  canoa:'q3/canoa',tronco:'q3/tronco',telhado:'q3/telhado',galinha:'q3/galinha',cabrito:'q3/cabrito',
-  cadeira:'q3/cadeira',chave:'q3/chave',alcapao:'q3/alcapao'};
-Object.assign(SRC,{chaoR:'kit/chao-terra',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira',porteira:'kit/k-porteira',escada:'kit/k-escada',canaR:'kit/cana-frente',lobo:'kit/bicho-sombra'});
+  carlos:'real/carlos',cang:'real/cang',trab:'real/trab',cozi:'real/cozi',usina:'kit/chefe-usina',
+  boi:'real/boi',marimb1:'real/marimb1',marimb2:'real/marimb2',marimb3:'real/marimb3',cobra:'real/cobra',galo:'real/galo',
+  carro:'real/carro',tacho:'q3/tacho',cana:'real/cana',garapa:'real/garapa',engr:'real/engr-grande',
+  canoa:'real/canoa',tronco:'real/tronco',telhado:'real/telhado',galinha:'real/galinha',cabrito:'real/cabrito',
+  cadeira:'real/cadeira',chave:'real/chave',alcapao:'q3/alcapao'};
+Object.assign(SRC,{engrG:'real/engr-grande',engrP:'real/engr-pequena',bolan:'real/bolandeira',esteira:'real/esteira',chaoR:'kit/chao-terra',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira',porteira:'kit/k-porteira',escada:'kit/k-escada',canaR:'kit/cana-frente',lobo:'kit/bicho-sombra'});
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando o engenho… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
-function loadAll(){return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
-const SH={det:{w:269,h:232,s:.47},cap:{w:214,h:242,s:.46},carlos:{w:430,h:306,s:.27},cang:{w:227,h:306,s:.36},trab:{w:280,h:306,s:.36},cozi:{w:190,h:306,s:.36},usina:{w:203,h:267,s:1.02}};
+/*GANCHOS-ARTE: arquivos opcionais em img/real/ (se existirem, entram sozinhos; senão fica a arte atual)
+  detetive-real-D / detetive-f-real-D = 4 quadros de escalada (de costas) lado a lado; paginas-real-v2 = 2 páginas lado a lado (pag1|pag2);
+  retratos: ret-guarda-real (Salvador), ret-menino-sorr-real e ret-menina-brav-real (Sertão) */
+const OPTART={detD:'real/detetive-real-D',detFD:'real/detetive-f-real-D',pags:'real/paginas-real-v2'};
+const OPTPORT=[];
+function loadOpt(){Object.entries(OPTART).forEach(([k,v])=>{const i=new Image();i.onload=()=>{if(k==='pags'){const w=Math.floor(i.width/2);['pag1','pag2'].forEach((n,j)=>{const c=document.createElement('canvas');c.width=w;c.height=i.height;c.getContext('2d').drawImage(i,j*w,0,w,i.height,0,0,w,i.height);IMG[n]=c});return}IMG[k]=i;const b=k==='detD'?SH.det:SH.detF;SH[k]={w:i.width/4,h:i.height,s:.47*b.h/i.height}};i.onerror=()=>{};i.src='img/'+v+'.webp'});
+  OPTPORT.forEach(([k,v])=>{const i=new Image();i.onload=()=>{if(PERSONAGENS[k])PERSONAGENS[k].img='img/real/'+v+'.webp'};i.onerror=()=>{};i.src='img/real/'+v+'.webp'})}
+function loadAll(){loadOpt();return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
+const SH={det:{w:192,h:204,s:0.47},cap:{w:162,h:216,s:0.46},carlos:{w:172,h:252,s:0.331},cang:{w:158,h:252,s:0.443},trab:{w:230,h:251,s:0.443},cozi:{w:120,h:251,s:0.443},usina:{w:203,h:267,s:1.02},detF:{w:188,h:231,s:.47}};
 
 /* ---------------- opções e dificuldade ---------------- */
 const OPT=Object.assign({mus:.7,sfx:.8,amb:.6,shake:true,big:false,dif:'normal'},(()=>{try{return JSON.parse(localStorage.getItem('caso_opcoes'))||{}}catch(e){return{}}})());
@@ -878,12 +885,12 @@ function trechoOv(key,o={}){return new Promise(res=>{const tr=key?SERTAO.TRECHOS
       if(ok){score+=100;S.stats.acertos++;SFX.ok()}else{S.stats.erros++;SFX.bad()}
       ov.querySelector('#rfb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Isso! +100.':'Não foi bem assim.'}</b> ${esc(D.e)}</div>`;bc.disabled=false;updHud()}})}})}
 let silvinoOk=false,sombraDone=false,salvos=0;
-PERSONAGENS.carlos={nome:'Carlos',img:'img/q3/ret-carlos.webp'};
-PERSONAGENS.coronel={nome:'Coronel José Paulino',img:'img/q3/ret-coronel.webp'};
-PERSONAGENS.totonha={nome:'Velha Totonha',img:'img/q3/ret-totonha.webp'};
-PERSONAGENS.cozinheira={nome:'Cozinheira da casa-grande',img:'img/q3/ret-cozinheira.webp'};
-PERSONAGENS.silvino={nome:'Antônio Silvino',img:'img/q3/ret-silvino.webp'};
-PERSONAGENS.trabalhador={nome:'Trabalhador do eito',img:'img/q3/ret-trab.webp'};
+PERSONAGENS.carlos={nome:'Carlos',img:'img/real/ret-carlos.webp'};
+PERSONAGENS.coronel={nome:'Coronel José Paulino',img:'img/real/ret-coronel.webp'};
+PERSONAGENS.totonha={nome:'Velha Totonha',img:'img/real/ret-totonha.webp'};
+PERSONAGENS.cozinheira={nome:'Cozinheira da casa-grande',img:'img/real/ret-cozinheira.webp'};
+PERSONAGENS.silvino={nome:'Antônio Silvino',img:'img/real/ret-silvino.webp'};
+PERSONAGENS.trabalhador={nome:'Trabalhador do eito',img:'img/real/ret-trab.webp'};
 PERSONAGENS.usina={nome:'A Usina',img:'img/q3/ret-usina.webp'};
 const HQ=[
   {img:'img/q3/hq1.webp',tit:'Várzea do Paraíba · começo do século XX',t:'O trem do interior para numa estaçãozinha cercada de canaviais. O telegrama de Anselmo foi claro: o Censor passou por aqui.'},
@@ -910,7 +917,7 @@ async function talkCozinheira(){await say([{q:'cozinheira',t:'Bem-vindo ao Santa
 async function talkTrab(){await say([{q:'trabalhador',t:'Do sol nascer ao sol se pôr, no eito. A cana do coronel não espera, moço.'},{q:'trabalhador',t:'O menino Carlos vem aqui ver a gente trabalhar. Para ele é festa. Para nós, é a vida inteira.'},{q:'detetive',t:'O romance é contado pelos olhos do neto do dono. O trabalho pesado de quem corta a cana aparece, mas visto de longe.'}]);
   if(!trechos.moagem){score+=50;updHud();await trechoOv('moagem',{pre:'Para o menino, a moagem era o grande espetáculo do engenho:'})}}
 async function talkSilvino(){await say([{q:'silvino',t:'Paz nesta casa. Venho em paz: só quero falar com o velho José Paulino.'},{q:'carlos',t:'É o Antônio Silvino! O cangaceiro das cantorias! Eu já ouvi tanta história dele…'},{q:'detetive',t:'Um cangaceiro famoso batendo à porta de um coronel. O que será que acontece agora?'}]);
-  await new Promise(res=>{const ov=showOv(`<span class="kicker">Episódio do romance · Antônio Silvino</span><h2>O cangaceiro na casa-grande</h2><div class="clue"><img src="img/q3/ret-silvino.webp" alt=""><p>Antônio Silvino, o cangaceiro mais falado da Paraíba, chega ao Santa Rosa. Como o coronel José Paulino recebe o visitante?</p></div>
+  await new Promise(res=>{const ov=showOv(`<span class="kicker">Episódio do romance · Antônio Silvino</span><h2>O cangaceiro na casa-grande</h2><div class="clue"><img src="img/real/ret-silvino.webp" alt=""><p>Antônio Silvino, o cangaceiro mais falado da Paraíba, chega ao Santa Rosa. Como o coronel José Paulino recebe o visitante?</p></div>
     <div class="pick" style="margin-top:12px"><button data-v="a">Manda os capangas expulsá-lo a tiros</button><button data-v="b">Recebe o cangaceiro, sem perder a autoridade</button></div>`);
     ov.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{const a=b.dataset.v==='a';ov.remove();state='play';silvinoOk=true;ach('silvino');score+=50;updHud();
       trechoOv('silvino',{kicker:'Antônio Silvino',title:a?'No livro, não foi assim':'Foi assim no livro',pre:a?'Nada de tiroteio. O que o romance conta é outra coisa:':'Isso mesmo. O romance conta assim:',D:SERTAO.DESAFIOS[1]}).then(res)})});
@@ -1119,7 +1126,7 @@ function drawMoendaBg(al){ctx.save();ctx.globalAlpha=al;const g=ctx.createLinear
   for(let i=0;i<6;i++){const x=i*340-(px*1.2%340),y=150+py;ctx.fillStyle='rgba(10,5,2,.55)';ctx.beginPath();ctx.moveTo(x,VH);ctx.lineTo(x,y+60);ctx.arc(x+110,y+60,110,Math.PI,0);ctx.lineTo(x+220,VH);ctx.fill()}
   [[260,210,120,14,.25],[640,170,90,11,-.33],[860,300,150,16,.2]].forEach(([x,y,r,n,w],i)=>{drawGear(x-(px*.6%1200),y+py,r,n,RT*w,'rgba(90,50,24,.85)','rgba(40,20,8,.9)')});
   const fx=2950-camX,fy=G-camY;const fg=ctx.createRadialGradient(fx,fy,20,fx,fy,420);fg.addColorStop(0,`rgba(255,120,30,${.35+.08*Math.sin(RT*7)})`);fg.addColorStop(1,'rgba(255,90,20,0)');ctx.fillStyle=fg;ctx.fillRect(fx-420,fy-420,840,840);ctx.restore()}
-function drawGear(x,y,r,n,a,fill,dark){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=fill;ctx.strokeStyle=dark;ctx.lineWidth=3;ctx.beginPath();
+function drawGear(x,y,r,n,a,fill,dark){if(IMG.engrG&&IMG.engrP){const gi=r>=26?IMG.engrG:IMG.engrP;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.drawImage(gi,-r*1.06,-r*1.06,r*2.12,r*2.12);ctx.restore();return}ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=fill;ctx.strokeStyle=dark;ctx.lineWidth=3;ctx.beginPath();
   for(let i=0;i<n*2;i++){const t=i/(n*2)*Math.PI*2,rr=i%2?r:r*.86,t2=(i+1)/(n*2)*Math.PI*2;ctx.lineTo(Math.cos(t)*rr,Math.sin(t)*rr);ctx.lineTo(Math.cos(t2)*rr,Math.sin(t2)*rr)}ctx.closePath();ctx.fill();ctx.stroke();
   ctx.fillStyle=dark;ctx.beginPath();ctx.arc(0,0,r*.2,0,7);ctx.fill();ctx.lineWidth=r*.09;ctx.strokeStyle=dark;for(let i=0;i<5;i++){const t=i/5*Math.PI*2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(t)*r*.72,Math.sin(t)*r*.72);ctx.stroke()}
   ctx.beginPath();ctx.arc(0,0,r*.72,0,7);ctx.stroke();ctx.restore()}
@@ -1163,10 +1170,10 @@ function drawMain(sx,sy){
   if(IMG.moendaR){const mi=IMG.moendaR,mh=250,mw=mh*mi.width/mi.height;ctx.drawImage(mi,3340-mw/2,G+4-mh,mw,mh)}
   if(IMG.tachosR&&Lv.tachos.length){const xs=Lv.tachos.map(t=>t.x),cx=(Math.min(...xs)+Math.max(...xs))/2,ti=IMG.tachosR,tw=(Math.max(...xs)-Math.min(...xs))+150,th=tw*ti.height/ti.width;ctx.drawImage(ti,cx-tw/2,G+4-th,tw,th)}
   else for(const t of Lv.tachos){decoImg('tacho',t.x,G+4,68)}
-  if(Lv.wheel){const w=Lv.wheel;if(Math.abs(w.cx-camX-VW/2)<800){ctx.save();ctx.strokeStyle='#4a2810';ctx.lineWidth=8;ctx.beginPath();ctx.arc(w.cx,w.cy,w.r,0,7);ctx.stroke();ctx.lineWidth=5;for(let i=0;i<8;i++){const a=w.a+i*Math.PI/4;ctx.beginPath();ctx.moveTo(w.cx,w.cy);ctx.lineTo(w.cx+Math.cos(a)*w.r,w.cy+Math.sin(a)*w.r);ctx.stroke()}
+  if(Lv.wheel){const w=Lv.wheel;if(Math.abs(w.cx-camX-VW/2)<800){ctx.save();if(IMG.bolan){ctx.save();ctx.translate(w.cx,w.cy);ctx.rotate(w.a);ctx.drawImage(IMG.bolan,-w.r-8,-w.r-8,2*w.r+16,2*w.r+16);ctx.restore()}else{ctx.strokeStyle='#4a2810';ctx.lineWidth=8;ctx.beginPath();ctx.arc(w.cx,w.cy,w.r,0,7);ctx.stroke();ctx.lineWidth=5;for(let i=0;i<8;i++){const a=w.a+i*Math.PI/4;ctx.beginPath();ctx.moveTo(w.cx,w.cy);ctx.lineTo(w.cx+Math.cos(a)*w.r,w.cy+Math.sin(a)*w.r);ctx.stroke()}}
     ctx.fillStyle='#2b1608';ctx.fillRect(w.cx-12,w.cy,24,G-w.cy);drawGear(w.cx,w.cy,34,10,w.a*2,'#8a5a2c','#2b1608');
     for(const sg of w.segs){const x=(sg.x1+sg.x2)/2;ctx.strokeStyle='#3a1d0b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-30,sg.y1);ctx.lineTo(x,sg.y1-26);ctx.lineTo(x+30,sg.y1);ctx.stroke();tileH('plat',sg.x1,sg.x2,sg.y1-4,40)}ctx.restore()}}
-  const cv2=Lv.conv;if(cv2&&cv2.x2>camX&&cv2.x1<camX+VW){ctx.save();ctx.fillStyle='#3a2414';ctx.fillRect(cv2.x1,cv2.y-4,cv2.x2-cv2.x1,22);ctx.fillStyle='#c8a050';for(let x=cv2.x1+((cv2.off%28)+28)%28;x<cv2.x2;x+=28)ctx.fillRect(x,cv2.y-2,12,4);
+  const cv2=Lv.conv;if(cv2&&cv2.x2>camX&&cv2.x1<camX+VW){ctx.save();if(IMG.esteira){const ei=IMG.esteira,eh=(cv2.x2-cv2.x1)*ei.height/ei.width;ctx.drawImage(ei,cv2.x1-6,cv2.y+16-eh,cv2.x2-cv2.x1+12,eh)}else{ctx.fillStyle='#3a2414';ctx.fillRect(cv2.x1,cv2.y-4,cv2.x2-cv2.x1,22);ctx.fillStyle='#c8a050';for(let x=cv2.x1+((cv2.off%28)+28)%28;x<cv2.x2;x+=28)ctx.fillRect(x,cv2.y-2,12,4);}
     [cv2.x1+10,cv2.x2-10].forEach(x=>drawGear(x,cv2.y+8,14,8,-(cv2.off||0)/14,'#8a5a2c','#2b1608'));ctx.fillStyle='rgba(200,180,110,.9)';for(let i=0;i<6;i++){const x=cv2.x1+((i*53+(cv2.off||0))%(cv2.x2-cv2.x1)+(cv2.x2-cv2.x1))%(cv2.x2-cv2.x1);ctx.fillRect(x,cv2.y-9,18,5)}ctx.restore()}
   const ch=Lv.chamine;if(ch&&ch.x2>camX-60&&ch.x1<camX+VW+60){ctx.save();ctx.fillStyle='#7a3a20';ctx.fillRect(ch.x1+12,ch.top-40,ch.x2-ch.x1-24,G-ch.top+40);ctx.strokeStyle='rgba(30,10,4,.5)';ctx.lineWidth=1;for(let y=ch.top-40;y<G;y+=14){ctx.beginPath();ctx.moveTo(ch.x1+12,y);ctx.lineTo(ch.x2-12,y);ctx.stroke()}
     ctx.fillStyle='#4a1c0c';ctx.fillRect(ch.x1+2,ch.top-50,ch.x2-ch.x1-4,14);ctx.restore()}
@@ -1245,14 +1252,14 @@ function drawCommon(){
   for(const s of Lv.spikes){ctx.save();ctx.translate(s.x,G+2);ctx.scale(1+Math.sin(RT*3+s.x)*.04,1);img('cobra',-30,-46,60,46);ctx.restore()}
   drawCacto();
   drawBaleia();
-  for(const e of Lv.enemies){let f=Math.floor(e.an)%4;if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
+  for(const e of Lv.enemies){let f=[1,2,3,2][Math.floor(e.an)%4];if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
   for(const u of Lv.urubus){const k='marimb'+(1+Math.floor(u.an*2)%3)+SIL(),im=IMG[k];if(!im)continue;const w=im.width*.42,h=im.height*.42;ctx.save();ctx.translate(u.x,u.y);if(u.dir<0)ctx.scale(-1,1);if(u.st==='dead')ctx.rotate(.7);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const k of Lv.rocks){ctx.save();ctx.translate(k.x,k.y-22);ctx.rotate(k.rot);img('barril',-19,-24,38,48);ctx.restore()}
   if(arrib)for(const b of arrib.birds){const k=b.st==='drink'?'arr3':['arr1','arr2'][Math.floor(b.an)%2],im=IMG[k];if(!im)continue;const w=im.width*.32,h=im.height*.32;ctx.save();ctx.translate(b.x,b.y-h/2);if((b.f||1)<0)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const p of Lv.pages){if(p.got)continue;const bb=Math.sin(p.t*3)*5;ctx.save();ctx.translate(p.x,p.y+bb);ctx.rotate(Math.sin(p.t*2)*.25);img(p.t%2>1?'pag2':'pag1',-14,-9,28,17);ctx.restore()}
-  for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-18,l.y-24+Math.sin(T*3)*3,36,26)}
+  for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-12,l.y-32+Math.sin(T*3)*3,24,42)}
   for(const c of Lv.cabacas)if(!c.got)img('garapa',c.x-24,c.y-22+Math.sin(T*3+c.x)*3,48,32);
-  for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-18,h.y-24,36,26);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('chave',h.x-16,h.y-22,26,44);else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
+  for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-12,h.y-32,24,42);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('chave',h.x-16,h.y-22,26,44);else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
   for(const p of projs){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);img('pag1',-12,-7,24,14);ctx.restore()}
   drawCheckpoints();{const p0=P,k0=K;for(const q of PLAYERS.slice().reverse()){P=q;K=q.K;drawPlayer()}P=p0;K=k0};drawAvisos()
   drawArmas();
@@ -1272,14 +1279,14 @@ function bubble(x,y,nome,text){ctx.save();ctx.font='14px Lora, Georgia, serif';c
   ctx.fillStyle='#2b1a0d';ctx.font='14px Lora, Georgia, serif';lines.forEach((l,i)=>ctx.fillText(l,bx+11,by+33+i*lh));ctx.restore()}
 function drawPlayer(){
   let f=5;const run=Math.abs(P.vx)>20;
-  if(P.climb)f=Math.floor(P.an*3)%2?7:6;
+  if(P.climb)f=Math.floor(P.an*3)%2?15:6;
   else if(P.hurt>0)f=12;else if(P.throwT>0)f=P.throwT>.18?10:11;
-  else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%6;
+  else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%5;else if(P.ground&&K.down)f=16;
   const al=(P.inv>0&&Math.sin(T*30)>0?.35:1)*(P.hidden&&Lv.sold&&!Lv.sold.fin?.5:1);
   if(P.cesta)drawCesta(P.x,P.y-P.h-14,.8);
   const fem=P.gen==='f'&&IMG.detF,alt=COOP&&P.id===1&&!fem;if(fem&&f===5&&!run)f=14;
   if(alt)ctx.filter='hue-rotate(185deg) saturate(.85)';
-  sheet((fem?'detF':'det')+SIL(),SH.det,f,P.x,P.y,P.face<0&&!P.climb,al);ctx.filter='none';
+  {const dk=fem?'detFD':'detD';if(P.climb&&IMG[dk]&&SH[dk])sheet(dk,SH[dk],Math.floor(P.an*3)%4,P.x,P.y,false,al);else sheet((fem?'detF':'det')+SIL(),fem?SH.detF:SH.det,f,P.x,P.y,P.face<0&&!P.climb,al)}ctx.filter='none';
   if(COOP){const c=P.id?'#5fd0c4':'#ffcf7a';ctx.save();ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';const t=(P.nome||'J'+(P.id+1)).slice(0,12),w=ctx.measureText(t).width+12;
     ctx.fillStyle='rgba(20,10,4,.8)';ctx.beginPath();ctx.roundRect(P.x-w/2,P.y-P.h-34,w,17,6);ctx.fill();ctx.fillStyle=c;ctx.fillText(t,P.x,P.y-P.h-21);
     ctx.beginPath();ctx.moveTo(P.x-5,P.y-P.h-17);ctx.lineTo(P.x+5,P.y-P.h-17);ctx.lineTo(P.x,P.y-P.h-11);ctx.fill();ctx.restore()}

@@ -241,16 +241,23 @@ const KEY='caso_originais_v1';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
 /* ---------------- imagens ---------------- */
-const SRC={detF:'q1/detetive-f',det:'q1/detetive',cap:'q1/capanga',plat:'q1/k-plataforma',caixote:'q1/k-caixote',chao:'q1/k-chao',barril:'q1/k-barril',vapor:'q1/i-vapor',
-  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
-  sold:'q2/soldado',bala:'q2/menino1',men2:'q2/menino2',
+const SRC={detF:'real/detetive-f',det:'real/detetive',cap:'real/capanga',plat:'q1/k-plataforma',caixote:'real/caixote',chao:'q1/k-chao',barril:'real/barril',vapor:'q1/i-vapor',
+  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'real/lamparina',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
+  sold:'real/soldado',bala:'real/menino1',men2:'real/menino2',
   bgRua:'q6/bg-rua'};
 Object.assign(SRC,{minaR:'q6/mina-ferro',chefeS:'kit/chefe-pedra',chaoR:'kit/chao-calcamento',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira',escada:'kit/k-escada',lampiaoR:'kit/k-lampiao',igrejaR:'kit/igreja-itabira',pedraR:'kit/pedra-rua',cadernoR:'kit/caderno-aberto'});
 const CHEFE={w:225,h:216,s:1.25};
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando as ladeiras… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
-function loadAll(){return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
-const SH={det:{w:269,h:232,s:.47},cap:{w:214,h:242,s:.46},sold:{w:177,h:304,s:.36},bala:{w:144,h:220,s:.44},men2:{w:107,h:165,s:.56}};
+/*GANCHOS-ARTE: arquivos opcionais em img/real/ (se existirem, entram sozinhos; senão fica a arte atual)
+  detetive-real-D / detetive-f-real-D = 4 quadros de escalada (de costas) lado a lado; paginas-real-v2 = 2 páginas lado a lado (pag1|pag2);
+  retratos: ret-guarda-real (Salvador), ret-menino-sorr-real e ret-menina-brav-real (Sertão) */
+const OPTART={detD:'real/detetive-real-D',detFD:'real/detetive-f-real-D',pags:'real/paginas-real-v2'};
+const OPTPORT=[];
+function loadOpt(){Object.entries(OPTART).forEach(([k,v])=>{const i=new Image();i.onload=()=>{if(k==='pags'){const w=Math.floor(i.width/2);['pag1','pag2'].forEach((n,j)=>{const c=document.createElement('canvas');c.width=w;c.height=i.height;c.getContext('2d').drawImage(i,j*w,0,w,i.height,0,0,w,i.height);IMG[n]=c});return}IMG[k]=i;const b=k==='detD'?SH.det:SH.detF;SH[k]={w:i.width/4,h:i.height,s:.47*b.h/i.height}};i.onerror=()=>{};i.src='img/'+v+'.webp'});
+  OPTPORT.forEach(([k,v])=>{const i=new Image();i.onload=()=>{if(PERSONAGENS[k])PERSONAGENS[k].img='img/real/'+v+'.webp'};i.onerror=()=>{};i.src='img/real/'+v+'.webp'})}
+function loadAll(){loadOpt();return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
+const SH={det:{w:192,h:204,s:0.47},cap:{w:162,h:216,s:0.46},sold:{w:198,h:252,s:0.437},bala:{w:118,h:223,s:0.44},men2:{w:86,h:167,s:0.56},detF:{w:188,h:231,s:.47}};
 
 /* ---------------- opções e dificuldade ---------------- */
 const OPT=Object.assign({mus:.7,sfx:.8,amb:.6,shake:true,big:false,dif:'normal'},(()=>{try{return JSON.parse(localStorage.getItem('caso_opcoes'))||{}}catch(e){return{}}})());
@@ -1244,14 +1251,14 @@ function drawCommon(){
   for(const s of Lv.spikes){img('cobra',s.x-36,G-48,72,50)}
   drawCacto();
   drawBaleia();
-  for(const e of Lv.enemies){let f=Math.floor(e.an)%4;if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
+  for(const e of Lv.enemies){let f=[1,2,3,2][Math.floor(e.an)%4];if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
   for(const u of Lv.urubus){const k='marimb'+(1+Math.floor(u.an*2)%3)+SIL(),im=IMG[k];if(!im)continue;const w=im.width*.42,h=im.height*.42;ctx.save();ctx.translate(u.x,u.y);if(u.dir<0)ctx.scale(-1,1);if(u.st==='dead')ctx.rotate(.7);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const k of Lv.rocks){ctx.save();ctx.translate(k.x,k.y-22);ctx.rotate(k.rot);img('barril',-19,-24,38,48);ctx.restore()}
   if(arrib)for(const b of arrib.birds){const k=b.st==='drink'?'arr3':['arr1','arr2'][Math.floor(b.an)%2],im=IMG[k];if(!im)continue;const w=im.width*.32,h=im.height*.32;ctx.save();ctx.translate(b.x,b.y-h/2);if((b.f||1)<0)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const p of Lv.pages){if(p.got)continue;const bb=Math.sin(p.t*3)*5;ctx.save();ctx.translate(p.x,p.y+bb);ctx.rotate(Math.sin(p.t*2)*.25);img(p.t%2>1?'pag2':'pag1',-14,-9,28,17);ctx.restore()}
-  for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-18,l.y-24+Math.sin(T*3)*3,36,26)}
+  for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-12,l.y-32+Math.sin(T*3)*3,24,42)}
   for(const c of Lv.cabacas)if(!c.got)img('garapa',c.x-16,c.y-30+Math.sin(T*3+c.x)*3,32,36);
-  for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-18,h.y-24,36,26);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('chave',h.x-22,h.y-26,44,48);else if(h.j===4){ctx.save();const tw=.6+.4*Math.sin(RT*3);ctx.globalAlpha*=tw;drawStar(h.x,h.y-130,13);ctx.fillStyle='#fff2c0';drawStar(h.x,h.y-130,7);ctx.restore()}else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
+  for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-12,h.y-32,24,42);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('chave',h.x-22,h.y-26,44,48);else if(h.j===4){ctx.save();const tw=.6+.4*Math.sin(RT*3);ctx.globalAlpha*=tw;drawStar(h.x,h.y-130,13);ctx.fillStyle='#fff2c0';drawStar(h.x,h.y-130,7);ctx.restore()}else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
   for(const p of projs){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);img('pag1',-12,-7,24,14);ctx.restore()}
   drawCheckpoints();{const p0=P,k0=K;for(const q of PLAYERS.slice().reverse()){P=q;K=q.K;drawPlayer()}P=p0;K=k0};drawAvisos()
   drawArmas();
@@ -1271,14 +1278,14 @@ function bubble(x,y,nome,text){ctx.save();ctx.font='14px Lora, Georgia, serif';c
   ctx.fillStyle='#2b1a0d';ctx.font='14px Lora, Georgia, serif';lines.forEach((l,i)=>ctx.fillText(l,bx+11,by+33+i*lh));ctx.restore()}
 function drawPlayer(){
   let f=5;const run=Math.abs(P.vx)>20;
-  if(P.climb)f=Math.floor(P.an*3)%2?7:6;
+  if(P.climb)f=Math.floor(P.an*3)%2?15:6;
   else if(P.hurt>0)f=12;else if(P.throwT>0)f=P.throwT>.18?10:11;
-  else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%6;
+  else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%5;else if(P.ground&&K.down)f=16;
   const al=(P.inv>0&&Math.sin(T*30)>0?.35:1)*(P.hidden&&Lv.sold&&!Lv.sold.fin?.5:1);
   if(P.cesta)drawCesta(P.x,P.y-P.h-14,.8);
   const fem=P.gen==='f'&&IMG.detF,alt=COOP&&P.id===1&&!fem;if(fem&&f===5&&!run)f=14;
   if(alt)ctx.filter='hue-rotate(185deg) saturate(.85)';
-  sheet((fem?'detF':'det')+SIL(),SH.det,f,P.x,P.y,P.face<0&&!P.climb,al);ctx.filter='none';
+  {const dk=fem?'detFD':'detD';if(P.climb&&IMG[dk]&&SH[dk])sheet(dk,SH[dk],Math.floor(P.an*3)%4,P.x,P.y,false,al);else sheet((fem?'detF':'det')+SIL(),fem?SH.detF:SH.det,f,P.x,P.y,P.face<0&&!P.climb,al)}ctx.filter='none';
   if(COOP){const c=P.id?'#5fd0c4':'#ffcf7a';ctx.save();ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';const t=(P.nome||'J'+(P.id+1)).slice(0,12),w=ctx.measureText(t).width+12;
     ctx.fillStyle='rgba(20,10,4,.8)';ctx.beginPath();ctx.roundRect(P.x-w/2,P.y-P.h-34,w,17,6);ctx.fill();ctx.fillStyle=c;ctx.fillText(t,P.x,P.y-P.h-21);
     ctx.beginPath();ctx.moveTo(P.x-5,P.y-P.h-17);ctx.lineTo(P.x+5,P.y-P.h-17);ctx.lineTo(P.x,P.y-P.h-11);ctx.fill();ctx.restore()}
