@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" as="image" href="img/capa.webp">
 <title>Fase 1 · Zona 2 · O menino é pai do homem</title>
 <meta name="description" content="O Caso dos Narradores Trocados — Fase 1, zona 2: a infância de Brás Cubas (Memórias Póstumas, Machado de Assis).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,11 +12,11 @@
 <style>
 :root{--ink:#14100f;--paper:#efe3cf;--amber:#e3a84a;--amber2:#ffd98a;--rust:#8a2d1c;--ok:#4c8a4a;--bad:#b0301f;--muted:#bba98a;--violet:#8a6a3a}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0a0603;color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:linear-gradient(rgba(10,6,3,.35),rgba(10,6,3,.55)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;cursor:pointer;color:inherit}
 .hidden{display:none!important}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:#000;box-shadow:0 0 60px #000;overflow:hidden}
+#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:linear-gradient(rgba(10,6,3,.2),rgba(10,6,3,.4)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);box-shadow:0 0 60px #000;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;pointer-events:none;z-index:5;background:linear-gradient(180deg,rgba(12,7,3,.8),transparent)}
 .hs{font-family:'Special Elite',monospace;font-size:clamp(.7rem,1.4vw,1rem);background:rgba(24,14,7,.72);border:1px solid #7a5a30;border-radius:8px;padding:3px 9px;white-space:nowrap}
@@ -34,6 +35,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #dlg .x{font-size:clamp(.85rem,1.8vw,1.2rem);line-height:1.45}
 #dlg .k{align-self:flex-end;font-size:.75rem;color:var(--muted);animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.3}}
+.ov:empty{background:transparent!important}
 .ov{position:absolute;inset:0;z-index:20;background:rgba(11,6,3,.93);display:flex;align-items:center;justify-content:center;padding:3%;overflow:auto}
 .panel{background:linear-gradient(180deg,#2a1b0e,#1b1109);border:2px solid #9a7545;border-radius:16px;padding:clamp(12px,2.4vw,26px);max-width:min(860px,100%);width:100%;box-shadow:0 12px 50px #000}
 .panel h2{font-family:'Playfair Display',serif;color:var(--amber2);font-size:clamp(1.1rem,2.8vw,1.8rem);margin-bottom:8px}
@@ -99,7 +101,7 @@ const $=id=>document.getElementById(id);
 const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
- bgi:'img/q1/bg-infancia.webp',prud:'img/q1/prudencio.webp',retPrud:'img/q1/ret-prud-menino.webp',retQuincas:'img/q1/ret-quincas.webp',eul:'img/q1/eulalia.webp',ludg:'img/q1/ludgero-retrato.webp',ludgA:'img/q1/ludgero.webp',
+ bgi:'img/q1/bg-infancia.webp',prud:'img/q1/prudencio.webp',retPrud:'img/q1/ret-prud-menino.webp',retQuincas:'img/q1/ret-quincas.webp',eul:'img/q1/eulalia.webp',ludg:'img/q1/ludgero-retrato.webp',
  z_lp:'img/q1/z2/ludgero-poses.webp',z_bil:'img/realista/bilhetes.webp',z_dl:'img/q1/z2/det-luta.webp',z_dlf:'img/q1/z2/detf-luta.webp',z_bar:'img/q1/z2/barata.webp',z_men:'img/q1/z2/menino.webp',z_mesa:'img/q1/z2/mesa.webp',z_lousa:'img/q1/z2/lousa.webp',z_tacho:'img/q1/z2/tacho.webp',z_esp:'img/q1/z2/espadim.webp',z_p0:'img/q1/z2/porta-fechada.webp',z_p1:'img/q1/z2/porta-aberta.webp',z_cxb:'img/q1/z2/cx-baixa.webp',z_cxm:'img/q1/z2/cx-media.webp',z_cxa:'img/q1/z2/cx-alta.webp',z_bar2:'img/q1/z2/barril.webp',z_chao:'img/q1/z2/chao.webp',z_palm:'img/q1/z2/palm-a.webp',z_giz:'img/q1/z2/giz.webp',z_gizq:'img/q1/z2/giz-quebrado.webp',z_pena:'img/q1/z2/pena.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
 const IMG={};

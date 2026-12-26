@@ -187,7 +187,7 @@
     <div id="typing"><div class="dots"><span></span><span></span><span></span></div></div>
   </div>
   <div id="interact">
-    <span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Invocando o defunto autor…</span>
+    <span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Invocando o defunto autor…</span>
   </div>
 </div>
 
@@ -587,7 +587,7 @@ function bras(situation,extra={}){
 async function init(){
   dots();startTimer();
   document.addEventListener('click',()=>{if(!audioCtx)startMusic();},{once:true});
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Invocando o defunto autor…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Invocando o defunto autor…</span>');
   showTyping();const txt=await bras('intro');
   hideTyping();addMsg('bras',txt);
   await delay(1200);startPhase();
@@ -621,7 +621,7 @@ async function answer(idx){
   const ok=(idx===q.correct);
   addMsg('player',`— ${idx===0?q.opt1:q.opt2}`);
   G.answered.push(ok);dots();
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás pondera…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás pondera…</span>');
   showTyping();
   const txt=await bras(ok?'correct':'wrong',{label:q.label,rule:q.rule});
   hideTyping();addMsg('bras',txt);
@@ -638,7 +638,7 @@ async function answer(idx){
 
 async function transHints(){
   if(G.busy)return;G.busy=true;
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás prepara a pista…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás prepara a pista…</span>');
   showTyping();const txt=await bras('qs_done');
   hideTyping();addMsg('bras',txt);
   G.busy=false;
@@ -649,7 +649,7 @@ async function giveHint(){
   if(G.busy)return;
   if(G.hints>=3){revealBook();return;}
   G.busy=true;
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás sussurra do além…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás sussurra do além…</span>');
   showTyping();const txt=await bras('hint');
   hideTyping();addMsg('bras',txt);
   G.hints++;G.bookMode=true;G.busy=false;
@@ -679,7 +679,7 @@ async function guessBook(){
   const ph=PHASES[G.phase];
   const ok=ph.aliases.some(a=>normalize(a)===nrm||nrm.includes(normalize(a))||normalize(a).includes(nrm));
   addMsg('player',`— "${raw}"`);
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás considera…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás considera…</span>');
   showTyping();const txt=await bras(ok?'right_book':'wrong_book',{guess:raw});
   hideTyping();addMsg('bras',txt);
   G.attempts++;G.busy=false;
@@ -689,7 +689,7 @@ async function guessBook(){
 
 async function revealBook(){
   G.busy=true;
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás revela o segredo…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás revela o segredo…</span>');
   showTyping();const txt=await bras('reveal_book');
   hideTyping();addMsg('bras',txt);
   G.busy=false;setTimeout(()=>advance(),1800);
@@ -749,7 +749,7 @@ async function checkFinal(){
     clearInterval(G.timer);G.busy=false;
     setTimeout(()=>{document.getElementById('vtext').textContent=txt;confetti();document.getElementById('victory').classList.add('show');},2000);
   } else {
-    setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás considera…</span>');
+    setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás considera…</span>');
     showTyping();const txt=await bras('final_wrong',{guess:raw});
     hideTyping();addMsg('bras',txt);
     G.busy=false;setTimeout(startPenalty,800);
@@ -783,5 +783,6 @@ function delay(ms){return new Promise(r=>setTimeout(r,ms));}
 
 document.addEventListener('DOMContentLoaded',init);
 </script>
-<script defer src="/assets/lantern.js"></script></body>
+<script defer src="/assets/lantern.js"></script><script src="../escape-arte.js"></script>
+</body>
 </html>

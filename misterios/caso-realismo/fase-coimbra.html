@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" as="image" href="img/capa.webp">
 <title>Fase 1 · Zona 4 · Coimbra e o almocreve</title>
 <meta name="description" content="O Caso dos Narradores Trocados — Fase 1, zona 4: Coimbra e o almocreve (Memórias Póstumas, Machado de Assis).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,11 +12,11 @@
 <style>
 :root{--ink:#14100f;--paper:#efe3cf;--amber:#e3a84a;--amber2:#ffd98a;--rust:#8a2d1c;--ok:#4c8a4a;--bad:#b0301f;--muted:#bba98a;--violet:#8a6a3a}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0a0603;color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:linear-gradient(rgba(10,6,3,.35),rgba(10,6,3,.55)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;cursor:pointer;color:inherit}
 .hidden{display:none!important}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:#000;box-shadow:0 0 60px #000;overflow:hidden}
+#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:linear-gradient(rgba(10,6,3,.2),rgba(10,6,3,.4)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);box-shadow:0 0 60px #000;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;pointer-events:none;z-index:5;background:linear-gradient(180deg,rgba(12,7,3,.8),transparent)}
 .hs{font-family:'Special Elite',monospace;font-size:clamp(.7rem,1.4vw,1rem);background:rgba(24,14,7,.72);border:1px solid #7a5a30;border-radius:8px;padding:3px 9px;white-space:nowrap}
@@ -34,6 +35,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #dlg .x{font-size:clamp(.85rem,1.8vw,1.2rem);line-height:1.45}
 #dlg .k{align-self:flex-end;font-size:.75rem;color:var(--muted);animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.3}}
+.ov:empty{background:transparent!important}
 .ov{position:absolute;inset:0;z-index:20;background:rgba(11,6,3,.93);display:flex;align-items:center;justify-content:center;padding:3%;overflow:auto}
 .panel{background:linear-gradient(180deg,#2a1b0e,#1b1109);border:2px solid #9a7545;border-radius:16px;padding:clamp(12px,2.4vw,26px);max-width:min(860px,100%);width:100%;box-shadow:0 12px 50px #000}
 .panel h2{font-family:'Playfair Display',serif;color:var(--amber2);font-size:clamp(1.1rem,2.8vw,1.8rem);margin-bottom:8px}
@@ -99,9 +101,14 @@ const $=id=>document.getElementById(id);
 const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
- bgi:'img/q1/bg-estrada-coimbra.webp',marc:'img/q1/marcela.webp',retMarc:'img/q1/ret-marcela.webp',almo:'img/q1/almocreve.webp',bgCais:'img/q1/bg-cais.webp',navio:'img/q1/navio.webp',caisBarril:'img/q1/cais-barril.webp',caisGaiv:'img/q1/cais-gaivota.webp'};
+ bgi:'img/q1/bg-estrada-coimbra.webp',marc:'img/q1/marcela.webp',retMarc:'img/q1/ret-marcela.webp',almo:'img/q1/almocreve.webp',bgCais:'img/q1/bg-cais.webp',navio:'img/q1/navio.webp',prancha:'img/q1/prancha.webp',caisBarril:'img/q1/cais-barril.webp',caisGaiv:'img/q1/cais-gaivota.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
+Object.assign(SRC,{chaoK:'img/q1/chao-terra.webp',propsK:'img/q1/props-salao.webp',fachK:'img/q1/fachadas.webp'});
 const IMG={};
+const CHK={top:40,sc:.34,fill:'#6b4a2a'};
+function propK(f,x,s){const i=IMG.propsK;if(!i)return false;const cw=i.width/8,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+function fachK(f,x,s){const i=IMG.fachK;if(!i)return false;const cw=i.width/5,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+
 Object.assign(SRC,{dLiv:'img/q1/d/livros.webp'});
 const SH={det:{w:269,h:232,s:.47},bras:{w:137,h:340,s:.37},hipo:{w:303,h:230,s:.6},marc:{w:242,h:340,s:.37}};
 function loadAll(cb){
@@ -417,8 +424,8 @@ function drawFigures(){
   /* navio atracado */
   const nx=900;ctx.fillStyle='#4a3020';ctx.beginPath();ctx.moveTo(nx-110,G-40);ctx.lineTo(nx+110,G-40);ctx.lineTo(nx+80,G);ctx.lineTo(nx-80,G);ctx.closePath();ctx.fill();ctx.fillStyle='#2a1c14';ctx.fillRect(nx-3,G-190,6,150);ctx.fillStyle='#efe0c0';ctx.beginPath();ctx.moveTo(nx+3,G-186);ctx.lineTo(nx+70,G-110);ctx.lineTo(nx+3,G-60);ctx.closePath();ctx.fill();
   /* portão da Universidade */
-  const ux=1750;ctx.fillStyle='#b8a074';ctx.fillRect(ux-70,G-150,140,150);ctx.fillStyle='#5a4228';ctx.beginPath();ctx.moveTo(ux-34,G);ctx.lineTo(ux-34,G-90);ctx.arc(ux,G-90,34,Math.PI,0);ctx.lineTo(ux+34,G);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#e9e2d0';ctx.fillRect(ux-60,G-178,120,22);ctx.fillStyle='#2a1c14';ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('UNIVERSIDADE',ux,G-162);
+  ctx.save();if(fachK(0,1750,1.35))ctx.globalAlpha=0;const ux=1750;ctx.fillStyle='#b8a074';ctx.fillRect(ux-70,G-150,140,150);ctx.fillStyle='#5a4228';ctx.beginPath();ctx.moveTo(ux-34,G);ctx.lineTo(ux-34,G-90);ctx.arc(ux,G-90,34,Math.PI,0);ctx.lineTo(ux+34,G);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#e9e2d0';ctx.fillRect(ux-60,G-178,120,22);ctx.fillStyle='#2a1c14';ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('UNIVERSIDADE',ux,G-162);ctx.restore();
   /* almocreve e jumento (somem durante a corrida ao cais) */
   if(!PIER.on){const ax=2600,b=Math.sin(T*2)*1.5;
   ctx.fillStyle='#8a8478';ctx.beginPath();ctx.ellipse(ax+40,G-48,40,22,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(ax+82,G-70,14,18,.4,0,7);ctx.fill();ctx.fillRect(ax+76,G-100,6,22);ctx.fillRect(ax+86,G-98,6,22);
@@ -428,9 +435,9 @@ function drawFigures(){
   ctx.fillStyle='#3a2a1a';ctx.fillRect(ax-26,G-30,12,30);ctx.fillRect(ax-10,G-30,12,30);
   }}
   /* estalagem em Veneza (some durante a corrida ao cais) */
-  if(!PIER.on){const vx=3200;ctx.fillStyle='#d0a070';ctx.fillRect(vx-70,G-130,140,130);ctx.fillStyle='#8f3d27';ctx.beginPath();ctx.moveTo(vx-82,G-130);ctx.lineTo(vx,G-176);ctx.lineTo(vx+82,G-130);ctx.closePath();ctx.fill();
+  if(!PIER.on){const vx=3200;ctx.save();if(fachK(1,3200,1.35))ctx.globalAlpha=0;ctx.fillStyle='#d0a070';ctx.fillRect(vx-70,G-130,140,130);ctx.fillStyle='#8f3d27';ctx.beginPath();ctx.moveTo(vx-82,G-130);ctx.lineTo(vx,G-176);ctx.lineTo(vx+82,G-130);ctx.closePath();ctx.fill();
   ctx.fillStyle='#4a3a28';ctx.fillRect(vx-18,G-76,36,76);ctx.fillStyle='rgba(255,215,130,.85)';ctx.fillRect(vx-56,G-100,26,30);ctx.fillRect(vx+30,G-100,26,30);
-  ctx.fillStyle='#e9e2d0';ctx.fillRect(vx-34,G-158,68,18);ctx.fillStyle='#2a1c14';ctx.font='bold 11px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('LOCANDA',vx,G-145);}
+  ctx.fillStyle='#e9e2d0';ctx.fillRect(vx-34,G-158,68,18);ctx.fillStyle='#2a1c14';ctx.font='bold 11px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('LOCANDA',vx,G-145);ctx.restore();}
   /* cais final */
   const dx=3500;ctx.fillStyle='#4a3a2a';ctx.fillRect(dx-60,G-14,120,14);ctx.fillStyle='#2a1c14';ctx.fillRect(dx-6,G-130,12,116);
   ctx.fillStyle=F.porta?'#f4e4c0':'#bda98a';ctx.beginPath();ctx.moveTo(dx+6,G-128);ctx.lineTo(dx+90,G-70);ctx.lineTo(dx+6,G-34);ctx.closePath();ctx.fill();
@@ -538,7 +545,7 @@ function drawPier(){
   ctx.fillStyle='rgba(200,200,190,'+(.25+.1*Math.sin(T*3))+')';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(sx+330+i*16-f*20,G-90-i*22-(T*30%20),10+i*4,0,7);ctx.fill()}
   }
   /* prancha que se ergue conforme o tempo passa */
-  ctx.save();ctx.translate(dx+8,G-22);ctx.rotate(-f*.55);ctx.fillStyle='#8a6a3a';ctx.fillRect(0,-4,sx-dx+10,8);ctx.restore();
+  ctx.save();ctx.translate(dx+8,G-22);ctx.rotate(-f*.55);if(IMG.prancha){const pl=sx-dx+10,ph=Math.min(26,pl*IMG.prancha.height/IMG.prancha.width);ctx.drawImage(IMG.prancha,0,-ph*.78,pl,ph)}else{ctx.fillStyle='#8a6a3a';ctx.fillRect(0,-4,sx-dx+10,8)}ctx.restore();
   for(const b of PIER.bar){if(IMG.caisBarril){const bw=40,bh=bw*IMG.caisBarril.height/IMG.caisBarril.width;ctx.save();ctx.fillStyle='rgba(30,16,6,.35)';ctx.beginPath();ctx.ellipse(b.x,G+1,22,5,0,0,7);ctx.fill();ctx.translate(b.x,G-bh/2+2);ctx.rotate(b.rot);ctx.drawImage(IMG.caisBarril,-bw/2,-bh/2,bw,bh);ctx.restore();continue}
     ctx.save();ctx.translate(b.x,G-19);ctx.rotate(b.rot);ctx.fillStyle='#6a4824';ctx.strokeStyle='#1c1007';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(0,0,19,0,7);ctx.fill();ctx.stroke();ctx.strokeStyle='#caa468';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-19,-6);ctx.lineTo(19,-6);ctx.moveTo(-19,6);ctx.lineTo(19,6);ctx.stroke();ctx.restore()}
   if(IMG.caisGaiv){const gx=camX+CW+60-((PIER.t*85+T*0)%(CW+220)),gy=96+Math.sin(T*2.2+gx*.01)*14,gw=34,gh=gw*IMG.caisGaiv.height/IMG.caisGaiv.width;ctx.save();ctx.translate(gx,gy);ctx.rotate(Math.sin(T*8)*.06);ctx.scale(-1,1);ctx.drawImage(IMG.caisGaiv,-gw/2,-gh/2,gw,gh);ctx.restore()}
@@ -614,6 +621,7 @@ function drawGroundSepia(){
   const x0=Math.max(0,camX-20),x1=Math.min(WW,camX+CW+20);
   const gg=ctx.createLinearGradient(0,G,0,CH);gg.addColorStop(0,'#9c7440');gg.addColorStop(.35,'#6a4824');gg.addColorStop(1,'#2a1a0c');
   for(const [a,b] of groundSegs(x0,x1)){
+    if(IMG.chaoK){const ck=IMG.chaoK,tw=Math.round(ck.width*CHK.sc),th=Math.round(ck.height*CHK.sc),yy=G-2-Math.round(CHK.top*CHK.sc);ctx.save();ctx.beginPath();ctx.rect(a,G-26,b-a,CH-G+46);ctx.clip();ctx.fillStyle=CHK.fill;ctx.fillRect(a,G+8,b-a,CH-G+20);for(let tx=Math.floor(a/tw)*tw;tx<b;tx+=tw)ctx.drawImage(ck,tx,yy,tw+1,th);ctx.restore();continue}
     ctx.fillStyle=gg;ctx.fillRect(a,G,b-a,CH-G+20);
     ctx.save();ctx.beginPath();ctx.rect(a,G,b-a,CH-G+20);ctx.clip();
     for(let r=0;r<4;r++){const y=G+4+r*17,off=(r%2)*29,sw=58;

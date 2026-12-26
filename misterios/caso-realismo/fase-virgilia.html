@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" as="image" href="img/capa.webp">
 <title>Fase 1 · Zona 6 · Virgília e a águia</title>
 <meta name="description" content="O Caso dos Narradores Trocados — Fase 1, zona 6: Virgília, a águia e o pavão (Memórias Póstumas, Machado de Assis).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,11 +12,11 @@
 <style>
 :root{--ink:#14100f;--paper:#efe3cf;--amber:#e3a84a;--amber2:#ffd98a;--rust:#8a2d1c;--ok:#4c8a4a;--bad:#b0301f;--muted:#bba98a;--violet:#8a6a3a}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0a0603;color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:linear-gradient(rgba(10,6,3,.35),rgba(10,6,3,.55)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;cursor:pointer;color:inherit}
 .hidden{display:none!important}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:#000;box-shadow:0 0 60px #000;overflow:hidden}
+#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:linear-gradient(rgba(10,6,3,.2),rgba(10,6,3,.4)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);box-shadow:0 0 60px #000;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;pointer-events:none;z-index:5;background:linear-gradient(180deg,rgba(12,7,3,.8),transparent)}
 .hs{font-family:'Special Elite',monospace;font-size:clamp(.7rem,1.4vw,1rem);background:rgba(24,14,7,.72);border:1px solid #7a5a30;border-radius:8px;padding:3px 9px;white-space:nowrap}
@@ -34,6 +35,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #dlg .x{font-size:clamp(.85rem,1.8vw,1.2rem);line-height:1.45}
 #dlg .k{align-self:flex-end;font-size:.75rem;color:var(--muted);animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.3}}
+.ov:empty{background:transparent!important}
 .ov{position:absolute;inset:0;z-index:20;background:rgba(11,6,3,.93);display:flex;align-items:center;justify-content:center;padding:3%;overflow:auto}
 .panel{background:linear-gradient(180deg,#2a1b0e,#1b1109);border:2px solid #9a7545;border-radius:16px;padding:clamp(12px,2.4vw,26px);max-width:min(860px,100%);width:100%;box-shadow:0 12px 50px #000}
 .panel h2{font-family:'Playfair Display',serif;color:var(--amber2);font-size:clamp(1.1rem,2.8vw,1.8rem);margin-bottom:8px}
@@ -72,6 +74,9 @@ body:not(.touch) #touch{display:none}
 .ci.t{background-position:-26px 0}.ci.p{background-position:-52px 0}.ci.c{background-position:-78px 0}
 .ci.g{width:44px;height:44px;background-size:176px 44px;vertical-align:-14px;margin-right:8px}
 .ci.g.t{background-position:-44px 0}.ci.g.p{background-position:-88px 0}.ci.g.c{background-position:-132px 0}
+
+#ov.casinha .panel{background:rgba(24,14,7,.84)}
+#ov.casinha{background:linear-gradient(rgba(12,7,3,.74),rgba(12,7,3,.78)),url(img/q1/bg-casinha-int.webp) center/cover no-repeat !important}
 </style>
 </head>
 <body>
@@ -99,9 +104,14 @@ const $=id=>document.getElementById(id);
 const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
- bgi:'img/q1/bg-infancia.webp',vir:'img/q1/virgilia.webp',retVir:'img/q1/ret-virgilia.webp',lobo:'img/q1/lobo.webp',retLobo:'img/q1/ret-lobo.webp',loboL:'img/q1/lobo-luta.webp',bgDuelo:'img/q1/bg-duelo.webp',dItens:'img/q1/duelo-itens.webp'};
+ bgi:'img/q1/bg-gamboa.webp',vir:'img/q1/virgilia.webp',retVir:'img/q1/ret-virgilia.webp',lobo:'img/q1/lobo.webp',retLobo:'img/q1/ret-lobo.webp',loboL:'img/q1/lobo-luta.webp',bgDuelo:'img/q1/bg-duelo.webp',dItens:'img/q1/duelo-itens.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
+Object.assign(SRC,{chaoK:'img/q1/chao-terra.webp',propsK:'img/q1/props-salao.webp',fachK:'img/q1/fachadas.webp'});
 const IMG={};
+const CHK={top:40,sc:.34,fill:'#6b4a2a'};
+function propK(f,x,s){const i=IMG.propsK;if(!i)return false;const cw=i.width/8,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+function fachK(f,x,s){const i=IMG.fachK;if(!i)return false;const cw=i.width/5,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+
 Object.assign(SRC,{dPena:'img/q1/d/pena.webp',dAgu:'img/q1/d/aguia.webp'});
 const SH={det:{w:269,h:232,s:.47},bras:{w:137,h:340,s:.37},hipo:{w:303,h:230,s:.6},vir:{w:196,h:340,s:.37},lobo:{w:186,h:340,s:.37},loboL:{w:350,h:340,s:.37}};
 function loadAll(cb){
@@ -230,7 +240,7 @@ function caderno(){
   ov(h+'<button class="btn" id="cdx">Fechar</button>');$('cdx').onclick=()=>{ovClose();state=prev};
 }
 function veredito(){return new Promise(res=>{
-  const prev=state;state='modal';const sel=new Set(),keys=Object.keys(CASO);let erros=0;
+  const prev=state;state='modal';const sel=new Set(),keys=Object.keys(CASO);let erros=0;try{$('ov').classList.add('casinha')}catch(e){}
   const draw=msg=>{
     ov('<h2 style="margin:.2em 0">Fechar o caso</h2><p style="margin:.3em 0;font-size:.92em"><b>Conclusão a provar:</b> '+CASO_CFG.conclusao+' Escolha as <b>duas</b> provas do caderno que sustentam isso.</p>'+keys.map(k=>'<button class="opt'+(sel.has(k)?' ok':'')+'" data-k="'+k+'" style="padding:7px 10px;margin:4px 0;font-size:.88em"><b>'+CASO_NOME[k]+'.</b> '+(F.cl&&F.cl[k]===2?CASO[k]:'(prova ainda não encontrada)')+'</button>').join('')+(msg?'<p style="font-size:.9em">'+msg+'</p>':'')+'<button class="btn" id="vd">Fechar o caso</button>');
     $('ov').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sel.has(k))sel.delete(k);else if(sel.size<2)sel.add(k);draw(msg)});
@@ -241,7 +251,7 @@ function veredito(){return new Promise(res=>{
         if(!certo){sel.clear();CASO_CFG.certas.forEach(k=>sel.add(k))}
         const pts=certo?Math.max(100,400-erros*100):100;
         ov('<h2><i class="ci g c"></i>Caso fechado</h2><p>'+(certo?'Provas certas. ':'Era esta a combinação. ')+CASO_CFG.fecho+'</p><p style="font-size:.85em;opacity:.8">'+CASO_CFG.nota+'</p><button class="btn" id="vok">Continuar (+'+pts+')</button>');
-        $('vok').onclick=()=>{ovClose();state=prev;F.vered=true;addPts(pts,CW/2,200);toast('Caso fechado! +'+pts+' pontos',3200);res()};return}
+        $('vok').onclick=()=>{ovClose();try{$('ov').classList.remove('casinha')}catch(e){}state=prev;F.vered=true;addPts(pts,CW/2,200);toast('Caso fechado! +'+pts+' pontos',3200);res()};return}
       erros++;sel.clear();
       draw('Ainda não. '+CASO_CFG.dicas[Math.min(erros-1,1)]);
     };
@@ -417,13 +427,13 @@ function drawBGproc(){
 function drawFigures(){
   ctx.save();ctx.translate(-camX,0);
   /* casa do Conselheiro Dutra */
-  const hx=900;ctx.fillStyle='#d8c8a0';ctx.fillRect(hx-110,G-170,200,170);ctx.fillStyle='#7a3a2a';ctx.beginPath();ctx.moveTo(hx-126,G-170);ctx.lineTo(hx-10,G-232);ctx.lineTo(hx+106,G-170);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#4a3020';ctx.fillRect(hx-20,G-96,40,96);ctx.fillStyle='rgba(255,215,130,.85)';ctx.fillRect(hx-86,G-126,34,44);ctx.fillRect(hx+32,G-126,34,44);
+  ctx.save();if(fachK(2,900,1.35))ctx.globalAlpha=0;const hx=900;ctx.fillStyle='#d8c8a0';ctx.fillRect(hx-110,G-170,200,170);ctx.fillStyle='#7a3a2a';ctx.beginPath();ctx.moveTo(hx-126,G-170);ctx.lineTo(hx-10,G-232);ctx.lineTo(hx+106,G-170);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#4a3020';ctx.fillRect(hx-20,G-96,40,96);ctx.fillStyle='rgba(255,215,130,.85)';ctx.fillRect(hx-86,G-126,34,44);ctx.fillRect(hx+32,G-126,34,44);ctx.restore();
   /* salão: dois pássaros (águia e pavão) */
   const sx=1750;ctx.fillStyle='#5a3a52';ctx.fillRect(sx-80,G-150,160,150);ctx.fillStyle='#2a1c30';ctx.fillRect(sx-70,G-140,140,60);
   ctx.fillStyle='#e8c85a';ctx.beginPath();ctx.moveTo(sx-40,G-100);ctx.lineTo(sx-20,G-124);ctx.lineTo(sx,G-100);ctx.closePath();ctx.fill();ctx.fillStyle='#4a9a8a';ctx.beginPath();ctx.ellipse(sx+36,G-104,18,12,0,0,7);ctx.fill();for(let k=0;k<5;k++){ctx.strokeStyle='#4a9a8a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx+44,G-106);ctx.lineTo(sx+60+k*4,G-136+k*6);ctx.stroke()}
   /* nariz de pedra (estátua do faquir) */
-  const nx=2600;ctx.fillStyle='#8a8478';ctx.fillRect(nx-20,G-70,40,70);ctx.beginPath();ctx.arc(nx,G-82,22,0,7);ctx.fill();ctx.fillStyle='#6a665c';ctx.beginPath();ctx.moveTo(nx,G-82);ctx.lineTo(nx+14,G-76);ctx.lineTo(nx,G-72);ctx.closePath();ctx.fill();
+  ctx.save();if(propK(2,2600,1.15))ctx.globalAlpha=0;const nx=2600;ctx.fillStyle='#8a8478';ctx.fillRect(nx-20,G-70,40,70);ctx.beginPath();ctx.arc(nx,G-82,22,0,7);ctx.fill();ctx.fillStyle='#6a665c';ctx.beginPath();ctx.moveTo(nx,G-82);ctx.lineTo(nx+14,G-76);ctx.lineTo(nx,G-72);ctx.closePath();ctx.fill();ctx.restore();
   /* portão da chácara e casa: somem durante o duelo, o cenário novo já traz o jardim */
   const noDuel=!(duel.on||duel.won);
   if(noDuel){const gx=3200;ctx.fillStyle='#2a1c30';ctx.fillRect(gx-70,G-110,14,110);ctx.fillRect(gx+56,G-110,14,110);ctx.strokeStyle='#1a1018';ctx.lineWidth=4;for(let k=0;k<8;k++){ctx.beginPath();ctx.moveTo(gx-48+k*14,G);ctx.lineTo(gx-48+k*14,G-96);ctx.stroke()}
@@ -579,6 +589,7 @@ function drawGroundSepia(){
   const x0=Math.max(0,camX-20),x1=Math.min(WW,camX+CW+20);
   const gg=ctx.createLinearGradient(0,G,0,CH);gg.addColorStop(0,'#9c7440');gg.addColorStop(.35,'#6a4824');gg.addColorStop(1,'#2a1a0c');
   for(const [a,b] of groundSegs(x0,x1)){
+    if(IMG.chaoK){const ck=IMG.chaoK,tw=Math.round(ck.width*CHK.sc),th=Math.round(ck.height*CHK.sc),yy=G-2-Math.round(CHK.top*CHK.sc);ctx.save();ctx.beginPath();ctx.rect(a,G-26,b-a,CH-G+46);ctx.clip();ctx.fillStyle=CHK.fill;ctx.fillRect(a,G+8,b-a,CH-G+20);for(let tx=Math.floor(a/tw)*tw;tx<b;tx+=tw)ctx.drawImage(ck,tx,yy,tw+1,th);ctx.restore();continue}
     ctx.fillStyle=gg;ctx.fillRect(a,G,b-a,CH-G+20);
     ctx.save();ctx.beginPath();ctx.rect(a,G,b-a,CH-G+20);ctx.clip();
     for(let r=0;r<4;r++){const y=G+4+r*17,off=(r%2)*29,sw=58;
