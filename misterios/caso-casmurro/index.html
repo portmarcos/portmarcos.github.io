@@ -86,7 +86,7 @@ body.touch #touch{display:block}
 <body>
 <div id="wrap"><div id="game">
 <canvas id="cv" width="960" height="540"></canvas>
-<div id="hud" class="hidden"><span class="hs" id="hCena"></span><span class="hs" id="hEv"></span><span class="hs" id="hFe"></span><span class="sp"></span><span class="hs">★ <b id="hPts">0</b></span><button id="bCad" title="Caderno (N)">Caderno</button><button id="bMute">♪</button><button id="bIdx" title="Índice (Esc)">≡</button></div>
+<div id="hud" class="hidden"><span class="hs" id="hCena"></span><span class="hs" id="hEv"></span><span class="hs" id="hFe"></span><span class="sp"></span><span class="hs">★ <b id="hPts">0</b></span><button id="bCad" title="Caderno (N)">Caderno</button><button id="bVoz" title="Voz dos personagens">Voz</button><button id="bMute">♪</button><button id="bIdx" title="Índice (Esc)">≡</button></div>
 <div id="toast"></div><div id="prompt" class="hidden"></div>
 <div id="dlg" class="hidden"><div class="n" id="dNome"></div><div class="x" id="dTxt"></div><span class="k">toque ou Enter ▸</span></div>
 <div id="touch"><button id="tL">◀</button><button id="tR">▶</button><button id="tD">▼</button><button id="tJ">⤒</button><button id="tA">E</button><button id="tC">☀</button><button id="tS">»</button></div>
@@ -108,6 +108,7 @@ body.touch #touch{display:block}
 <script src="personagens-dados.js"></script>
 <script src="../impacto-casos.js"></script>
 <script src="../resumo.js"></script>
+<script src="../voz.js"></script>
 <script src="../realidade.js"></script>
 <script src="realidade-dados.js"></script>
 <script>
@@ -132,6 +133,7 @@ function noise(d,f,v){if(!AC||muted)return;try{const n=AC.sampleRate*d,b=AC.crea
 const VOZ={bent:[150,'triangle'],juiz:[110,'sine'],narr:[190,'sine'],det:[260,'triangle'],jd:[130,'sawtooth']};
 function blip(w){const v=VOZ[w]||VOZ.narr;tone(v[0]*(.9+Math.random()*.25),.05,.025,v[1])}
 function setMute(m){muted=m;$('bMute').textContent=m?'×':'♪';if(window.Musica)Musica.mudo(m)}
+(function(){const b=$('bVoz');if(!window.Voz||!Voz.existe()){b.style.display='none';return}const up=()=>{b.textContent=Voz.ativa()?'Voz ✓':'Voz ×'};up();b.onclick=()=>{Voz.ligar(!Voz.ativa());up()}})();
 $('bMute').onclick=()=>{audio();setMute(!muted)};
 /* ---------------- avisos / diálogo ---------------- */
 let toastT;function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms||2600)}
@@ -142,13 +144,13 @@ const WHO={narr:'Narrador',juiz:'O Juiz (o Leitor)',bent:'Bentinho',det:null,jd:
 const WORLD_BOX={box:$('dlg'),who:$('dNome'),txt:$('dTxt'),hide:true};
 const TRIAL_BOX={box:$('tBox'),who:$('tWho'),txt:$('tTxt'),hide:false};
 function speak(lines,o){return new Promise(res=>{stopSpeak();o=o||WORLD_BOX;cur={lines,i:0,res,o,iv:null,full:'',n:0};if(o.hide)o.box.classList.remove('hidden');$('prompt').classList.add('hidden');nextLine()})}
-function stopSpeak(){if(cur&&cur.iv)clearInterval(cur.iv);cur=null;talkOff()}
+function stopSpeak(){if(window.Voz)Voz.parar();if(cur&&cur.iv)clearInterval(cur.iv);cur=null;talkOff()}
 function nextLine(){const c=cur;if(!c)return;
   if(c.iv&&c.n<c.full.length){clearInterval(c.iv);c.iv=null;c.o.txt.textContent=c.full;c.n=c.full.length;talkOff();return}
-  if(c.i>=c.lines.length){const r=c.res;if(c.o.hide)c.o.box.classList.add('hidden');cur=null;talkOff();r();return}
+  if(c.i>=c.lines.length){const r=c.res;if(window.Voz)Voz.parar();if(c.o.hide)c.o.box.classList.add('hidden');cur=null;talkOff();r();return}
   const [w,t]=c.lines[c.i++];c.o.who.textContent=w==='det'?(S.nome||'Detetive'):(WHO[w]||w);c.full=t;c.n=0;c.o.txt.textContent='';
-  talkOn(w,c.o===TRIAL_BOX);
-  c.iv=setInterval(()=>{c.n++;c.o.txt.textContent=c.full.slice(0,c.n);if(c.n%2===0)blip(w);if(c.n>=c.full.length){clearInterval(c.iv);c.iv=null;talkOff()}},22)}
+  talkOn(w,c.o===TRIAL_BOX);c.voz=window.Voz&&Voz.falar(w,t,S.gen);
+  c.iv=setInterval(()=>{c.n++;c.o.txt.textContent=c.full.slice(0,c.n);if(!c.voz&&c.n%2===0)blip(w);if(c.n>=c.full.length){clearInterval(c.iv);c.iv=null;talkOff()}},22)}
 $('dlg').onclick=()=>nextLine();$('tBox').onclick=()=>nextLine();
 function ov(html){const o=$('ov');o.innerHTML='<div class="panel">'+html+'</div>';o.classList.remove('hidden');o.scrollTop=0}
 function ovClose(){$('ov').classList.add('hidden');$('ov').innerHTML=''}
