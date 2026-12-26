@@ -43,23 +43,23 @@ const nFreed=()=>Object.keys(SAVE.freed).filter(k=>SAVE.freed[k]).length;
 
 /* ---------- mundos ---------- */
 const MUNDOS=[
- {id:'japao',nome:'Japão',amigo:'Mizu',elem:'Água',desc:'o menino de água',sumiu:'Toda a água sumiu: rios, lagos, chuva e até as gotas de orvalho.',boss:'Gênio de Água',bossT:'genio',seed:11,dif:1,mx:810,my:300,
+ {id:'japao',nome:'Japão',amigo:'Mizu',elem:'Água',desc:'o menino de água',sumiu:'Toda a água sumiu: rios, lagos, chuva e até as gotas de orvalho.',boss:'Gênio de Água',bossT:'genio',seed:11,dif:1,mx:828,my:167,
   pal:{sky:['#f9d3c0','#eb9a7a'],far:'#a85d7a',mid:'#7e4560',gnd:'#8a6648',top:'#d2a97c',acc:'#4aa8ff',en:'#44302e'},
   curio:'O Japão é um arquipélago: um país formado por milhares de ilhas, cercado de mar por todos os lados.',
   volta:'A água voltou! Rios, lagos e a chuva voltaram a correr pelo Japão.'},
- {id:'nordeste',nome:'Nordeste do Brasil',amigo:'Lenho',elem:'Madeira',desc:'o menino de madeira',sumiu:'Todos os troncos e tudo o que era de madeira sumiu.',boss:'Menina de Grama',bossT:'grama',seed:23,dif:2,mx:300,my:330,
+ {id:'nordeste',nome:'Nordeste do Brasil',amigo:'Lenho',elem:'Madeira',desc:'o menino de madeira',sumiu:'Todos os troncos e tudo o que era de madeira sumiu.',boss:'Menina de Grama',bossT:'grama',seed:23,dif:2,mx:336,my:308,
   pal:{sky:['#ffe0a0','#f0a050'],far:'#c0703a',mid:'#9a5028',gnd:'#a8683a',top:'#e0a868',acc:'#56b04a',en:'#3a2418'},
   curio:'O Nordeste tem nove estados e a Caatinga, um bioma que só existe no Brasil.',
   volta:'As árvores e os troncos voltaram a crescer no sertão!'},
- {id:'china',nome:'China',amigo:'Prata',elem:'Prata',desc:'o menino de prata',sumiu:'Tudo o que era prateado sumiu: talheres, espelhos, moedas e sinos.',boss:'Menino de Metal',bossT:'metal',seed:37,dif:3,mx:650,my:200,
+ {id:'china',nome:'China',amigo:'Prata',elem:'Prata',desc:'o menino de prata',sumiu:'Tudo o que era prateado sumiu: talheres, espelhos, moedas e sinos.',boss:'Menino de Metal',bossT:'metal',seed:37,dif:3,mx:730,my:190,
   pal:{sky:['#e6ecf0','#b8c4d0'],far:'#7e93a4',mid:'#566a7c',gnd:'#5c6a6a',top:'#9aaaa8',acc:'#d8e0ea',en:'#2c3440'},
   curio:'A Grande Muralha da China tem milhares de quilômetros de extensão e foi construída ao longo de séculos.',
   volta:'As coisas prateadas voltaram a brilhar pela China!'},
- {id:'franca',nome:'França',amigo:'Duna',elem:'Areia',desc:'a menina de areia',sumiu:'Toda a areia sumiu: praias, castelos de areia e dunas.',boss:'Menino da Lua',bossT:'lua',seed:41,dif:4,mx:470,my:170,
+ {id:'franca',nome:'França',amigo:'Duna',elem:'Areia',desc:'a menina de areia',sumiu:'Toda a areia sumiu: praias, castelos de areia e dunas.',boss:'Menino da Lua',bossT:'lua',seed:41,dif:4,mx:459,my:188,
   pal:{sky:['#cfdcf2','#f2d0d8'],far:'#8a96b8',mid:'#68739a',gnd:'#7c7468',top:'#bdb4a0',acc:'#f0d890',en:'#33304a'},
   curio:'A Torre Eiffel fica em Paris, capital da França, e é visitada por milhões de pessoas todo ano.',
   volta:'A areia voltou! As praias e os castelos de areia estão de volta.'},
- {id:'eua',nome:'Estados Unidos',amigo:'Fulgora',elem:'Raio',desc:'a menina de raio',sumiu:'Os trovões e relâmpagos sumiram do céu.',boss:'Menina de Ímã',bossT:'ima',seed:53,dif:5,mx:170,my:210,
+ {id:'eua',nome:'Estados Unidos',amigo:'Fulgora',elem:'Raio',desc:'a menina de raio',sumiu:'Os trovões e relâmpagos sumiram do céu.',boss:'Menina de Ímã',bossT:'ima',seed:53,dif:5,mx:235,my:156,
   pal:{sky:['#c4ccd8','#8a94a8'],far:'#586278',mid:'#3c4660',gnd:'#6a6258',top:'#a89c88',acc:'#ffe44a',en:'#262a38'},
   curio:'Os Estados Unidos são formados por 50 estados e têm desertos, florestas, cidades enormes e montanhas.',
   volta:'Os trovões voltaram a ribombar no céu!'}
@@ -443,18 +443,23 @@ function drawBG(m,cam,T){
 const KIT={dir:'img/kit/',im:{},
   meta:{fogo:[8,158,223],'fogo-bola':[3,234,109],mizu:[4,154,266],lenho:[4,160,276],prata:[4,162,286],duna:[4,151,299],fulgora:[4,151,299],
     'inimigo-japao':[4,153,126],'inimigo-nordeste':[4,138,119],'inimigo-china':[4,148,167],'inimigo-franca':[4,156,134],'inimigo-eua':[4,139,129],'inimigo-voador':[4,144,115],'chefe-genio':[5,200,300],'chefe-grama':[5,200,300],'chefe-metal':[5,200,300],'chefe-lua':[5,200,300],'chefe-ima':[5,200,300],
-    faisca:[4,113,147],espinhos:[1,480,238],checkpoint:[2,85,245]},
+    faisca:[4,113,147],vida:[2,64,64],espinhos:[1,480,238],checkpoint:[2,85,245]},
   get(k){let r=this.im[k];if(!r){r=this.im[k]={i:new Image(),ok:false};r.i.onload=()=>{r.ok=true;const m=this.meta[k];if(m&&m[0]>0&&r.i.naturalWidth)m[1]=r.i.naturalWidth/m[0],m[2]=r.i.naturalHeight};r.i.src=this.dir+k+'.webp'}return r.ok?r:null},
   /* desenha quadro f de k com os pés em (x,y), altura h; face=-1 espelha */
   spr(k,f,x,y,h,face=1,alpha=1){const r=this.get(k);if(!r)return false;const m=this.meta[k],cw=m[1],ch=m[2],w=h*cw/ch;
     ctx.save();ctx.translate(x,y);ctx.scale(face,1);if(alpha<1)ctx.globalAlpha=alpha;ctx.drawImage(r.i,Math.floor(f)%m[0]*cw,0,cw,ch,-w/2,-h,w,h);ctx.restore();return true},
+  /* faixa repetível: desenha a imagem repetida em x0..x1 (mundo→tela), topo em y, altura h */
+  tile(k,x0,x1,y,h){const r=this.get(k);if(!r)return false;const tw=r.i.naturalWidth*h/r.i.naturalHeight;ctx.save();ctx.beginPath();ctx.rect(x0,y,x1-x0,h);ctx.clip();for(let x=x0;x<x1;x+=tw-1)ctx.drawImage(r.i,x,y,tw,h);ctx.restore();return true},
   bg(id,cam){const r=this.get('bg-'+id);if(!r)return false;const iw=r.i.naturalWidth,ih=r.i.naturalHeight,sc=H/ih,w=iw*sc,off=-((cam*.25)%w+w)%w;
-    for(let x=off;x<W;x+=w-1)ctx.drawImage(r.i,x,0,w,H);return true}};
+    /* telhas alternadas espelhadas: a emenda não aparece (a arte não é repetível) */
+    const t0=Math.floor(((cam*.25)%(2*w)+2*w)%(2*w)/w);
+    for(let k=0,x=off;x<W;k++,x+=w){const fl=(t0+k)%2===1;if(fl){ctx.save();ctx.translate(x+w,0);ctx.scale(-1,1);ctx.drawImage(r.i,0,0,w,H);ctx.restore()}else ctx.drawImage(r.i,x,0,w,H)}return true}};
 let KST=null;
 function drawGround(L,cam){
   const p=L.m.pal;
   for(const s of L.segs){
     const x0=s[0]-cam,x1=s[1]-cam;if(x1<-20||x0>W+20)continue;
+    if(KIT.tile('chao-'+L.m.id,x0,x1,G,H-G))continue;
     const gr=ctx.createLinearGradient(0,G,0,H);gr.addColorStop(0,p.gnd);gr.addColorStop(1,'#2a1a10');
     ctx.fillStyle=gr;ctx.fillRect(x0,G,x1-x0,H-G);
     ctx.fillStyle=p.top;ctx.fillRect(x0,G,x1-x0,10);
@@ -466,6 +471,7 @@ function drawPlats(L,cam){
   const p=L.m.pal;
   for(const pl of L.plats){
     const x=pl.x-cam;if(x<-150||x>W+50)continue;
+    if(KIT.tile('plataforma-'+L.m.id,x,x+pl.w,pl.y-2,22))continue;
     ctx.fillStyle=p.gnd;ctx.fillRect(x,pl.y,pl.w,16);ctx.fillStyle=p.top;ctx.fillRect(x,pl.y,pl.w,6);
     ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(x+4,pl.y+16,pl.w-8,4);
     if(pl.t==='m'){ctx.fillStyle=p.acc;ctx.fillRect(x+pl.w/2-10,pl.y+3,20,4)}
@@ -606,7 +612,7 @@ function drawBoss(){
 }
 function drawHUD(){
   const P=S.P,m=S.L.m;
-  for(let i=0;i<maxHp();i++){const x=24+i*30;ctx.globalAlpha=i<P.hp?1:.28;drawFlame(x,46,.5,S.t+i);ctx.globalAlpha=1}
+  for(let i=0;i<maxHp();i++){const x=24+i*30;if(KIT.spr('vida',i<P.hp?0:1,x,60,34))continue;ctx.globalAlpha=i<P.hp?1:.28;drawFlame(x,46,.5,S.t+i);ctx.globalAlpha=1}
   ctx.font='bold 16px Georgia';ctx.fillStyle='#ffd24a';ctx.textAlign='left';ctx.fillText('◆ '+S.lvlSparks,24,70);
   ctx.fillStyle='rgba(255,255,255,.85)';ctx.textAlign='right';ctx.fillText(m.nome,W-70,28);
   ctx.textAlign='left';ctx.font='12px Georgia';ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillText('X: fogo · Espaço: pular · M: mapa · N: som',24,H-14);
@@ -636,20 +642,22 @@ function drawMap(){
   ctx.fillStyle='rgba(120,170,110,.35)';
   for(const [x,y,rx,ry] of [[210,190,150,90],[330,410,90,60],[520,160,150,70],[640,130,110,80],[780,190,70,90],[560,330,110,60]]){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fill()}
   ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}}
-  ctx.textAlign='center';ctx.fillStyle='#ffd24a';ctx.font='bold 34px Georgia';ctx.fillText('Onde estão os amigos do Fogo?',W/2,50);
-  ctx.fillStyle='#cfe4ff';ctx.font='16px Georgia';ctx.fillText('Escolha um país: ← → e Enter, ou toque no mapa',W/2,76);
+  if(rm){const g2=ctx.createLinearGradient(0,0,0,100);g2.addColorStop(0,'rgba(8,16,36,.85)');g2.addColorStop(1,'rgba(8,16,36,0)');ctx.fillStyle=g2;ctx.fillRect(0,0,W,100)}
+  const ft=(t,x,y)=>{ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='rgba(6,14,30,.92)';ctx.strokeText(t,x,y);ctx.fillText(t,x,y)};
+  ctx.textAlign='center';ctx.fillStyle='#ffd24a';ctx.font='bold 34px Georgia';ft('Onde estão os amigos do Fogo?',W/2,50);
+  ctx.fillStyle='#cfe4ff';ctx.font='16px Georgia';ft('Escolha um país: ← → e Enter, ou toque no mapa',W/2,76);
   MUNDOS.forEach((m,i)=>{
     const sel=i===S.sel,fr=SAVE.freed[m.id],r=sel?44+Math.sin(S.t*6)*2:40;
     ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.arc(m.mx+3,m.my+4,r,0,TAU);ctx.fill();
     ctx.fillStyle=fr?m.pal.acc:'#3a3f4c';ctx.beginPath();ctx.arc(m.mx,m.my,r,0,TAU);ctx.fill();
     ctx.strokeStyle=sel?'#ffd24a':'rgba(255,255,255,.5)';ctx.lineWidth=sel?5:2;ctx.stroke();
     if(fr){drawFriend(m.amigo.toLowerCase(),m.mx,m.my+30,S.t+i,1,.85)}else{ctx.fillStyle='#ffd24a';ctx.font='bold 40px Georgia';ctx.fillText('?',m.mx,m.my+14)}
-    ctx.fillStyle='#fff';ctx.font='bold 15px Georgia';ctx.fillText(m.nome,m.mx,m.my+r+20);
-    ctx.fillStyle=fr?'#9aff9a':'#ffb0a0';ctx.font='13px Georgia';ctx.fillText(fr?m.amigo+' salvo!':m.desc+' sumiu',m.mx,m.my+r+37);
+    ctx.fillStyle='#fff';ctx.font='bold 15px Georgia';ft(m.nome,m.mx,m.my+r+20);
+    ctx.fillStyle=fr?'#9aff9a':'#ffb0a0';ctx.font='13px Georgia';ft(fr?m.amigo+' salvo!':m.desc+' sumiu',m.mx,m.my+r+37);
   });
   const m=MUNDOS[S.sel];ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(W/2-300,H-86,600,64);ctx.fillStyle='#fff';ctx.font='15px Georgia';
   const ls=wrapText(m.sumiu+' Chefe: '+m.boss+'.',560,'15px Georgia');ls.forEach((l,i)=>ctx.fillText(l,W/2,H-60+i*20));
-  ctx.textAlign='left';ctx.fillStyle='#ffd24a';ctx.font='bold 16px Georgia';ctx.fillText('Amigos: '+nFreed()+'/5   ◆ '+SAVE.sparks,24,H-18);
+  ctx.textAlign='left';ctx.fillStyle='#ffd24a';ctx.font='bold 16px Georgia';ft('Amigos: '+nFreed()+'/5   ◆ '+SAVE.sparks,24,H-18);
 }
 function drawDialog(){
   const d=S.dlg;if(!d)return;
