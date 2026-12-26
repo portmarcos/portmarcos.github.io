@@ -147,7 +147,7 @@ function respawn(full){
 }
 function hurt(dmg=1,kx=0){
   const P=S.P;if(P.inv>0||S.over)return;
-  P.hp-=dmg;P.inv=1.5;P.vy=-380;P.vx=(kx||-P.face)*220;S.shake=.25;SFX.hit();
+  P.hp-=dmg;P.inv=1.5;P.hitT=S.t;P.vy=-380;P.vx=(kx||-P.face)*220;S.shake=.25;SFX.hit();
   for(let i=0;i<12;i++)S.parts.push({x:P.x,y:P.y-26,vx:(Math.random()-.5)*260,vy:-Math.random()*240,life:.6,col:'#ff7a2a',r:3});
   if(P.hp<=0){S.msg={t:'Fogo se apagou!',s:'Calma, o fogo volta a acender no último ponto salvo.',tm:2.2};S.over=true;S.overT=1.2}
 }
@@ -536,7 +536,7 @@ function drawFriend(id,x,y,T,face=1,sc=1){
 }
 function drawPlayer(){
   const P=S.P;if(P.inv>0&&Math.floor(S.t*14)%2===0)return;
-  KST={hurt:P.inv>1.2,air:!P.on,shoot:P.fcd>.2,run:P.on&&Math.abs(P.vx)>60};
+  KST={hurt:S.t-(P.hitT||-9)<.4,air:!P.on,shoot:P.fcd>.2,run:P.on&&Math.abs(P.vx)>60};
   drawFogo(P.x-S.cam,P.y,P.face,P.run,S.t,false);
 }
 function drawBoss(){
