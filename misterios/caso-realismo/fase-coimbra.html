@@ -101,7 +101,12 @@ const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
  bgi:'img/q1/bg-estrada-coimbra.webp',marc:'img/q1/marcela.webp',retMarc:'img/q1/ret-marcela.webp',almo:'img/q1/almocreve.webp',bgCais:'img/q1/bg-cais.webp',navio:'img/q1/navio.webp',prancha:'img/q1/prancha.webp',caisBarril:'img/q1/cais-barril.webp',caisGaiv:'img/q1/cais-gaivota.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
+Object.assign(SRC,{chaoK:'img/q1/chao-terra.webp',propsK:'img/q1/props-salao.webp',fachK:'img/q1/fachadas.webp'});
 const IMG={};
+const CHK={top:40,sc:.34,fill:'#6b4a2a'};
+function propK(f,x,s){const i=IMG.propsK;if(!i)return false;const cw=i.width/8,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+function fachK(f,x,s){const i=IMG.fachK;if(!i)return false;const cw=i.width/5,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+
 Object.assign(SRC,{dLiv:'img/q1/d/livros.webp'});
 const SH={det:{w:269,h:232,s:.47},bras:{w:137,h:340,s:.37},hipo:{w:303,h:230,s:.6},marc:{w:242,h:340,s:.37}};
 function loadAll(cb){
@@ -417,8 +422,8 @@ function drawFigures(){
   /* navio atracado */
   const nx=900;ctx.fillStyle='#4a3020';ctx.beginPath();ctx.moveTo(nx-110,G-40);ctx.lineTo(nx+110,G-40);ctx.lineTo(nx+80,G);ctx.lineTo(nx-80,G);ctx.closePath();ctx.fill();ctx.fillStyle='#2a1c14';ctx.fillRect(nx-3,G-190,6,150);ctx.fillStyle='#efe0c0';ctx.beginPath();ctx.moveTo(nx+3,G-186);ctx.lineTo(nx+70,G-110);ctx.lineTo(nx+3,G-60);ctx.closePath();ctx.fill();
   /* portão da Universidade */
-  const ux=1750;ctx.fillStyle='#b8a074';ctx.fillRect(ux-70,G-150,140,150);ctx.fillStyle='#5a4228';ctx.beginPath();ctx.moveTo(ux-34,G);ctx.lineTo(ux-34,G-90);ctx.arc(ux,G-90,34,Math.PI,0);ctx.lineTo(ux+34,G);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#e9e2d0';ctx.fillRect(ux-60,G-178,120,22);ctx.fillStyle='#2a1c14';ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('UNIVERSIDADE',ux,G-162);
+  ctx.save();if(fachK(0,1750,1.35))ctx.globalAlpha=0;const ux=1750;ctx.fillStyle='#b8a074';ctx.fillRect(ux-70,G-150,140,150);ctx.fillStyle='#5a4228';ctx.beginPath();ctx.moveTo(ux-34,G);ctx.lineTo(ux-34,G-90);ctx.arc(ux,G-90,34,Math.PI,0);ctx.lineTo(ux+34,G);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#e9e2d0';ctx.fillRect(ux-60,G-178,120,22);ctx.fillStyle='#2a1c14';ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('UNIVERSIDADE',ux,G-162);ctx.restore();
   /* almocreve e jumento (somem durante a corrida ao cais) */
   if(!PIER.on){const ax=2600,b=Math.sin(T*2)*1.5;
   ctx.fillStyle='#8a8478';ctx.beginPath();ctx.ellipse(ax+40,G-48,40,22,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(ax+82,G-70,14,18,.4,0,7);ctx.fill();ctx.fillRect(ax+76,G-100,6,22);ctx.fillRect(ax+86,G-98,6,22);
@@ -428,9 +433,9 @@ function drawFigures(){
   ctx.fillStyle='#3a2a1a';ctx.fillRect(ax-26,G-30,12,30);ctx.fillRect(ax-10,G-30,12,30);
   }}
   /* estalagem em Veneza (some durante a corrida ao cais) */
-  if(!PIER.on){const vx=3200;ctx.fillStyle='#d0a070';ctx.fillRect(vx-70,G-130,140,130);ctx.fillStyle='#8f3d27';ctx.beginPath();ctx.moveTo(vx-82,G-130);ctx.lineTo(vx,G-176);ctx.lineTo(vx+82,G-130);ctx.closePath();ctx.fill();
+  if(!PIER.on){const vx=3200;ctx.save();if(fachK(1,3200,1.35))ctx.globalAlpha=0;ctx.fillStyle='#d0a070';ctx.fillRect(vx-70,G-130,140,130);ctx.fillStyle='#8f3d27';ctx.beginPath();ctx.moveTo(vx-82,G-130);ctx.lineTo(vx,G-176);ctx.lineTo(vx+82,G-130);ctx.closePath();ctx.fill();
   ctx.fillStyle='#4a3a28';ctx.fillRect(vx-18,G-76,36,76);ctx.fillStyle='rgba(255,215,130,.85)';ctx.fillRect(vx-56,G-100,26,30);ctx.fillRect(vx+30,G-100,26,30);
-  ctx.fillStyle='#e9e2d0';ctx.fillRect(vx-34,G-158,68,18);ctx.fillStyle='#2a1c14';ctx.font='bold 11px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('LOCANDA',vx,G-145);}
+  ctx.fillStyle='#e9e2d0';ctx.fillRect(vx-34,G-158,68,18);ctx.fillStyle='#2a1c14';ctx.font='bold 11px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('LOCANDA',vx,G-145);ctx.restore();}
   /* cais final */
   const dx=3500;ctx.fillStyle='#4a3a2a';ctx.fillRect(dx-60,G-14,120,14);ctx.fillStyle='#2a1c14';ctx.fillRect(dx-6,G-130,12,116);
   ctx.fillStyle=F.porta?'#f4e4c0':'#bda98a';ctx.beginPath();ctx.moveTo(dx+6,G-128);ctx.lineTo(dx+90,G-70);ctx.lineTo(dx+6,G-34);ctx.closePath();ctx.fill();
@@ -614,6 +619,7 @@ function drawGroundSepia(){
   const x0=Math.max(0,camX-20),x1=Math.min(WW,camX+CW+20);
   const gg=ctx.createLinearGradient(0,G,0,CH);gg.addColorStop(0,'#9c7440');gg.addColorStop(.35,'#6a4824');gg.addColorStop(1,'#2a1a0c');
   for(const [a,b] of groundSegs(x0,x1)){
+    if(IMG.chaoK){const ck=IMG.chaoK,tw=Math.round(ck.width*CHK.sc),th=Math.round(ck.height*CHK.sc),yy=G-2-Math.round(CHK.top*CHK.sc);ctx.save();ctx.beginPath();ctx.rect(a,G-26,b-a,CH-G+46);ctx.clip();ctx.fillStyle=CHK.fill;ctx.fillRect(a,G+8,b-a,CH-G+20);for(let tx=Math.floor(a/tw)*tw;tx<b;tx+=tw)ctx.drawImage(ck,tx,yy,tw+1,th);ctx.restore();continue}
     ctx.fillStyle=gg;ctx.fillRect(a,G,b-a,CH-G+20);
     ctx.save();ctx.beginPath();ctx.rect(a,G,b-a,CH-G+20);ctx.clip();
     for(let r=0;r<4;r++){const y=G+4+r*17,off=(r%2)*29,sw=58;

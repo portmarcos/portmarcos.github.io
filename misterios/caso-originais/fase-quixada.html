@@ -232,7 +232,7 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){ret
 /* ---------------- imagens ---------------- */
 const SRC={detF:'q1/detetive-f',menino:'q1/npc-menino',ceu:'q1/ceu',inacia:'q1/npc-inacia',chico:'q1/npc-chico',cordulina:'q1/npc-cordulina',mocinha:'q1/npc-mocinha',vicente:'q1/npc-vicente',cabra:'q1/npc-cabra',oratorio:'q1/oratorio',velaOff:'q1/vela-off',velaOn:'q1/vela-on',campoBg:'q1/alagadico',interior:'q1/vagao-interior',casa:'q1/casa-interior',porta:'q1/porta-aberta',malaF:'q1/mala-trancada',malaAb:'q1/mala-aberta-pista',chave:'q1/chave',chaveB:'q1/chave-brilho',estacao:'q1/estacao',torre:'q1/caixa-dagua',banco:'q1/banco',loco:'q1/locomotiva',vag1:'q1/vagao1',vag2:'q1/vagao2',
   plat:'q1/k-plataforma',pedra:'q1/k-pedra',caixote:'q1/k-caixote',barril:'q1/k-barril',mala:'q1/k-mala',malaA:'q1/k-mala-aberta',trouxa:'q1/k-trouxa',chao:'q1/k-chao',viga:'q1/k-viga',telhado:'q1/k-telhado',
-  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',vapor:'q1/i-vapor',fComida:'q1/i-comida',fAgua:'q1/i-agua',fCesta:'q1/i-cesta',brilho:'q1/i-brilho',
+  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',vapor:'q1/i-vapor',fComida:'q1/xilo-farinha-rapadura',fAgua:'q1/xilo-agua',fCesta:'q1/xilo-cestas',escada:'q1/xilo-escada',porteira:'q1/xilo-porteira',trilho:'q1/xilo-trilho',brilho:'q1/i-brilho',
   det:'q1/detetive',cap:'q1/capanga',boss:'q1/chefe',con:'q1/conceicao',diario:'i-diario',lampOn:'i-lamp-on'};
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando a estação de Quixadá… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
@@ -815,13 +815,13 @@ function updMission(dt){if(!mission||!mission.on||scene!=='campo')return;mission
     if(q.cesta)for(const r of L.ret){if(!r.ok&&Math.abs(q.x-r.x)<36&&Math.abs(q.y-r.y)<50){r.ok=true;q.cesta=false;mission.ok++;SFX.ok();floatTxt(r.x,r.y-110,'Deus lhe pague!');if(mission.ok>=mission.total)endMission(false);break}}}
   if(Math.floor(mission.t*10)%5===0)updHud()}
 function drawFood(k,x,y){const fi=k==='agua'?IMG.fAgua:IMG.fComida;
-  if(fi){const hh=k==='agua'?36:30,ww=hh*fi.width/fi.height;ctx.save();ctx.translate(x,y);ctx.fillStyle='rgba(30,16,6,.28)';ctx.beginPath();ctx.ellipse(0,hh/2-1,ww*.42,3.5,0,0,6.29);ctx.fill();ctx.drawImage(fi,-ww/2,-hh/2-1,ww,hh);ctx.restore();return}
+  if(fi){const hh=k==='agua'?38:27,cw=k==='agua'?fi.width:fi.width/2,fn=k==='rapadura'?1:0,ww=hh*cw/fi.height;ctx.save();ctx.translate(x,y);ctx.fillStyle='rgba(30,16,6,.28)';ctx.beginPath();ctx.ellipse(0,hh/2-1,ww*.42,3.5,0,0,6.29);ctx.fill();ctx.drawImage(fi,fn*cw,0,cw,fi.height,-ww/2,-hh/2-1,ww,hh);ctx.restore();return}
   ctx.save();ctx.translate(x,y);ctx.lineWidth=2;ctx.strokeStyle='#2b1a0d';
   if(k==='agua'){ctx.fillStyle='#b8793a';ctx.beginPath();ctx.ellipse(0,4,11,12,0,0,6.29);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(0,-11,6,7,0,0,6.29);ctx.fill();ctx.stroke();ctx.fillStyle='#5a3418';ctx.fillRect(-3,-21,6,5)}
   else if(k==='farinha'){ctx.fillStyle='#ead6a8';ctx.beginPath();ctx.moveTo(-12,14);ctx.lineTo(-9,-8);ctx.lineTo(9,-8);ctx.lineTo(12,14);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-8,-8);ctx.lineTo(-4,-15);ctx.lineTo(4,-15);ctx.lineTo(8,-8);ctx.fill();ctx.stroke();ctx.fillStyle='#8e3418';ctx.fillRect(-9,-9,18,3)}
   else{ctx.fillStyle='#7a3f1a';ctx.beginPath();ctx.roundRect(-13,-8,26,16,3);ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(255,220,160,.5)';ctx.beginPath();ctx.moveTo(-9,-4);ctx.lineTo(9,-4);ctx.stroke()}
   ctx.restore()}
-function drawCesta(x,y,s=1){if(IMG.fCesta){const ww=34*s,hh=ww*IMG.fCesta.height/IMG.fCesta.width;ctx.save();ctx.translate(x,y);ctx.drawImage(IMG.fCesta,-ww/2,8*s-hh,ww,hh);ctx.restore();return}
+function drawCesta(x,y,s=1,vazia){if(IMG.fCesta){const cw=IMG.fCesta.width/2,ww=34*s,hh=ww*IMG.fCesta.height/cw;ctx.save();ctx.translate(x,y);ctx.drawImage(IMG.fCesta,(vazia?0:1)*cw,0,cw,IMG.fCesta.height,-ww/2,8*s-hh,ww,hh);ctx.restore();return}
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#a8742f';ctx.strokeStyle='#2b1a0d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-14,-10);ctx.lineTo(14,-10);ctx.lineTo(10,8);ctx.lineTo(-10,8);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.beginPath();ctx.arc(0,-10,11,Math.PI,0);ctx.stroke();ctx.fillStyle='#e9d4a0';ctx.beginPath();ctx.arc(-4,-11,4,0,6.29);ctx.arc(5,-12,4,0,6.29);ctx.fill();ctx.strokeStyle='rgba(43,26,13,.5)';for(let i=-8;i<=8;i+=5){ctx.beginPath();ctx.moveTo(i,-9);ctx.lineTo(i*.75,7);ctx.stroke()}ctx.restore()}
 /* ---------- família em estilo desenho animado: cada um com sua mola, pulinho, achatamento, olhares e reações ---------- */
@@ -1023,6 +1023,7 @@ function makeFar(){farCv=document.createElement('canvas');farCv.width=2000;farCv
 function img(k,x,y,w,h){const i=IMG[k];if(i)ctx.drawImage(i,x,y,w,h)}
 function sheet(k,meta,f,x,y,flip,alpha=1){const i=IMG[k];if(!i)return;const s=meta.s;ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.drawImage(i,f*meta.w,0,meta.w,meta.h,-meta.w*s/2,-meta.h*s+2,meta.w*s,meta.h*s);ctx.restore()}
 function tileH(k,x1,x2,y,h,tw){const i=IMG[k];if(!i)return;const w=tw||i.width*h/i.height;ctx.save();ctx.beginPath();ctx.rect(x1,y-2,x2-x1,h+4);ctx.clip();for(let x=x1;x<x2;x+=w-1)ctx.drawImage(i,x,y,w,h);ctx.restore()}
+function drawLadderR(l){const i=IMG.escada;if(!i)return false;const w=34,len=l.bot-l.top+8,nt=Math.max(1,Math.round(len/(w*i.height/i.width))),th=len/nt;for(let k=0;k<nt;k++)ctx.drawImage(i,l.x-w/2,l.top-8+k*th,w,th+1);return true}
 
 function draw(){
   ctx.setTransform(SC,0,0,SC,0,0);
@@ -1040,13 +1041,13 @@ function drawMain(sx,sy){
   if(farCv){const yy=G-210-camY*.5,off=-(camX*.35)%2000;ctx.drawImage(farCv,off,yy);ctx.drawImage(farCv,off+2000,yy)}
   ctx.save();ctx.translate(-camX+sx,-camY+sy);
   // trilhos
-  const [r1,r2]=Lv.rails;ctx.fillStyle='#3a200e';for(let x=r1;x<r2;x+=26)ctx.fillRect(x,G-9,16,8);ctx.fillStyle='#6b5a4a';ctx.fillRect(r1,G-12,r2-r1,4);
+  const [r1,r2]=Lv.rails;if(IMG.trilho){const ti=IMG.trilho,tw=ti.width*.3-1,th=ti.height*.3,a=Math.max(r1,camX-80),b=Math.min(r2,camX+VW+80);if(b>a){ctx.save();ctx.beginPath();ctx.rect(a,G-40,b-a,th+10);ctx.clip();for(let x=r1+Math.floor((a-r1)/tw)*tw;x<b;x+=tw)ctx.drawImage(ti,x,G-34,tw+1,th);ctx.restore()}}else{ctx.fillStyle='#3a200e';for(let x=r1;x<r2;x+=26)ctx.fillRect(x,G-9,16,8);ctx.fillStyle='#6b5a4a';ctx.fillRect(r1,G-12,r2-r1,4)}
   // props atrás
   for(const p of Lv.props){if(p.x>camX+VW+50||p.x+p.w<camX-50)continue;if(p.raw)continue;img(p.img,p.x,p.y,p.w,p.h)}
   // sombra brilho da fachada (placa)
   // camadas da torre de malas
   for(const t of Lv.tiers){tileH('plat',t.x1,t.x2,t.y-4,46)}
-  for(const l of Lv.ladders){ctx.fillStyle='#5a3416';ctx.fillRect(l.x-15,l.top-8,5,l.bot-l.top+8);ctx.fillRect(l.x+10,l.top-8,5,l.bot-l.top+8);ctx.fillStyle='#8a5a2c';for(let y=l.top;y<l.bot;y+=18)ctx.fillRect(l.x-12,y,24,4)}
+  for(const l of Lv.ladders){if(drawLadderR(l))continue;ctx.fillStyle='#5a3416';ctx.fillRect(l.x-15,l.top-8,5,l.bot-l.top+8);ctx.fillRect(l.x+10,l.top-8,5,l.bot-l.top+8);ctx.fillStyle='#8a5a2c';for(let y=l.top;y<l.bot;y+=18)ctx.fillRect(l.x-12,y,24,4)}
   for(const p of Lv.props)if(p.raw)img(p.img,p.x,p.y,p.w,p.h);
   // pilha de malas e carregador
   const pl=Lv.pile;img('trouxa',pl.x-20,pl.y-34,36,34);img('mala',pl.x-46,pl.y-26,44,27);img('mala',pl.x-34,pl.y-50,40,24);
@@ -1058,7 +1059,7 @@ function drawMain(sx,sy){
   for(const s of Lv.solids){if(s.img==='pedra')tileH('pedra',s.x,s.x+s.w,s.y-2,s.h+4,s.tile);else if(s.img)img(s.img,s.x,s.y,s.w,s.h)}
   for(const c of Lv.crumble){if(c.st===2)continue;const j=c.st===1?(Math.random()-.5)*4:0;tileH('chao',c.x+j,c.x+c.w+j,c.y-6,30,c.w)}
   // portão
-  if(!gateOpen){const g=Lv.gate;ctx.fillStyle='#4a2810';ctx.fillRect(g.x,g.y,g.w,g.h);ctx.fillStyle='#7a4a22';for(let y=g.y+6;y<G;y+=22)ctx.fillRect(g.x-6,y,g.w+12,8);ctx.fillStyle='#2b1608';ctx.fillRect(g.x+g.w/2-6,G-100,12,16)}
+  if(!gateOpen){const g=Lv.gate;ctx.save();if(IMG.porteira){ctx.drawImage(IMG.porteira,g.x+g.w/2-98,g.y-6,196,g.h+10);ctx.globalAlpha=0}ctx.fillStyle='#4a2810';ctx.fillRect(g.x,g.y,g.w,g.h);ctx.fillStyle='#7a4a22';for(let y=g.y+6;y<G;y+=22)ctx.fillRect(g.x-6,y,g.w+12,8);ctx.fillStyle='#2b1608';ctx.fillRect(g.x+g.w/2-6,G-100,12,16);ctx.restore()}
   // mala da caixa d'água
   const cd=Lv.casaDoor;if(cd&&(cd.open||Math.abs(P.x-(cd.x+cd.w/2))<90))img('porta',cd.x,cd.y,cd.w,cd.h);
   const br=Lv.breakable;if(br){const j=br.hit>0?(Math.random()-.5)*6:0;img(br.open?'malaA':'malaF',br.x-28+j,br.y-30,56,30);if(br.open&&!clues[0]){img('diario',br.x-14,br.y-52-Math.sin(T*4)*4,28,32)}br.hit-=1/60}
@@ -1097,7 +1098,7 @@ function drawCommon(){
   for(const f of (Lv.food||[]))if(!f.got)drawFood(f.k,f.x,f.y+Math.sin(T*3+f.x)*3);
   if(scene==='main')drawFamily();
   if(Lv.ret){const L=Lv;for(let i=0;i<3;i++)drawCesta(L.cestas.x-14+i*14,G-8-(i%2)*10,.9);for(const r of L.ret){const im=IMG[r.k];if(!im)continue;const w=im.width*.33,h=im.height*.33;ctx.save();if(!r.ok)ctx.filter='brightness(.72) sepia(.35)';ctx.drawImage(im,r.x-w/2,r.y-h+2,w,h);ctx.restore();
-    if(!r.ok&&mission&&mission.on){ctx.fillStyle='#ffcf7a';ctx.font='bold 13px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('▼ fome',r.x,r.y-h-4)}else if(r.ok)drawCesta(r.x+16,r.y-6,.6)}}
+    if(!r.ok&&mission&&mission.on){ctx.fillStyle='#ffcf7a';ctx.font='bold 13px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('▼ fome',r.x,r.y-h-4)}else if(r.ok)drawCesta(r.x+16,r.y-6,.6,1)}}
   // oratório, velas e personagens do romance
   const ot=Lv.oratorio;if(ot){if(candles>=3){const g=ctx.createRadialGradient(ot.x,ot.y-30,4,ot.x,ot.y-30,70);g.addColorStop(0,'rgba(255,200,110,.55)');g.addColorStop(1,'rgba(255,150,50,0)');ctx.fillStyle=g;ctx.fillRect(ot.x-70,ot.y-100,140,140)}img('oratorio',ot.x-28,ot.y-58,56,56)}
   for(const c of (Lv.candles||[])){if(c.lit){const g=ctx.createRadialGradient(c.x,c.y-30,2,c.x,c.y-30,46);g.addColorStop(0,'rgba(255,210,120,.6)');g.addColorStop(1,'rgba(255,160,60,0)');ctx.fillStyle=g;ctx.fillRect(c.x-46,c.y-76,92,92);img('velaOn',c.x-11,c.y-39,22,39)}else img('velaOff',c.x-11,c.y-33,22,33)}

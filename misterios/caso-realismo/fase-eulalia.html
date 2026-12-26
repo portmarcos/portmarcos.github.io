@@ -101,7 +101,12 @@ const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
  bgi:'img/q1/bg-tijuca.webp',eul:'img/q1/eulalia.webp',retEul:'img/q1/ret-eulalia.webp',eud:'img/q1/eulalia-doente.webp',bgz:'img/q1/bg-salao.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
+Object.assign(SRC,{chaoK:'img/q1/chao-assoalho.webp',propsK:'img/q1/props-salao.webp',fachK:'img/q1/fachadas.webp'});
 const IMG={};
+const CHK={top:9,sc:.34,fill:'#3a2818'};
+function propK(f,x,s){const i=IMG.propsK;if(!i)return false;const cw=i.width/8,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+function fachK(f,x,s){const i=IMG.fachK;if(!i)return false;const cw=i.width/5,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+
 Object.assign(SRC,{dLad:'img/q1/d/ladrilho.webp',dCand:'img/q1/d/candelabro.webp'});
 const SH={det:{w:269,h:232,s:.47},bras:{w:137,h:340,s:.37},hipo:{w:303,h:230,s:.6},eul:{w:211,h:340,s:.37},eud:{w:294,h:340,s:.37}};
 function loadAll(cb){
@@ -412,7 +417,7 @@ function drawBGproc(){
 function drawFigures(){
   ctx.save();ctx.translate(-camX,0);
   /* piano */
-  const hx=900;ctx.fillStyle='#1f140e';ctx.fillRect(hx+20,G-76,130,76);ctx.fillStyle='#e9e2d0';ctx.fillRect(hx+24,G-48,122,10);ctx.fillStyle='#1f140e';for(let k=0;k<8;k++)ctx.fillRect(hx+30+k*15,G-48,8,6);ctx.fillStyle='#3a2a1c';ctx.fillRect(hx+30,G-96,110,22);
+  ctx.save();if(propK(3,985,1.15))ctx.globalAlpha=0;const hx=900;ctx.fillStyle='#1f140e';ctx.fillRect(hx+20,G-76,130,76);ctx.fillStyle='#e9e2d0';ctx.fillRect(hx+24,G-48,122,10);ctx.fillStyle='#1f140e';for(let k=0;k<8;k++)ctx.fillRect(hx+30+k*15,G-48,8,6);ctx.fillStyle='#3a2a1c';ctx.fillRect(hx+30,G-96,110,22);ctx.restore();
   /* cadeira de Nhã-loló doente (vinheta) */
   const fx=2600;ctx.fillStyle='rgba(255,246,230,.82)';ctx.fillRect(fx-70,G-168,140,150);ctx.strokeStyle='#7a5a30';ctx.lineWidth=2;ctx.strokeRect(fx-70,G-168,140,150);
   const lx=3200;ctx.fillStyle='rgba(255,246,230,.82)';ctx.fillRect(lx-72,G-148,144,130);ctx.strokeStyle='#7a5a30';ctx.strokeRect(lx-72,G-148,144,130);
@@ -558,6 +563,7 @@ function drawGroundSepia(){
   const x0=Math.max(0,camX-20),x1=Math.min(WW,camX+CW+20);
   const gg=ctx.createLinearGradient(0,G,0,CH);gg.addColorStop(0,'#9c7440');gg.addColorStop(.35,'#6a4824');gg.addColorStop(1,'#2a1a0c');
   for(const [a,b] of groundSegs(x0,x1)){
+    if(IMG.chaoK){const ck=IMG.chaoK,tw=Math.round(ck.width*CHK.sc),th=Math.round(ck.height*CHK.sc),yy=G-2-Math.round(CHK.top*CHK.sc);ctx.save();ctx.beginPath();ctx.rect(a,G-26,b-a,CH-G+46);ctx.clip();ctx.fillStyle=CHK.fill;ctx.fillRect(a,G+8,b-a,CH-G+20);for(let tx=Math.floor(a/tw)*tw;tx<b;tx+=tw)ctx.drawImage(ck,tx,yy,tw+1,th);ctx.restore();continue}
     ctx.fillStyle=gg;ctx.fillRect(a,G,b-a,CH-G+20);
     ctx.save();ctx.beginPath();ctx.rect(a,G,b-a,CH-G+20);ctx.clip();
     for(let r=0;r<4;r++){const y=G+4+r*17,off=(r%2)*29,sw=58;

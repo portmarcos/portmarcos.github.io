@@ -101,7 +101,12 @@ const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
  bgi:'img/q1/bg-tijuca.webp',eug:'img/q1/eugenia.webp',retEug:'img/q1/ret-eugenia.webp',borb:'img/q1/borboleta.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
+Object.assign(SRC,{chaoK:'img/q1/chao-terra.webp',propsK:'img/q1/props-salao.webp',fachK:'img/q1/fachadas.webp'});
 const IMG={};
+const CHK={top:40,sc:.34,fill:'#6b4a2a'};
+function propK(f,x,s){const i=IMG.propsK;if(!i)return false;const cw=i.width/8,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+function fachK(f,x,s){const i=IMG.fachK;if(!i)return false;const cw=i.width/5,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+
 Object.assign(SRC,{dPed:'img/q1/d/pedra.webp'});
 const SH={det:{w:269,h:232,s:.47},bras:{w:137,h:340,s:.37},hipo:{w:303,h:230,s:.6},eug:{w:179,h:340,s:.37},borb:{w:507,h:340,s:.2}};
 function loadAll(cb){
@@ -422,9 +427,9 @@ function drawFigures(){
   ctx.save();ctx.translate(-camX,0);
   const bf=(x,y,sc)=>{ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.fillStyle='#2a1c14';ctx.fillRect(-4,-4,8,8);ctx.restore()};
   /* chácara de Dona Eusébia */
-  const hx=880;ctx.fillStyle='#e9dcb8';ctx.fillRect(hx-120,G-160,220,160);ctx.fillStyle='#9a4a2a';ctx.beginPath();ctx.moveTo(hx-136,G-160);ctx.lineTo(hx-10,G-226);ctx.lineTo(hx+116,G-160);ctx.closePath();ctx.fill();
+  ctx.save();if(fachK(3,880,1.35))ctx.globalAlpha=0;const hx=880;ctx.fillStyle='#e9dcb8';ctx.fillRect(hx-120,G-160,220,160);ctx.fillStyle='#9a4a2a';ctx.beginPath();ctx.moveTo(hx-136,G-160);ctx.lineTo(hx-10,G-226);ctx.lineTo(hx+116,G-160);ctx.closePath();ctx.fill();
   ctx.fillStyle='#4a3020';ctx.fillRect(hx-20,G-96,40,96);ctx.fillStyle='rgba(255,215,130,.8)';ctx.fillRect(hx-96,G-120,34,40);ctx.fillRect(hx+42,G-120,34,40);
-  ctx.fillStyle='#6b4a2a';ctx.fillRect(hx-124,G-14,228,14);
+  ctx.fillStyle='#6b4a2a';ctx.fillRect(hx-124,G-14,228,14);ctx.restore();
   /* quarto: janela e retrato do pai */
   const qx=1750;ctx.fillStyle='#5a3a22';ctx.fillRect(qx-60,G-170,120,120);ctx.fillStyle='#bfe0e8';ctx.fillRect(qx-52,G-162,48,104);ctx.fillRect(qx+4,G-162,48,104);ctx.fillStyle='#3a2616';ctx.fillRect(qx-4,G-162,8,104);
   ctx.fillStyle='#4a3020';ctx.fillRect(qx+78,G-150,40,50);ctx.fillStyle='#d8c8a0';ctx.fillRect(qx+82,G-146,32,42);
@@ -432,7 +437,7 @@ function drawFigures(){
   /* tanque de patos */
   const tx=2600;ctx.fillStyle='#6aa0b8';ctx.beginPath();ctx.ellipse(tx+120,G-6,70,10,0,0,7);ctx.fill();ctx.fillStyle='#f4f0e0';ctx.beginPath();ctx.ellipse(tx+100+Math.sin(T)*10,G-14,9,6,0,0,7);ctx.ellipse(tx+138,G-14,9,6,0,0,7);ctx.fill();
   /* varanda */
-  const vx=3200;ctx.fillStyle='#d8c8a0';ctx.fillRect(vx-100,G-130,200,130);ctx.fillStyle='#8a4a2a';ctx.fillRect(vx-110,G-142,220,14);ctx.fillStyle='#6b4a2a';for(let i=0;i<7;i++)ctx.fillRect(vx-96+i*30,G-120,6,120);ctx.fillRect(vx-100,G-62,200,6);
+  ctx.save();if(fachK(4,3200,1.35))ctx.globalAlpha=0;const vx=3200;ctx.fillStyle='#d8c8a0';ctx.fillRect(vx-100,G-130,200,130);ctx.fillStyle='#8a4a2a';ctx.fillRect(vx-110,G-142,220,14);ctx.fillStyle='#6b4a2a';for(let i=0;i<7;i++)ctx.fillRect(vx-96+i*30,G-120,6,120);ctx.fillRect(vx-100,G-62,200,6);ctx.restore();
   /* trilha para descer */
   const dx=3500;ctx.fillStyle='#6b4a2a';ctx.fillRect(dx-4,G-120,8,120);ctx.fillStyle='#e9e2d0';ctx.beginPath();ctx.moveTo(dx-70,G-120);ctx.lineTo(dx+10,G-120);ctx.lineTo(dx+30,G-98);ctx.lineTo(dx+10,G-76);ctx.lineTo(dx-70,G-76);ctx.closePath();ctx.fill();
   ctx.fillStyle='#2a1c14';ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('DESCER',dx-26,G-94);
@@ -576,6 +581,7 @@ function drawGroundSepia(){
   const x0=Math.max(0,camX-20),x1=Math.min(WW,camX+CW+20);
   const gg=ctx.createLinearGradient(0,G,0,CH);gg.addColorStop(0,'#9c7440');gg.addColorStop(.35,'#6a4824');gg.addColorStop(1,'#2a1a0c');
   for(const [a,b] of groundSegs(x0,x1)){
+    if(IMG.chaoK){const ck=IMG.chaoK,tw=Math.round(ck.width*CHK.sc),th=Math.round(ck.height*CHK.sc),yy=G-2-Math.round(CHK.top*CHK.sc);ctx.save();ctx.beginPath();ctx.rect(a,G-26,b-a,CH-G+46);ctx.clip();ctx.fillStyle=CHK.fill;ctx.fillRect(a,G+8,b-a,CH-G+20);for(let tx=Math.floor(a/tw)*tw;tx<b;tx+=tw)ctx.drawImage(ck,tx,yy,tw+1,th);ctx.restore();continue}
     ctx.fillStyle=gg;ctx.fillRect(a,G,b-a,CH-G+20);
     ctx.save();ctx.beginPath();ctx.rect(a,G,b-a,CH-G+20);ctx.clip();
     for(let r=0;r<4;r++){const y=G+4+r*17,off=(r%2)*29,sw=58;

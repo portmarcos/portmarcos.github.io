@@ -101,7 +101,12 @@ const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
  bgi:'img/q1/bg-infancia.webp',marc:'img/q1/marcela.webp',retMarc:'img/q1/ret-marcela.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
+Object.assign(SRC,{chaoK:'img/q1/chao-calcamento.webp',propsK:'img/q1/props-salao.webp',fachK:'img/q1/fachadas.webp'});
 const IMG={};
+const CHK={top:9,sc:.34,fill:'#4a3320'};
+function propK(f,x,s){const i=IMG.propsK;if(!i)return false;const cw=i.width/8,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+function fachK(f,x,s){const i=IMG.fachK;if(!i)return false;const cw=i.width/5,w=cw*s,h=i.height*s;ctx.drawImage(i,f*cw,0,cw,i.height,x-w/2,G+3-h,w,h);return true}
+
 Object.assign(SRC,{dCol:'img/q1/d/coluna.webp',dLan:'img/q1/d/lanterna.webp',dXav:'img/q1/d/xavier.webp'});
 const SH={det:{w:269,h:232,s:.47},bras:{w:137,h:340,s:.37},hipo:{w:303,h:230,s:.6},marc:{w:242,h:340,s:.37}};
 function loadAll(cb){
@@ -415,9 +420,9 @@ function drawBGproc(){
 function drawFigures(){
   ctx.save();ctx.translate(-camX,0);
   /* poste de luminária no Rossio */
-  const px=900;ctx.fillStyle='#2a1c14';ctx.fillRect(px-4,G-150,8,150);ctx.fillStyle='rgba(255,210,110,.9)';ctx.beginPath();ctx.ellipse(px,G-160,14,18,0,0,7);ctx.fill();
+  ctx.save();if(propK(7,900,1.15))ctx.globalAlpha=0;const px=900;ctx.fillStyle='#2a1c14';ctx.fillRect(px-4,G-150,8,150);ctx.fillStyle='rgba(255,210,110,.9)';ctx.beginPath();ctx.ellipse(px,G-160,14,18,0,0,7);ctx.fill();ctx.restore();
   /* bancada do asno (fardo de feno) */
-  const ax=1750;ctx.fillStyle='#b0884a';ctx.fillRect(ax-40,G-32,80,32);ctx.strokeStyle='#6a4a20';ctx.lineWidth=2;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(ax-38+i*14,G-30);ctx.lineTo(ax-34+i*14,G-2);ctx.stroke()}
+  ctx.save();if(propK(6,1750,1.15))ctx.globalAlpha=0;const ax=1750;ctx.fillStyle='#b0884a';ctx.fillRect(ax-40,G-32,80,32);ctx.strokeStyle='#6a4a20';ctx.lineWidth=2;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(ax-38+i*14,G-30);ctx.lineTo(ax-34+i*14,G-2);ctx.stroke()}ctx.restore();
   /* vitrine de joalheiro */
   const jx=2600;ctx.fillStyle='#3a2a1a';ctx.fillRect(jx-60,G-110,120,110);ctx.fillStyle='#1a1018';ctx.fillRect(jx-50,G-100,100,60);
   ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const a=.4+.5*Math.sin(T*3+i*1.7);const g=ctx.createRadialGradient(jx-36+i*18,G-70,1,jx-36+i*18,G-70,14);g.addColorStop(0,'rgba(180,230,255,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(jx-52+i*18,G-86,32,32)}ctx.restore();
@@ -561,6 +566,7 @@ function drawGroundSepia(){
   const x0=Math.max(0,camX-20),x1=Math.min(WW,camX+CW+20);
   const gg=ctx.createLinearGradient(0,G,0,CH);gg.addColorStop(0,'#9c7440');gg.addColorStop(.35,'#6a4824');gg.addColorStop(1,'#2a1a0c');
   for(const [a,b] of groundSegs(x0,x1)){
+    if(IMG.chaoK){const ck=IMG.chaoK,tw=Math.round(ck.width*CHK.sc),th=Math.round(ck.height*CHK.sc),yy=G-2-Math.round(CHK.top*CHK.sc);ctx.save();ctx.beginPath();ctx.rect(a,G-26,b-a,CH-G+46);ctx.clip();ctx.fillStyle=CHK.fill;ctx.fillRect(a,G+8,b-a,CH-G+20);for(let tx=Math.floor(a/tw)*tw;tx<b;tx+=tw)ctx.drawImage(ck,tx,yy,tw+1,th);ctx.restore();continue}
     ctx.fillStyle=gg;ctx.fillRect(a,G,b-a,CH-G+20);
     ctx.save();ctx.beginPath();ctx.rect(a,G,b-a,CH-G+20);ctx.clip();
     for(let r=0;r<4;r++){const y=G+4+r*17,off=(r%2)*29,sw=58;
