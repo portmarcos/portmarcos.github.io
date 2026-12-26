@@ -241,16 +241,16 @@ const KEY='caso_originais_v1';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
 /* ---------------- imagens ---------------- */
-const SRC={detF:'q1/detetive-f',det:'q1/detetive',cap:'q1/capanga',plat:'q1/k-plataforma',caixote:'q1/k-caixote',chao:'q1/k-chao',barril:'q1/k-barril',vapor:'q1/i-vapor',
-  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
-  sold:'q2/soldado',bala:'q2/menino1',men2:'q2/menino2',
+const SRC={detF:'real/detetive-f',det:'real/detetive',cap:'real/capanga',plat:'q1/k-plataforma',caixote:'real/caixote',chao:'q1/k-chao',barril:'real/barril',vapor:'q1/i-vapor',
+  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'real/lamparina',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
+  sold:'real/guarda',bala:'real/pedro-bala',men2:'real/menino2',
   bgCais:'q5/bg-cais',trapiche:'q5/trapiche',chave:'q5/mapa-giz'};
 Object.assign(SRC,{marR:'q5/mar-cais',estacasR:'q5/estacas-cais',varalR:'q5/varal',chefeS:'kit/chefe-jornal',chaoR:'kit/chao-assoalho',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira',escada:'kit/k-escada',bgSalv:'kit/bg-salvador-noite',trapiche:'kit/trapiche-fora',carrosselR:'kit/carrossel'});
 const CHEFE={w:256,h:211,s:1.2};
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando o cais… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
 function loadAll(){return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
-const SH={det:{w:269,h:232,s:.47},cap:{w:214,h:242,s:.46},sold:{w:177,h:304,s:.36},bala:{w:144,h:220,s:.44},men2:{w:107,h:165,s:.56}};
+const SH={det:{w:192,h:204,s:0.47},cap:{w:166,h:223,s:0.46},sold:{w:152,h:251,s:0.437},bala:{w:152,h:224,s:0.44},men2:{w:86,h:167,s:0.56},detF:{w:188,h:231,s:.47}};
 
 /* ---------------- opções e dificuldade ---------------- */
 const OPT=Object.assign({mus:.7,sfx:.8,amb:.6,shake:true,big:false,dif:'normal'},(()=>{try{return JSON.parse(localStorage.getItem('caso_opcoes'))||{}}catch(e){return{}}})());
@@ -880,7 +880,7 @@ function trechoOv(key,o={}){return new Promise(res=>{const tr=key?SERTAO.TRECHOS
       ov.querySelector('#rfb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Isso! +100.':'Não foi bem assim.'}</b> ${esc(D.e)}</div>`;bc.disabled=false;updHud()}})}})}
 let sombraDone=false;
 PERSONAGENS.menino={nome:'Pedro Bala',img:'img/menino.webp'};
-PERSONAGENS.soldado={nome:'O guarda',img:'img/q2/ret-soldado.webp'};
+PERSONAGENS.soldado={nome:'O guarda',img:'img/real/ret-guarda.webp'};
 function comic(){return Promise.resolve()}
 function cenaOv(src,kicker,title,txt){return new Promise(res=>{const pv=state;const ov=showOv(`<span class="kicker">${esc(kicker)}</span><h2>${esc(title)}</h2><img src="${src}" alt="" style="width:100%;border-radius:8px;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)"><p style="margin-top:10px">${esc(txt)}</p><div class="acts stick"><span></span><button class="pbtn" id="rc">Continuar ▸</button></div>`);
   ov.querySelector('#rc').onclick=()=>{ov.remove();state=pv==='modal'?'play':pv;clearInput();res()}})}
@@ -1235,14 +1235,14 @@ function drawCommon(){
   for(const s of Lv.spikes){img('cobra',s.x-36,G-48,72,50)}
   drawCacto();
   drawBaleia();
-  for(const e of Lv.enemies){let f=Math.floor(e.an)%4;if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
+  for(const e of Lv.enemies){let f=[1,2,3,2][Math.floor(e.an)%4];if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
   for(const u of Lv.urubus){const k='marimb'+(1+Math.floor(u.an*2)%3)+SIL(),im=IMG[k];if(!im)continue;const w=im.width*.42,h=im.height*.42;ctx.save();ctx.translate(u.x,u.y);if(u.dir<0)ctx.scale(-1,1);if(u.st==='dead')ctx.rotate(.7);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const k of Lv.rocks){ctx.save();ctx.translate(k.x,k.y-22);ctx.rotate(k.rot);img('barril',-19,-24,38,48);ctx.restore()}
   if(arrib)for(const b of arrib.birds){const k=b.st==='drink'?'arr3':['arr1','arr2'][Math.floor(b.an)%2],im=IMG[k];if(!im)continue;const w=im.width*.32,h=im.height*.32;ctx.save();ctx.translate(b.x,b.y-h/2);if((b.f||1)<0)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const p of Lv.pages){if(p.got)continue;const bb=Math.sin(p.t*3)*5;ctx.save();ctx.translate(p.x,p.y+bb);ctx.rotate(Math.sin(p.t*2)*.25);img(p.t%2>1?'pag2':'pag1',-14,-9,28,17);ctx.restore()}
-  for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-18,l.y-24+Math.sin(T*3)*3,36,26)}
+  for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-12,l.y-32+Math.sin(T*3)*3,24,42)}
   for(const c of Lv.cabacas)if(!c.got)img('garapa',c.x-16,c.y-30+Math.sin(T*3+c.x)*3,32,36);
-  for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-18,h.y-24,36,26);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('chave',h.x-22,h.y-26,44,48);else if(h.j===4){ctx.save();const tw=.6+.4*Math.sin(RT*3);ctx.globalAlpha*=tw;drawStar(h.x,h.y-130,13);ctx.fillStyle='#fff2c0';drawStar(h.x,h.y-130,7);ctx.restore()}else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
+  for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-12,h.y-32,24,42);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('chave',h.x-22,h.y-26,44,48);else if(h.j===4){ctx.save();const tw=.6+.4*Math.sin(RT*3);ctx.globalAlpha*=tw;drawStar(h.x,h.y-130,13);ctx.fillStyle='#fff2c0';drawStar(h.x,h.y-130,7);ctx.restore()}else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
   for(const p of projs){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);img('pag1',-12,-7,24,14);ctx.restore()}
   drawCheckpoints();{const p0=P,k0=K;for(const q of PLAYERS.slice().reverse()){P=q;K=q.K;drawPlayer()}P=p0;K=k0};drawAvisos()
   drawArmas();
@@ -1262,9 +1262,9 @@ function bubble(x,y,nome,text){ctx.save();ctx.font='14px Lora, Georgia, serif';c
   ctx.fillStyle='#2b1a0d';ctx.font='14px Lora, Georgia, serif';lines.forEach((l,i)=>ctx.fillText(l,bx+11,by+33+i*lh));ctx.restore()}
 function drawPlayer(){
   let f=5;const run=Math.abs(P.vx)>20;
-  if(P.climb)f=Math.floor(P.an*3)%2?7:6;
+  if(P.climb)f=Math.floor(P.an*3)%2?15:6;
   else if(P.hurt>0)f=12;else if(P.throwT>0)f=P.throwT>.18?10:11;
-  else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%6;
+  else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%5;else if(P.ground&&K.down)f=16;
   const al=(P.inv>0&&Math.sin(T*30)>0?.35:1)*(P.hidden&&Lv.sold&&!Lv.sold.fin?.5:1);
   if(P.cesta)drawCesta(P.x,P.y-P.h-14,.8);
   const fem=P.gen==='f'&&IMG.detF,alt=COOP&&P.id===1&&!fem;if(fem&&f===5&&!run)f=14;

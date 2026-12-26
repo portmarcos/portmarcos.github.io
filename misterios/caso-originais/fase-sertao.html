@@ -238,16 +238,16 @@ const KEY='caso_originais_v1';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
 /* ---------------- imagens ---------------- */
-const SRC={detF:'q1/detetive-f',det:'q1/detetive',cap:'q1/capanga',plat:'q1/k-plataforma',caixote:'q1/k-caixote',chao:'q1/k-chao',
-  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',gaiola:'i-gaiola',
+const SRC={detF:'real/detetive-f',det:'real/detetive',cap:'real/capanga',plat:'q1/k-plataforma',caixote:'real/caixote',chao:'q1/k-chao',
+  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'real/lamparina',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',gaiola:'real/gaiola',
   bgFaz:'q2/bg-fazenda1-real',bgFaz2:'q2/bg-fazenda1-real',bgCaa:'q2/bg-caatinga-real',bgCid:'q2/bg-cidade-real',bgRio:'q2/bg-rio-sertao-real',
-  baleia:'q2/baleia',fab:'q2/fabiano',sold:'q2/soldado',mand:'q2/mandacaru',vit:'q2/vitoria',men1:'q2/menino1',men2:'q2/menino2',sorr:'q2/menino-sorr',brav:'q2/menina-brav',
-  prea:'q2/prea',uru1:'q2/urubu1',uru2:'q2/urubu2',uru3:'q2/urubu3',arr1:'q2/arrib1',arr2:'q2/arrib2',arr3:'q2/arrib3',cabaca:'q2/cabaca',rocha:'q2/pedra',xique:'q2/xique',juaz:'q2/juazeiro',carcaca:'q2/carcaca'};
+  baleia:'real/baleia',fab:'real/fabiano',sold:'real/soldado',mand:'real/mandacaru',vit:'real/vitoria',men1:'real/menino1',men2:'real/menino2',sorr:'real/menino-sorr',brav:'real/menina-brav',
+  prea:'real/prea',uru1:'real/uru1',uru2:'real/uru2',uru3:'real/uru3',arr1:'real/arr1',arr2:'real/arr2',arr3:'real/arr3',cabaca:'real/cabaca',rocha:'real/rocha',xique:'real/xique',juaz:'real/juazeiro',carcaca:'real/carcaca'};
 Object.assign(SRC,{chaoR:'kit/chao-terra',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira'});
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando o sertão… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
 function loadAll(){return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
-const SH={det:{w:269,h:232,s:.47},cap:{w:214,h:242,s:.46},bal:{w:195,h:154,s:.31},fab:{w:181,h:304,s:.37},sold:{w:177,h:304,s:.37},mand:{w:356,h:424,s:.62},vit:{w:165,h:295,s:.37},men1:{w:144,h:220,s:.37},men2:{w:107,h:165,s:.37},sorr:{w:156,h:300,s:.29},brav:{w:162,h:300,s:.29}};
+const SH={det:{w:192,h:204,s:0.47},cap:{w:166,h:223,s:0.46},bal:{w:210,h:137,s:0.31},fab:{w:126,h:244,s:0.468},sold:{w:198,h:252,s:0.449},mand:{w:236,h:237,s:1.132},vit:{w:100,h:253,s:0.44},men1:{w:118,h:223,s:0.37},men2:{w:86,h:167,s:0.37},sorr:{w:146,h:247,s:0.362},brav:{w:146,h:251,s:0.352},detF:{w:188,h:231,s:.47}};
 
 /* ---------------- opções e dificuldade ---------------- */
 const OPT=Object.assign({mus:.7,sfx:.8,amb:.6,shake:true,big:false,dif:'normal'},(()=>{try{return JSON.parse(localStorage.getItem('caso_opcoes'))||{}}catch(e){return{}}})());
@@ -837,10 +837,11 @@ function switchScene(s){scene=s;Lv=W[s];projs.length=0;camX=0}
 let fading=0,fadeCb=null;function fade(cb){fading=1;fadeCb=cb}
 
 /* ================== HISTÓRIA ================== */
-PERSONAGENS.vitoria={nome:'Sinhá Vitória',img:'img/q2/ret-vitoria.webp'};
-PERSONAGENS.soldado={nome:'Soldado Amarelo',img:'img/q2/ret-soldado.webp'};
-PERSONAGENS.meninoV={nome:'Menino mais velho',img:'img/q2/ret-menino.webp'};
-PERSONAGENS.mandacaru={nome:'Mandacaru',img:'img/q2/ret-mandacaru.webp'};
+PERSONAGENS.vaqueiro={nome:'Fabiano',img:'img/real/ret-fabiano.webp'};
+PERSONAGENS.vitoria={nome:'Sinhá Vitória',img:'img/real/ret-vitoria.webp'};
+PERSONAGENS.soldado={nome:'Soldado Amarelo',img:'img/real/ret-soldado.webp'};
+PERSONAGENS.meninoV={nome:'Menino mais velho',img:'img/real/ret-menino.webp'};
+PERSONAGENS.mandacaru={nome:'Mandacaru',img:'img/real/ret-mandacaru.webp'};
 PERSONAGENS.sorr={nome:'Menino Sorridente',img:'img/q2/ret-menino-sorr.webp'};
 PERSONAGENS.brav={nome:'Menina Bravura',img:'img/q2/ret-menina-brav.webp'};
 const TIMELINE=SERTAO.TIMELINE.map(([c,t])=>'“'+c+'”: '+t);
@@ -897,7 +898,7 @@ async function finale(){const s=Lv.sold;Object.assign(s,{fin:true,gone:false,x:7
   await say([{q:'vaqueiro',t:'Governo é governo. O caminho é por ali, seu soldado.'}]);fab.f=6;
   await trechoOv('preas',{kicker:'Baleia',title:'Um mundo cheio de preás',pre:'Uma lembrança triste antes de partir. No romance, Baleia adoece e Fabiano precisa sacrificá-la. É um dos capítulos mais comoventes da nossa literatura: ela morre sonhando.',D:SERTAO.DESAFIOS[2]});
   fuga()}
-function escolhaGoverno(){return new Promise(res=>{const ov=showOv(`<span class="kicker">Episódio do romance · O soldado amarelo</span><h2>Vingança ou submissão?</h2><div class="clue"><img src="img/q2/ret-soldado.webp" alt=""><p>Fabiano poderia se vingar do soldado que o prendeu e humilhou na cidade. Agora o soldado está sozinho, perdido e com medo. O que Fabiano faz?</p></div>
+function escolhaGoverno(){return new Promise(res=>{const ov=showOv(`<span class="kicker">Episódio do romance · O soldado amarelo</span><h2>Vingança ou submissão?</h2><div class="clue"><img src="img/real/ret-soldado.webp" alt=""><p>Fabiano poderia se vingar do soldado que o prendeu e humilhou na cidade. Agora o soldado está sozinho, perdido e com medo. O que Fabiano faz?</p></div>
     <div class="pick" style="margin-top:12px"><button data-v="a">Vinga-se da humilhação</button><button data-v="b">Ensina o caminho ao soldado</button></div>`);
   ov.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{const a=b.dataset.v==='a';ov.remove();state='play';ach('governo');
     trechoOv('governo',{kicker:'O soldado amarelo · capítulo 11',title:a?'No livro, não foi assim':'Foi isso que aconteceu no livro',pre:a?'Fabiano pensa em vingança, mas a raiva se desfaz diante da farda. Ele se curva:':'Mesmo podendo se vingar, Fabiano se curva diante da farda:',D:SERTAO.DESAFIOS[0]}).then(res)})})}
@@ -1139,14 +1140,14 @@ function drawCommon(){
   for(const s of Lv.spikes)img('xique',s.x-24,G-68,49,70);
   drawCacto();
   drawBaleia();
-  for(const e of Lv.enemies){let f=Math.floor(e.an)%4;if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap',SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
+  for(const e of Lv.enemies){let f=[1,2,3,2][Math.floor(e.an)%4];if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap',SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
   for(const u of Lv.urubus){const k=u.st==='dive'?'uru3':['uru1','uru2'][Math.floor(u.an)%2],im=IMG[k];if(!im)continue;const w=im.width*.36,h=im.height*.36;ctx.save();ctx.translate(u.x,u.y);if(u.dir<0)ctx.scale(-1,1);if(u.st==='dead')ctx.rotate(.7);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const k of Lv.rocks){ctx.save();ctx.translate(k.x,k.y-19);ctx.rotate(k.rot);img('rocha',-28,-19,56,37);ctx.restore()}
   if(arrib)for(const b of arrib.birds){const k=b.st==='drink'?'arr3':['arr1','arr2'][Math.floor(b.an)%2],im=IMG[k];if(!im)continue;const w=im.width*.32,h=im.height*.32;ctx.save();ctx.translate(b.x,b.y-h/2);if((b.f||1)<0)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const p of Lv.pages){if(p.got)continue;const bb=Math.sin(p.t*3)*5;ctx.save();ctx.translate(p.x,p.y+bb);ctx.rotate(Math.sin(p.t*2)*.25);img(p.t%2>1?'pag2':'pag1',-14,-9,28,17);ctx.restore()}
-  for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-18,l.y-24+Math.sin(T*3)*3,36,26)}
+  for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-12,l.y-32+Math.sin(T*3)*3,24,42)}
   for(const c of Lv.cabacas)if(!c.got)img('cabaca',c.x-15,c.y-20+Math.sin(T*3+c.x)*3,31,35);
-  for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-18,h.y-24,36,26);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('gaiola',h.x-24,h.y-30,48,54);else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
+  for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-12,h.y-32,24,42);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('gaiola',h.x-24,h.y-30,48,54);else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
   for(const p of projs){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);img('pag1',-12,-7,24,14);ctx.restore()}
   drawCheckpoints();{const p0=P,k0=K;for(const q of PLAYERS.slice().reverse()){P=q;K=q.K;drawPlayer()}P=p0;K=k0};drawAvisos()
   drawArmas();
@@ -1166,14 +1167,14 @@ function bubble(x,y,nome,text){ctx.save();ctx.font='14px Lora, Georgia, serif';c
   ctx.fillStyle='#2b1a0d';ctx.font='14px Lora, Georgia, serif';lines.forEach((l,i)=>ctx.fillText(l,bx+11,by+33+i*lh));ctx.restore()}
 function drawPlayer(){
   let f=5;const run=Math.abs(P.vx)>20;
-  if(P.climb)f=Math.floor(P.an*3)%2?7:6;
+  if(P.climb)f=Math.floor(P.an*3)%2?15:6;
   else if(P.hurt>0)f=12;else if(P.throwT>0)f=P.throwT>.18?10:11;
-  else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%6;
+  else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%5;else if(P.ground&&K.down)f=16;
   const al=(P.inv>0&&Math.sin(T*30)>0?.35:1)*(P.hidden&&Lv.sold&&!Lv.sold.fin?.5:1);
   if(P.cesta)drawCesta(P.x,P.y-P.h-14,.8);
   const fem=P.gen==='f'&&IMG.detF,alt=COOP&&P.id===1&&!fem;if(fem&&f===5&&!run)f=14;
   if(alt)ctx.filter='hue-rotate(185deg) saturate(.85)';
-  sheet(fem?'detF':'det',SH.det,f,P.x,P.y,P.face<0&&!P.climb,al);ctx.filter='none';
+  sheet(fem?'detF':'det',fem?SH.detF:SH.det,f,P.x,P.y,P.face<0&&!P.climb,al);ctx.filter='none';
   if(COOP){const c=P.id?'#5fd0c4':'#ffcf7a';ctx.save();ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';const t=(P.nome||'J'+(P.id+1)).slice(0,12),w=ctx.measureText(t).width+12;
     ctx.fillStyle='rgba(20,10,4,.8)';ctx.beginPath();ctx.roundRect(P.x-w/2,P.y-P.h-34,w,17,6);ctx.fill();ctx.fillStyle=c;ctx.fillText(t,P.x,P.y-P.h-21);
     ctx.beginPath();ctx.moveTo(P.x-5,P.y-P.h-17);ctx.lineTo(P.x+5,P.y-P.h-17);ctx.lineTo(P.x,P.y-P.h-11);ctx.fill();ctx.restore()}
