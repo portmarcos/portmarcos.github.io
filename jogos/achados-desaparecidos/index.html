@@ -464,7 +464,7 @@ const KIT={dir:'img/kit/',im:{},
   /* projéteis dos chefes (a área de colisão continua a do código: p.r) */
   /* onda do Gênio, vinha e touceira da Menina de Grama (arte nova; reserva = desenho em código) */
   wave(p,px){const r=this.get('onda-genio');if(!r)return false;const cw=r.i.naturalWidth/2,ch=r.i.naturalHeight,h=p.h*2.6,w=h*cw/ch,f=Math.floor(S.t*6)%2;ctx.save();ctx.translate(px,G+4);ctx.drawImage(r.i,f*cw,0,cw,ch,-w/2,-h,w,h);ctx.restore();return true},
-  vine(p,px){const r=this.get('vinha-grama');if(!r)return false;const g=p.grow||0;if(g<=0)return true;const ar=r.i.naturalWidth/r.i.naturalHeight,hh=Math.max(40,p.h*g*3.1)+Math.max(0,g-.5)*30,w=Math.max(hh*ar,p.w*1.6),sy=r.i.naturalHeight*g;ctx.save();ctx.translate(px,G+4);ctx.drawImage(r.i,0,r.i.naturalHeight-sy,r.i.naturalWidth,sy,-w/2,-hh*g,w,hh*g);ctx.restore();return true},
+  vine(p,px){const r=this.get('vinha-grama-v3')||this.get('vinha-grama');if(!r)return false;const g=p.grow||0;if(g<=0)return true;const ar=r.i.naturalWidth/r.i.naturalHeight,hh=Math.max(40,p.h*g*3.1)+Math.max(0,g-.5)*30,w=Math.max(hh*ar,p.w*1.6),sy=r.i.naturalHeight*g;ctx.save();ctx.translate(px,G+4);ctx.drawImage(r.i,0,r.i.naturalHeight-sy,r.i.naturalWidth,sy,-w/2,-hh*g,w,hh*g);ctx.restore();return true},
   tuft(t,tx){const r=this.get('touceira-grama');if(!r)return false;const h=t.h*1.35,w=h*r.i.naturalWidth/r.i.naturalHeight;ctx.save();ctx.translate(tx,t.y+3);ctx.drawImage(r.i,-w/2,-h,w,h);ctx.restore();return true},
   proj(p,px){const T=p.t,k={orb:['genio',2.7],shard:['metal',3],shoe:['ima',2.9],seed:['grama',3.6],cres:['lua',2.9]}[T];if(!k)return false;const r=this.get('projetil-'+k[0]);if(!r)return false;
     const sz=p.r*2*k[1]*.9,ar=r.i.naturalHeight/r.i.naturalWidth;ctx.save();ctx.translate(px,p.y);

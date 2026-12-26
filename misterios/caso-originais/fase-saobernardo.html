@@ -251,8 +251,15 @@ Object.assign(SRC,{engrG:'real/engr-grande',engrP:'real/engr-pequena',serraI:'re
 const CHEFE={w:244,h:273,s:0.97};
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando a fazenda… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
-function loadAll(){return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
-const SH={det:{w:192,h:204,s:0.47},cap:{w:166,h:223,s:0.46},detF:{w:188,h:231,s:.47}};
+/*GANCHOS-ARTE: arquivos opcionais em img/real/ (se existirem, entram sozinhos; senão fica a arte atual)
+  detetive-real-D / detetive-f-real-D = 4 quadros de escalada (de costas) lado a lado; paginas-real-v2 = 2 páginas lado a lado (pag1|pag2);
+  retratos: ret-guarda-real (Salvador), ret-menino-sorr-real e ret-menina-brav-real (Sertão) */
+const OPTART={detD:'real/detetive-real-D',detFD:'real/detetive-f-real-D',pags:'real/paginas-real-v2'};
+const OPTPORT=[];
+function loadOpt(){Object.entries(OPTART).forEach(([k,v])=>{const i=new Image();i.onload=()=>{if(k==='pags'){const w=Math.floor(i.width/2);['pag1','pag2'].forEach((n,j)=>{const c=document.createElement('canvas');c.width=w;c.height=i.height;c.getContext('2d').drawImage(i,j*w,0,w,i.height,0,0,w,i.height);IMG[n]=c});return}IMG[k]=i;const b=k==='detD'?SH.det:SH.detF;SH[k]={w:i.width/4,h:i.height,s:.47*b.h/i.height}};i.onerror=()=>{};i.src='img/'+v+'.webp'});
+  OPTPORT.forEach(([k,v])=>{const i=new Image();i.onload=()=>{if(PERSONAGENS[k])PERSONAGENS[k].img='img/real/'+v+'.webp'};i.onerror=()=>{};i.src='img/real/'+v+'.webp'})}
+function loadAll(){loadOpt();return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
+const SH={det:{w:192,h:204,s:0.47},cap:{w:162,h:216,s:0.46},detF:{w:188,h:231,s:.47}};
 
 /* ---------------- opções e dificuldade ---------------- */
 const OPT=Object.assign({mus:.7,sfx:.8,amb:.6,shake:true,big:false,dif:'normal'},(()=>{try{return JSON.parse(localStorage.getItem('caso_opcoes'))||{}}catch(e){return{}}})());
@@ -1292,7 +1299,7 @@ function drawPlayer(){
   if(P.cesta)drawCesta(P.x,P.y-P.h-14,.8);
   const fem=P.gen==='f'&&IMG.detF,alt=COOP&&P.id===1&&!fem;if(fem&&f===5&&!run)f=14;
   if(alt)ctx.filter='hue-rotate(185deg) saturate(.85)';
-  sheet((fem?'detF':'det')+SIL(),SH.det,f,P.x,P.y,P.face<0&&!P.climb,al);ctx.filter='none';
+  {const dk=fem?'detFD':'detD';if(P.climb&&IMG[dk]&&SH[dk])sheet(dk,SH[dk],Math.floor(P.an*3)%4,P.x,P.y,false,al);else sheet((fem?'detF':'det')+SIL(),fem?SH.detF:SH.det,f,P.x,P.y,P.face<0&&!P.climb,al)}ctx.filter='none';
   if(COOP){const c=P.id?'#5fd0c4':'#ffcf7a';ctx.save();ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';const t=(P.nome||'J'+(P.id+1)).slice(0,12),w=ctx.measureText(t).width+12;
     ctx.fillStyle='rgba(20,10,4,.8)';ctx.beginPath();ctx.roundRect(P.x-w/2,P.y-P.h-34,w,17,6);ctx.fill();ctx.fillStyle=c;ctx.fillText(t,P.x,P.y-P.h-21);
     ctx.beginPath();ctx.moveTo(P.x-5,P.y-P.h-17);ctx.lineTo(P.x+5,P.y-P.h-17);ctx.lineTo(P.x,P.y-P.h-11);ctx.fill();ctx.restore()}
