@@ -400,6 +400,7 @@ function ghostEllipse(x,y,rx,ry,col,freed){ctx.save();ctx.strokeStyle=col;ctx.fi
 function ghostRect(x,y,w,h,col,freed){ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;ctx.globalAlpha=.55;if(freed)ctx.fillRect(x,y,w,h);else{dash(1);ctx.strokeRect(x,y,w,h)}ctx.restore()}
 
 function drawBG(m,cam,T){
+  if(KIT.bg(m.id,cam))return;
   const p=m.pal,fr=!!SAVE.freed[m.id];
   const g=ctx.createLinearGradient(0,0,0,G);g.addColorStop(0,p.sky[0]);g.addColorStop(1,p.sky[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   /* sol/lua */
@@ -438,6 +439,18 @@ function drawBG(m,cam,T){
     break;
   }
 }
+/* ---------- arte final (WebP): usa o desenho em código como reserva se a imagem não carregar ---------- */
+const KIT={dir:'img/kit/',im:{},
+  meta:{fogo:[8,158,223],'fogo-bola':[3,234,109],mizu:[4,154,266],lenho:[4,160,276],prata:[4,162,286],duna:[4,151,299],fulgora:[4,151,299],
+    'inimigo-japao':[4,153,126],'inimigo-nordeste':[4,138,119],'inimigo-china':[4,148,167],'inimigo-franca':[4,156,134],'inimigo-eua':[4,139,129],'inimigo-voador':[4,144,115],
+    faisca:[4,113,147],espinhos:[1,480,238],checkpoint:[2,85,245]},
+  get(k){let r=this.im[k];if(!r){r=this.im[k]={i:new Image(),ok:false};r.i.onload=()=>{r.ok=true;const m=this.meta[k];if(m&&m[0]>0&&r.i.naturalWidth)m[1]=r.i.naturalWidth/m[0],m[2]=r.i.naturalHeight};r.i.src=this.dir+k+'.webp'}return r.ok?r:null},
+  /* desenha quadro f de k com os pés em (x,y), altura h; face=-1 espelha */
+  spr(k,f,x,y,h,face=1,alpha=1){const r=this.get(k);if(!r)return false;const m=this.meta[k],cw=m[1],ch=m[2],w=h*cw/ch;
+    ctx.save();ctx.translate(x,y);ctx.scale(face,1);if(alpha<1)ctx.globalAlpha=alpha;ctx.drawImage(r.i,Math.floor(f)%m[0]*cw,0,cw,ch,-w/2,-h,w,h);ctx.restore();return true},
+  bg(id,cam){const r=this.get('bg-'+id);if(!r)return false;const iw=r.i.naturalWidth,ih=r.i.naturalHeight,sc=H/ih,w=iw*sc,off=-((cam*.25)%w+w)%w;
+    for(let x=off;x<W;x+=w-1)ctx.drawImage(r.i,x,0,w,H);return true}};
+let KST=null;
 function drawGround(L,cam){
   const p=L.m.pal;
   for(const s of L.segs){
@@ -457,17 +470,19 @@ function drawPlats(L,cam){
     ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(x+4,pl.y+16,pl.w-8,4);
     if(pl.t==='m'){ctx.fillStyle=p.acc;ctx.fillRect(x+pl.w/2-10,pl.y+3,20,4)}
   }
-  for(const sp of L.spikes){const x=sp.x-cam;if(x<-80||x>W+30)continue;ctx.fillStyle='#52413a';for(let k=0;k<4;k++){ctx.beginPath();const bx=x+k*13;ctx.moveTo(bx,G);ctx.lineTo(bx+6.5,G-20);ctx.lineTo(bx+13,G);ctx.fill()}ctx.fillStyle='#8a766a';for(let k=0;k<4;k++){ctx.beginPath();const bx=x+k*13;ctx.moveTo(bx+6.5,G-20);ctx.lineTo(bx+9,G-8);ctx.lineTo(bx+6.5,G-6);ctx.fill()}}
-  if(L.cp){const x=L.cp.x-cam;if(x>-30&&x<W+30){ctx.fillStyle='#5a4030';ctx.fillRect(x,G-84,5,84);ctx.fillStyle=L.cp.got?'#ff7a2a':'#6a6a70';ctx.beginPath();ctx.moveTo(x+5,G-84);ctx.lineTo(x+46,G-70+Math.sin(S.t*6)*3);ctx.lineTo(x+5,G-54);ctx.fill();if(L.cp.got){ctx.fillStyle='#ffd24a';ctx.beginPath();ctx.arc(x+2,G-90,6+Math.sin(S.t*8),0,TAU);ctx.fill()}}}
+  for(const sp of L.spikes){const x=sp.x-cam;if(x<-80||x>W+30)continue;if(KIT.spr('espinhos',0,x+sp.w/2,G+2,34))continue;ctx.fillStyle='#52413a';for(let k=0;k<4;k++){ctx.beginPath();const bx=x+k*13;ctx.moveTo(bx,G);ctx.lineTo(bx+6.5,G-20);ctx.lineTo(bx+13,G);ctx.fill()}ctx.fillStyle='#8a766a';for(let k=0;k<4;k++){ctx.beginPath();const bx=x+k*13;ctx.moveTo(bx+6.5,G-20);ctx.lineTo(bx+9,G-8);ctx.lineTo(bx+6.5,G-6);ctx.fill()}}
+  if(L.cp){const x=L.cp.x-cam;if(x>-30&&x<W+30){if(KIT.spr('checkpoint',L.cp.got?1:0,x+4,G,92))return;ctx.fillStyle='#5a4030';ctx.fillRect(x,G-84,5,84);ctx.fillStyle=L.cp.got?'#ff7a2a':'#6a6a70';ctx.beginPath();ctx.moveTo(x+5,G-84);ctx.lineTo(x+46,G-70+Math.sin(S.t*6)*3);ctx.lineTo(x+5,G-54);ctx.fill();if(L.cp.got){ctx.fillStyle='#ffd24a';ctx.beginPath();ctx.arc(x+2,G-90,6+Math.sin(S.t*8),0,TAU);ctx.fill()}}}
 }
 function drawGems(L,cam){
   for(const gm of L.gems){if(gm.got)continue;const x=gm.x-cam;if(x<-20||x>W+20)continue;const b=Math.sin(S.t*4+gm.x)*3;
+    if(KIT.spr('faisca',S.t*7+gm.x,x,gm.y+13+b,28))continue;
     ctx.fillStyle='#ffd24a';ctx.beginPath();ctx.moveTo(x,gm.y-11+b);ctx.lineTo(x+8,gm.y+b);ctx.lineTo(x,gm.y+11+b);ctx.lineTo(x-8,gm.y+b);ctx.closePath();ctx.fill();
     ctx.fillStyle='#fff7c0';ctx.beginPath();ctx.moveTo(x,gm.y-7+b);ctx.lineTo(x+3,gm.y+b);ctx.lineTo(x,gm.y+2+b);ctx.closePath();ctx.fill()}
 }
 function drawEnemies(L,cam){
   const p=L.m.pal;
   for(const e of L.en){if(e.dead)continue;const x=e.x-cam;if(x<-40||x>W+40)continue;const y=e.cy||G;
+    if(KIT.spr(e.t==='voa'?'inimigo-voador':'inimigo-'+L.m.id,S.t*6+e.ph,x,e.t==='voa'?y+14:y,e.t==='voa'?58:52,e.dir>0?-1:1))continue;
     ctx.save();ctx.translate(x,y);
     if(e.t==='walk'){const b=Math.abs(Math.sin(e.ph*5))*3;
       ctx.fillStyle=p.en;ctx.beginPath();ctx.ellipse(0,-17-b,19,17+b/2,0,0,TAU);ctx.fill();
@@ -489,6 +504,8 @@ function drawFlame(x,y,sc,T,col1='#ff6a1a',col2='#ffd24a'){
   ctx.restore();
 }
 function drawFogo(x,y,face,run,T,flash,sc=1){
+  {const s=KST;KST=null;let f=0;if(s){f=s.hurt?7:s.air?5:s.shoot?6:(s.run?1+Math.floor(run*2)%4:0)}else if(run>0)f=1+Math.floor(run*2)%4;
+   if(KIT.spr('fogo',f,x,y,70*sc,face)){if(flash){ctx.save();ctx.globalAlpha=.4;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y-30*sc,28*sc,0,TAU);ctx.fill();ctx.restore()}return}}
   ctx.save();ctx.translate(x,y);ctx.scale(face*sc,sc);
   const sw=Math.sin(run*Math.PI)*7,bob=Math.abs(Math.sin(run*Math.PI))*2;
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,0,16,4,0,0,TAU);ctx.fill();
@@ -504,6 +521,7 @@ function drawFogo(x,y,face,run,T,flash,sc=1){
   if(flash){ctx.save();ctx.globalAlpha=.4;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y-30,28,0,TAU);ctx.fill();ctx.restore()}
 }
 function drawFriend(id,x,y,T,face=1,sc=1){
+  if(KIT.spr(id,Math.floor(T*2.2)%4,x,y,86*sc,-face))return;
   ctx.save();ctx.translate(x,y);ctx.scale(face*sc,sc);
   const bob=Math.sin(T*3)*2;
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,0,18,4,0,0,TAU);ctx.fill();
@@ -517,6 +535,7 @@ function drawFriend(id,x,y,T,face=1,sc=1){
 }
 function drawPlayer(){
   const P=S.P;if(P.inv>0&&Math.floor(S.t*14)%2===0)return;
+  KST={hurt:P.inv>1.2,air:!P.on,shoot:P.fcd>.2,run:P.on&&Math.abs(P.vx)>60};
   drawFogo(P.x-S.cam,P.y,P.face,P.run,S.t,false);
 }
 function drawBoss(){
@@ -672,7 +691,7 @@ function render(){
   else if(S.scene==='play'&&S.L){
     const L=S.L,cam=S.cam;
     drawBG(L.m,cam,S.t);drawGround(L,cam);drawPlats(L,cam);drawGems(L,cam);drawEnemies(L,cam);drawBoss();drawPlayer();
-    for(const s of S.shots){const x=s.x-cam;ctx.fillStyle='#ff9a2a';ctx.beginPath();ctx.arc(x,s.y,s.r,0,TAU);ctx.fill();ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.arc(x,s.y,s.r*.55,0,TAU);ctx.fill()}
+    for(const s of S.shots){const x=s.x-cam;if(KIT.spr('fogo-bola',S.t*14,x,s.y+13,30,s.vx<0?-1:1))continue;ctx.fillStyle='#ff9a2a';ctx.beginPath();ctx.arc(x,s.y,s.r,0,TAU);ctx.fill();ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.arc(x,s.y,s.r*.55,0,TAU);ctx.fill()}
     drawHUD();
     if(S.over){ctx.fillStyle='rgba(0,0,0,'+clamp(1-S.overT/1.2,0,.6)+')';ctx.fillRect(0,0,W,H)}
   }
