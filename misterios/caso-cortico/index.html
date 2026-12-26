@@ -349,8 +349,9 @@ function indice(){SC=null;state='idx';stopSpeak();$('dlg').classList.add('hidden
   $('cd').onclick=()=>caderno(indice);$('nv').onclick=()=>{if(confirm('Apagar o progresso deste caso e recomeçar?')){const n=S.nome,t=S.turma,g=S.gen;S=base();S.nome=n;S.turma=t;S.gen=g;save();indice()}}}
 $('bIdx').onclick=()=>{if(state==='play'||state==='modal'&&SC){audio();indice()}};
 /* ---------------- logo ---------------- */
-function logo(){let h='';for(let i=0;i<5;i++){const x=6+i*42;h+='<rect x="'+x+'" y="34" width="38" height="36" fill="'+['#e9d8b0','#d9b98a','#c9a074','#e9d8b0','#d9b98a'][i]+'"/><path d="M'+(x-3)+' 34 L'+(x+19)+' 18 L'+(x+41)+' 34Z" fill="#8a4a2a"/><rect x="'+(x+14)+'" y="48" width="10" height="22" fill="#3a2410"/>'}
+function logoSvg(){let h='';for(let i=0;i<5;i++){const x=6+i*42;h+='<rect x="'+x+'" y="34" width="38" height="36" fill="'+['#e9d8b0','#d9b98a','#c9a074','#e9d8b0','#d9b98a'][i]+'"/><path d="M'+(x-3)+' 34 L'+(x+19)+' 18 L'+(x+41)+' 34Z" fill="#8a4a2a"/><rect x="'+(x+14)+'" y="48" width="10" height="22" fill="#3a2410"/>'}
   return '<svg viewBox="0 0 220 80" style="width:9em;display:block;margin:.2em 0"><g stroke="#1c1007" stroke-width="2">'+h+'</g><rect x="0" y="70" width="220" height="6" fill="#1c1007"/></svg>'}
+function logo(){return '<img class="capaintro" src="img/capa-intro.webp" alt="" style="max-height:22vh" onerror="this.outerHTML=logoSvg()">'}
 /* ---------------- mesa de redação ---------------- */
 let GZ=null,GT=null;const MT=60;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
