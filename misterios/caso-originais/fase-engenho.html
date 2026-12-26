@@ -541,11 +541,36 @@ function damage(fall){
   if(!fall&&P.shield>0){SFX.hit();floatTxt(P.x,P.y-110,'Bloqueado!');P.inv=Math.max(P.inv,.25);return}
   lamps--;errosFase++;score=Math.max(0,score-50);combo=0;P.inv=DF().inv;P.hurt=.4;SFX.hurt();shake=.35;hudLamps(true);
   if(P.cesta){P.cesta=false;toast('A Brigada confiscou a cesta! Volte até Conceição e pegue outra.')}
-  if(fall){const o=COOP&&PLAYERS.find(q=>q!==P&&q.ground&&q.y<VH);if(o){P.x=o.x-o.face*30;P.y=o.y;P.vx=P.vy=0;P.climb=null;toast((P.nome||'Detetive')+' voltou para perto do parceiro.')}else respawn()}else{P.vy=-420;P.vx=-P.face*260}
+  if(COOP){if(fall)morreu(P);else avisoJog(P,'ai! −1 lamparina')}if(fall){const o=COOP&&PLAYERS.find(q=>q!==P&&q.ground&&q.y<VH);if(o){P.x=o.x-o.face*30;P.y=o.y;P.vx=P.vy=0;P.climb=null;toast((P.nome||'Detetive')+' voltou para perto do parceiro.')}else respawn()}else{P.vy=-420;P.vx=-P.face*260}
   if(lamps<=0)setTimeout(gameOver,400);
   updHud();
 }
 function respawn(){const sw=checkpoint.scene!==scene;if(sw)switchScene(checkpoint.scene);P.x=checkpoint.x;P.y=checkpoint.y;P.vx=P.vy=0;P.climb=null;if(sw||COOP){const me=P;PLAYERS.forEach(q=>{if(q!==me){q.x=clamp(me.x-34,20,Lv.w-20);q.y=me.y;q.vx=q.vy=0;q.climb=null}})}}
+/*COOPCP*/
+const MORTES=[0,0];let avisos=[];
+function corJog(q){return q.id?'#5fd0c4':'#ffcf7a'}
+function avisoJog(q,txt){if(!COOP)return;const n=performance.now();if(avisos.some(a=>a.q===q&&a.txt===txt&&n-a.t0<1200))return;avisos.push({q,txt,t0:n})}
+function hudDupla(){if(!COOP)return;const e=document.getElementById('hDupla');if(e)e.textContent='👥 '+PLAYERS.map(q=>(q.nome||'Detetive')+(MORTES[q.id]?' ☠'+MORTES[q.id]:'')).join(' e ')}
+function bannerMorte(txt,cor){let b=document.getElementById('morto');if(!b){b=document.createElement('div');b.id='morto';b.style.cssText='position:fixed;top:16%;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;font:bold clamp(.95rem,2.6vw,1.5rem) "Special Elite",monospace;background:rgba(20,10,4,.9);border:2px solid #ffcf7a;border-radius:10px;padding:8px 18px;color:#fff;opacity:0;transition:opacity .25s;text-align:center;max-width:92vw';document.body.appendChild(b)}
+  b.textContent=txt;b.style.borderColor=cor;b.style.color=cor;b.style.opacity=1;clearTimeout(b._t);b._t=setTimeout(()=>{b.style.opacity=0},2600)}
+function morreu(q){if(!COOP)return;MORTES[q.id]=(MORTES[q.id]||0)+1;const n=MORTES[q.id];
+  bannerMorte('☠ '+(q.nome||'Detetive')+' caiu!  ·  quedas: '+PLAYERS.map(p=>(p.nome||'Detetive')+' '+(MORTES[p.id]||0)).join(' · '),corJog(q));hudDupla();
+  setTimeout(()=>avisoJog(q,'☠ voltou'),0)}
+function cpFx(tr){tr.cpT=performance.now();if(COOP){avisoJog(P,'🏮 checkpoint · '+(P.nome||'Detetive'))}else avisoJog&&0}
+function drawCheckpoints(){
+  for(const tr of (Lv.triggers||[])){if(!tr.cp)continue;
+    const x=tr.x+10,y=G,on=!!tr.done,act=on&&checkpoint.scene===scene&&checkpoint.x===x,pul=tr.cpT?Math.max(0,1-(performance.now()-tr.cpT)/900):0;
+    ctx.save();ctx.translate(x,y);
+    ctx.fillStyle='#2a1a0e';ctx.fillRect(-2,-74,4,74);ctx.fillRect(-8,-4,16,4);
+    ctx.fillStyle=on?'#3a2412':'#4a3a30';ctx.fillRect(-9,-96,18,22);
+    if(on){const f=.75+.25*Math.sin(performance.now()/130+x);const g=ctx.createRadialGradient(0,-85,2,0,-85,(act?70:46)*f+pul*40);g.addColorStop(0,'rgba(255,214,120,'+(act?.75:.5)+')');g.addColorStop(1,'rgba(255,170,60,0)');ctx.fillStyle=g;ctx.fillRect(-90,-175,180,180);
+      ctx.fillStyle='#ffd978';ctx.fillRect(-6,-93,12,16);ctx.fillStyle='#fff3c4';ctx.fillRect(-3,-90,6,10)}
+    else{ctx.fillStyle='#6b5a4a';ctx.fillRect(-6,-93,12,16)}
+    ctx.fillStyle=on?'#ffcf7a':'#8a7a6a';ctx.beginPath();ctx.moveTo(2,-72);ctx.lineTo(28,-64);ctx.lineTo(2,-56);ctx.closePath();ctx.fill();
+    ctx.restore()}}
+function drawAvisos(){const now=performance.now();avisos=avisos.filter(a=>now-a.t0<2400);const cnt=new Map();
+  for(const a of avisos){const k=(now-a.t0)/2400,q=a.q,c=cnt.get(q)||0;cnt.set(q,c+1);ctx.save();ctx.globalAlpha=Math.min(1,(1-k)*2.2);ctx.font='bold 15px "Special Elite",monospace';ctx.textAlign='center';
+    const w=ctx.measureText(a.txt).width+16,x=q.x,y=q.y-q.h-62-k*34-c*26;ctx.fillStyle='rgba(20,10,4,.85)';ctx.beginPath();ctx.roundRect(x-w/2,y-15,w,22,6);ctx.fill();ctx.fillStyle=corJog(q);ctx.fillText(a.txt,x,y);ctx.restore()}}
 
 /* ================== INIMIGOS ================== */
 function updEnemies(dt){
@@ -611,7 +636,7 @@ function updPickups(dt){
   for(const h of Lv.hidden){if(h.got)continue;const d=Math.hypot(P.x-h.x,P.y-40-h.y),v=h.kind==='pegadas'?(h.barked?1:0):K.lamp?clamp(1-d/190,0,1):0;h._v=Math.max(h._v||0,v);
     if(v>.45&&d<75&&(!h.need||h.need(P))){if(h.kind==='lamp'){h.got=1;getLamp(h.x,h.y)}else{h.ready=true;h.by=P.id}}else if(h.by===P.id)h.ready=false}
   if(Lv.chamine&&P.y<Lv.chamine.top+4&&P.x>Lv.chamine.x1&&P.x<Lv.chamine.x2&&P.ground)ach('moenda');
-  for(const tr of Lv.triggers){if(!tr.done&&P.x>tr.x){tr.done=1;toast(tr.msg);if(tr.cp)checkpoint={x:tr.x+10,y:G,scene};if(tr.fn)tr.fn()}}
+  for(const tr of Lv.triggers){if(!tr.done&&P.x>tr.x){tr.done=1;toast(tr.msg);if(tr.cp){checkpoint={x:tr.x+10,y:G,scene};cpFx(tr)}if(tr.fn)tr.fn()}}
 }
 /* ---------------- Baleia e os preás ---------------- */
 function bark(){if(!AC||!OUT)return;tone(560,.09,'square',.05,0,380);noise(.07,.09,1400,1.2);tone(600,.1,'square',.045,.16,400);noise(.07,.08,1400,1.2,.16)}
@@ -1040,7 +1065,7 @@ function registrar(f,turma){const id=Date.now()+'-'+Math.random().toString(36).s
   const url=(typeof SHEETS_URL==='string'?SHEETS_URL:'').trim();
   if(url.startsWith('https://')){fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
       atividade:'Arquivo de Mistérios · Engenho'+(COOP?' (dupla)':''),nome:nomesDupla(),turma,acertos:f.total,total:'pontos',pct:Math.round(pages/totalPages()*100),
-      abertas:`Medalha ${f.medal} · nível ${f.dif} · conquistas ${achN()}/${ACH.length} · tempo ${f.tempo} · páginas ${pages}/${totalPages()} · passarinhos ${preas} · bichos salvos ${salvos}/3 · palavras ${contasOK}/${contasOK+contasErr} · lamparinas perdidas ${errosFase} · linha do tempo ${timelineN}/${TIMELINE.length}`})})
+      abertas:`${COOP?'Quedas '+PLAYERS.map(q=>(q.nome||'J')+' '+(MORTES[q.id]||0)).join(' · ')+' · ':''}Medalha ${f.medal} · nível ${f.dif} · conquistas ${achN()}/${ACH.length} · tempo ${f.tempo} · páginas ${pages}/${totalPages()} · passarinhos ${preas} · bichos salvos ${salvos}/3 · palavras ${contasOK}/${contasOK+contasErr} · lamparinas perdidas ${errosFase} · linha do tempo ${timelineN}/${TIMELINE.length}`})})
     .then(()=>{}).catch(()=>{});msg+=' A pontuação também foi enviada ao professor.'}
   document.getElementById('rkMsg').innerHTML=msg}
 
@@ -1229,7 +1254,7 @@ function drawCommon(){
   for(const c of Lv.cabacas)if(!c.got)img('garapa',c.x-24,c.y-22+Math.sin(T*3+c.x)*3,48,32);
   for(const h of Lv.hidden){if(h.got||!(h.vis>0.02))continue;ctx.globalAlpha=h.vis;if(h.kind==='lamp')img('lampada',h.x-18,h.y-24,36,26);else if(h.kind==='pegadas')drawPaws(h.x,h.y);else if(h.j===0)img('chave',h.x-16,h.y-22,26,44);else img('brilho',h.x-34,h.y-20,68,30);ctx.globalAlpha=1}
   for(const p of projs){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);img('pag1',-12,-7,24,14);ctx.restore()}
-  {const p0=P,k0=K;for(const q of PLAYERS.slice().reverse()){P=q;K=q.K;drawPlayer()}P=p0;K=k0}
+  drawCheckpoints();{const p0=P,k0=K;for(const q of PLAYERS.slice().reverse()){P=q;K=q.K;drawPlayer()}P=p0;K=k0};drawAvisos()
   drawArmas();
   for(const b of Lv.barracas)drawBarraca(b,true);
   if(scene==='main')drawFeiraFront();
