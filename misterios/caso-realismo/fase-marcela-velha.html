@@ -99,7 +99,7 @@ const $=id=>document.getElementById(id);
 const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
- bgi:'img/q1/bg-infancia.webp',mv:'img/q1/marcela-velha.webp',lojaBg:'img/q1/bg-joalheria-int.webp',retMv:'img/q1/ret-marcela-velha.webp',bgz:'img/q1/bg-ourives.webp'};
+ bgi:'img/q1/bg-infancia.webp',mv:'img/q1/marcela-velha.webp',lojaBg:'img/q1/bg-joalheria-int.webp',balcao:'img/q1/balcao.webp',vitrine:'img/q1/vitrine.webp',joias:'img/q1/joias.webp',retMv:'img/q1/ret-marcela-velha.webp',bgz:'img/q1/bg-ourives.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
 const IMG={};
 Object.assign(SRC,{dPre:'img/q1/d/prensa.webp'});
@@ -413,7 +413,8 @@ function drawBGproc(){
 function drawFigures(){
   ctx.save();ctx.translate(-camX,0);
   /* balcão e vitrine */
-  const hx=900;ctx.fillStyle='#5a3a20';ctx.fillRect(hx+40,G-62,120,62);ctx.fillStyle='#7a5430';ctx.fillRect(hx+36,G-68,128,8);ctx.fillStyle='rgba(180,220,255,.35)';ctx.fillRect(hx+48,G-56,104,36);ctx.fillStyle='#ffd98a';ctx.beginPath();ctx.arc(hx+80,G-38,5,0,7);ctx.arc(hx+110,G-34,4,0,7);ctx.arc(hx+130,G-40,6,0,7);ctx.fill();
+  const hx=900;if(IMG.balcao){const bw=300,bh=bw*IMG.balcao.height/IMG.balcao.width;ctx.drawImage(IMG.balcao,hx-20,G-bh+4,bw,bh)}else{ctx.fillStyle='#5a3a20';ctx.fillRect(hx+40,G-62,120,62);ctx.fillStyle='#7a5430';ctx.fillRect(hx+36,G-68,128,8);ctx.fillStyle='rgba(180,220,255,.35)';ctx.fillRect(hx+48,G-56,104,36);ctx.fillStyle='#ffd98a';ctx.beginPath();ctx.arc(hx+80,G-38,5,0,7);ctx.arc(hx+110,G-34,4,0,7);ctx.arc(hx+130,G-40,6,0,7);ctx.fill();}
+  if(IMG.vitrine){const vh=222,vw=vh*IMG.vitrine.width/IMG.vitrine.height;ctx.drawImage(IMG.vitrine,1610-vw/2,G-vh+3,vw,vh)}
   const fx=2600;ctx.fillStyle='#5a3a20';ctx.fillRect(fx-60,G-50,120,10);ctx.fillRect(fx-52,G-40,8,40);ctx.fillRect(fx+44,G-40,8,40);
   ctx.strokeStyle='#e8d6a8';ctx.lineWidth=3;ctx.beginPath();ctx.arc(fx,G-70,16,0,7);ctx.stroke();ctx.fillStyle='rgba(200,230,255,.4)';ctx.beginPath();ctx.arc(fx,G-70,13,0,7);ctx.fill();ctx.fillStyle='#e8d6a8';ctx.fillRect(fx-1,G-80,2,10);
   const lx=3200;ctx.fillStyle='#5a3a20';ctx.fillRect(lx-60,G-56,120,10);ctx.fillRect(lx-52,G-46,8,46);ctx.fillRect(lx+44,G-46,8,46);
@@ -518,7 +519,9 @@ INTER.push(
  {id:'lojain',x:1750,r:140,txt:'AÇÃO · Entrar na joalheria',done:()=>false,act:()=>enterLoja()},
  {id:'lojaout',loja:true,x:205,r:70,txt:'AÇÃO · Sair para a rua',done:()=>false,act:()=>sairLoja()},
  {id:'vitrine',loja:true,x:95,r:70,txt:'AÇÃO · Olhar a vitrine',done:()=>F.vit,act:async()=>{
+   window.__showJ=true;
    await say([['det','Anéis, broches e um relógio sem vidro. As etiquetas de preço estão riscadas e escritas de novo, mais altas.'],['bras','Joias finas por preços baratos, dizia ela. A vitrine contava outra história, leitor.']]);
+   window.__showJ=false;
    F.vit=true;addPts(30,CW/2,200);toast('Pista: os preços foram trocados. Marcela negocia, e não por acaso.',3600)}}
 );
 function drawLoja(){
@@ -556,6 +559,7 @@ function drawLoja(){
   ctx.fillStyle='#e8d6a8';ctx.beginPath();ctx.arc(870,G-112,14,0,7);ctx.fill();ctx.strokeStyle='#3a2410';ctx.lineWidth=2.4;ctx.stroke();ctx.beginPath();ctx.moveTo(870,G-112);ctx.lineTo(870,G-124);ctx.stroke();
   }
   drawPlayer();drawPart();
+  if(window.__showJ&&IMG.joias){const jw=420,jh=jw*IMG.joias.height/IMG.joias.width;ctx.save();ctx.fillStyle='rgba(10,5,2,.55)';ctx.fillRect(0,0,CW,CH);ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=24;ctx.drawImage(IMG.joias,CW/2-jw/2,70,jw,jh);ctx.restore()}
   /* lampião oscilante */
   const lx=480+Math.sin(t*.9)*14;if(!IMG.lojaBg){ctx.strokeStyle='#2a1a0c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(480,0);ctx.lineTo(lx,70);ctx.stroke();ctx.fillStyle='#caa468';ctx.fillRect(lx-12,70,24,26)}
   ctx.save();ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(lx,84,6,lx,84,260);gl.addColorStop(0,'rgba(255,214,130,.55)');gl.addColorStop(1,'rgba(255,170,70,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,CW,CH);ctx.restore();

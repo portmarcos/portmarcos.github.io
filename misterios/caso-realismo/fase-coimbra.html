@@ -99,7 +99,7 @@ const $=id=>document.getElementById(id);
 const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
- bgi:'img/q1/bg-estrada-coimbra.webp',marc:'img/q1/marcela.webp',retMarc:'img/q1/ret-marcela.webp',almo:'img/q1/almocreve.webp',bgCais:'img/q1/bg-cais.webp',navio:'img/q1/navio.webp',caisBarril:'img/q1/cais-barril.webp',caisGaiv:'img/q1/cais-gaivota.webp'};
+ bgi:'img/q1/bg-estrada-coimbra.webp',marc:'img/q1/marcela.webp',retMarc:'img/q1/ret-marcela.webp',almo:'img/q1/almocreve.webp',bgCais:'img/q1/bg-cais.webp',navio:'img/q1/navio.webp',prancha:'img/q1/prancha.webp',caisBarril:'img/q1/cais-barril.webp',caisGaiv:'img/q1/cais-gaivota.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
 const IMG={};
 Object.assign(SRC,{dLiv:'img/q1/d/livros.webp'});
@@ -538,7 +538,7 @@ function drawPier(){
   ctx.fillStyle='rgba(200,200,190,'+(.25+.1*Math.sin(T*3))+')';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(sx+330+i*16-f*20,G-90-i*22-(T*30%20),10+i*4,0,7);ctx.fill()}
   }
   /* prancha que se ergue conforme o tempo passa */
-  ctx.save();ctx.translate(dx+8,G-22);ctx.rotate(-f*.55);ctx.fillStyle='#8a6a3a';ctx.fillRect(0,-4,sx-dx+10,8);ctx.restore();
+  ctx.save();ctx.translate(dx+8,G-22);ctx.rotate(-f*.55);if(IMG.prancha){const pl=sx-dx+10,ph=Math.min(26,pl*IMG.prancha.height/IMG.prancha.width);ctx.drawImage(IMG.prancha,0,-ph*.78,pl,ph)}else{ctx.fillStyle='#8a6a3a';ctx.fillRect(0,-4,sx-dx+10,8)}ctx.restore();
   for(const b of PIER.bar){if(IMG.caisBarril){const bw=40,bh=bw*IMG.caisBarril.height/IMG.caisBarril.width;ctx.save();ctx.fillStyle='rgba(30,16,6,.35)';ctx.beginPath();ctx.ellipse(b.x,G+1,22,5,0,0,7);ctx.fill();ctx.translate(b.x,G-bh/2+2);ctx.rotate(b.rot);ctx.drawImage(IMG.caisBarril,-bw/2,-bh/2,bw,bh);ctx.restore();continue}
     ctx.save();ctx.translate(b.x,G-19);ctx.rotate(b.rot);ctx.fillStyle='#6a4824';ctx.strokeStyle='#1c1007';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(0,0,19,0,7);ctx.fill();ctx.stroke();ctx.strokeStyle='#caa468';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-19,-6);ctx.lineTo(19,-6);ctx.moveTo(-19,6);ctx.lineTo(19,6);ctx.stroke();ctx.restore()}
   if(IMG.caisGaiv){const gx=camX+CW+60-((PIER.t*85+T*0)%(CW+220)),gy=96+Math.sin(T*2.2+gx*.01)*14,gw=34,gh=gw*IMG.caisGaiv.height/IMG.caisGaiv.width;ctx.save();ctx.translate(gx,gy);ctx.rotate(Math.sin(T*8)*.06);ctx.scale(-1,1);ctx.drawImage(IMG.caisGaiv,-gw/2,-gh/2,gw,gh);ctx.restore()}

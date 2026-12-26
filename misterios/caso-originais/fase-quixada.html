@@ -232,7 +232,7 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){ret
 /* ---------------- imagens ---------------- */
 const SRC={detF:'q1/detetive-f',menino:'q1/npc-menino',ceu:'q1/ceu',inacia:'q1/npc-inacia',chico:'q1/npc-chico',cordulina:'q1/npc-cordulina',mocinha:'q1/npc-mocinha',vicente:'q1/npc-vicente',cabra:'q1/npc-cabra',oratorio:'q1/oratorio',velaOff:'q1/vela-off',velaOn:'q1/vela-on',campoBg:'q1/alagadico',interior:'q1/vagao-interior',casa:'q1/casa-interior',porta:'q1/porta-aberta',malaF:'q1/mala-trancada',malaAb:'q1/mala-aberta-pista',chave:'q1/chave',chaveB:'q1/chave-brilho',estacao:'q1/estacao',torre:'q1/caixa-dagua',banco:'q1/banco',loco:'q1/locomotiva',vag1:'q1/vagao1',vag2:'q1/vagao2',
   plat:'q1/k-plataforma',pedra:'q1/k-pedra',caixote:'q1/k-caixote',barril:'q1/k-barril',mala:'q1/k-mala',malaA:'q1/k-mala-aberta',trouxa:'q1/k-trouxa',chao:'q1/k-chao',viga:'q1/k-viga',telhado:'q1/k-telhado',
-  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',vapor:'q1/i-vapor',brilho:'q1/i-brilho',
+  pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',vapor:'q1/i-vapor',fComida:'q1/i-comida',fAgua:'q1/i-agua',fCesta:'q1/i-cesta',brilho:'q1/i-brilho',
   det:'q1/detetive',cap:'q1/capanga',boss:'q1/chefe',con:'q1/conceicao',diario:'i-diario',lampOn:'i-lamp-on'};
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando a estação de Quixadá… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
@@ -814,12 +814,15 @@ function updMission(dt){if(!mission||!mission.on||scene!=='campo')return;mission
   const L=W.campo;for(const q of PLAYERS){if(!q.cesta&&Math.abs(q.x-L.cestas.x)<45&&Math.abs(q.y-G)<40){q.cesta=true;SFX.page();toast('Cesta de comida e remédio na mão. Leve até um retirante!')}
     if(q.cesta)for(const r of L.ret){if(!r.ok&&Math.abs(q.x-r.x)<36&&Math.abs(q.y-r.y)<50){r.ok=true;q.cesta=false;mission.ok++;SFX.ok();floatTxt(r.x,r.y-110,'Deus lhe pague!');if(mission.ok>=mission.total)endMission(false);break}}}
   if(Math.floor(mission.t*10)%5===0)updHud()}
-function drawFood(k,x,y){ctx.save();ctx.translate(x,y);ctx.lineWidth=2;ctx.strokeStyle='#2b1a0d';
+function drawFood(k,x,y){const fi=k==='agua'?IMG.fAgua:IMG.fComida;
+  if(fi){const hh=k==='agua'?36:30,ww=hh*fi.width/fi.height;ctx.save();ctx.translate(x,y);ctx.fillStyle='rgba(30,16,6,.28)';ctx.beginPath();ctx.ellipse(0,hh/2-1,ww*.42,3.5,0,0,6.29);ctx.fill();ctx.drawImage(fi,-ww/2,-hh/2-1,ww,hh);ctx.restore();return}
+  ctx.save();ctx.translate(x,y);ctx.lineWidth=2;ctx.strokeStyle='#2b1a0d';
   if(k==='agua'){ctx.fillStyle='#b8793a';ctx.beginPath();ctx.ellipse(0,4,11,12,0,0,6.29);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(0,-11,6,7,0,0,6.29);ctx.fill();ctx.stroke();ctx.fillStyle='#5a3418';ctx.fillRect(-3,-21,6,5)}
   else if(k==='farinha'){ctx.fillStyle='#ead6a8';ctx.beginPath();ctx.moveTo(-12,14);ctx.lineTo(-9,-8);ctx.lineTo(9,-8);ctx.lineTo(12,14);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-8,-8);ctx.lineTo(-4,-15);ctx.lineTo(4,-15);ctx.lineTo(8,-8);ctx.fill();ctx.stroke();ctx.fillStyle='#8e3418';ctx.fillRect(-9,-9,18,3)}
   else{ctx.fillStyle='#7a3f1a';ctx.beginPath();ctx.roundRect(-13,-8,26,16,3);ctx.fill();ctx.stroke();ctx.strokeStyle='rgba(255,220,160,.5)';ctx.beginPath();ctx.moveTo(-9,-4);ctx.lineTo(9,-4);ctx.stroke()}
   ctx.restore()}
-function drawCesta(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#a8742f';ctx.strokeStyle='#2b1a0d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-14,-10);ctx.lineTo(14,-10);ctx.lineTo(10,8);ctx.lineTo(-10,8);ctx.closePath();ctx.fill();ctx.stroke();
+function drawCesta(x,y,s=1){if(IMG.fCesta){const ww=34*s,hh=ww*IMG.fCesta.height/IMG.fCesta.width;ctx.save();ctx.translate(x,y);ctx.drawImage(IMG.fCesta,-ww/2,8*s-hh,ww,hh);ctx.restore();return}
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#a8742f';ctx.strokeStyle='#2b1a0d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-14,-10);ctx.lineTo(14,-10);ctx.lineTo(10,8);ctx.lineTo(-10,8);ctx.closePath();ctx.fill();ctx.stroke();
   ctx.beginPath();ctx.arc(0,-10,11,Math.PI,0);ctx.stroke();ctx.fillStyle='#e9d4a0';ctx.beginPath();ctx.arc(-4,-11,4,0,6.29);ctx.arc(5,-12,4,0,6.29);ctx.fill();ctx.strokeStyle='rgba(43,26,13,.5)';for(let i=-8;i<=8;i+=5){ctx.beginPath();ctx.moveTo(i,-9);ctx.lineTo(i*.75,7);ctx.stroke()}ctx.restore()}
 /* ---------- família em estilo desenho animado: cada um com sua mola, pulinho, achatamento, olhares e reações ---------- */
 function famMembers(F){if(!F.mem)F.mem=[{k:'chico',off:44,stiff:14,damp:8,amp:2.4,seed:0,stride:46},{k:'cordulina',off:0,stiff:11,damp:7.2,amp:2,seed:1.7,stride:40},{k:'menino',off:-42,stiff:20,damp:6.4,amp:3.6,seed:3.1,kid:1,stride:30}].map(m=>Object.assign(m,{x:F.x+m.off,v:0,ph:0,face:1,lookT:1+Math.random()*2,look:0,fid:0,fidT:2+Math.random()*4}));return F.mem}

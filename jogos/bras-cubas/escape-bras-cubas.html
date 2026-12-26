@@ -475,7 +475,7 @@
   </div>
 
   <div id="interact">
-    <span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Invocando o defunto autor…</span>
+    <span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Invocando o defunto autor…</span>
   </div>
 </div>
 
@@ -917,7 +917,7 @@ async function init() {
   document.addEventListener('click', () => {
     if (!audioCtx) startMusic();
   }, { once: true });
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Invocando o defunto autor…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Invocando o defunto autor…</span>');
   showTyping();
   const txt = await bras('intro');
   hideTyping(); addMsg('bras', txt);
@@ -956,7 +956,7 @@ async function answer(chose) {
   const ok   = (chose === q.crase);
   addMsg('player', chose ? '— À (com crase)' : '— A (sem crase)');
   G.answered.push(ok); dots();
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás pondera…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás pondera…</span>');
   showTyping();
   const txt = await bras(ok?'correct':'wrong',
     {b:q.b, a:q.a, label:q.label, rule:q.rule, chose: chose?'à':'a'});
@@ -974,7 +974,7 @@ async function answer(chose) {
 
 async function transHints() {
   if (G.busy) return; G.busy=true;
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás prepara a pista…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás prepara a pista…</span>');
   showTyping();
   const txt = await bras('qs_done');
   hideTyping(); addMsg('bras', txt);
@@ -986,7 +986,7 @@ async function giveHint() {
   if (G.busy) return;
   if (G.hints >= 3) { revealBook(); return; }
   G.busy=true;
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás sussurra do além…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás sussurra do além…</span>');
   showTyping();
   const txt = await bras('hint');
   hideTyping(); addMsg('bras', txt);
@@ -1017,7 +1017,7 @@ async function guessBook() {
   const ph   = PHASES[G.phase];
   const ok   = ph.aliases.some(a => normalize(a)===nrm || nrm.includes(normalize(a)) || normalize(a).includes(nrm));
   addMsg('player', `— "${raw}"`);
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás considera…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás considera…</span>');
   showTyping();
   const txt = await bras(ok?'right_book':'wrong_book', {guess:raw});
   hideTyping(); addMsg('bras', txt);
@@ -1028,7 +1028,7 @@ async function guessBook() {
 
 async function revealBook() {
   G.busy=true;
-  setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás revela o segredo…</span>');
+  setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás revela o segredo…</span>');
   showTyping();
   const txt = await bras('reveal_book');
   hideTyping(); addMsg('bras', txt);
@@ -1110,7 +1110,7 @@ async function checkAMOR() {
     clearInterval(G.timer); G.busy=false;
     setTimeout(()=>{ document.getElementById('vtext').textContent=txt; confetti(); document.getElementById('victory').classList.add('show'); }, 2000);
   } else {
-    setInteract('<span style="color:rgba(201,162,39,.3);font-style:italic;font-size:.82rem;">Brás considera…</span>');
+    setInteract('<span style="color:#e8cf7a;font-style:italic;font-size:.9rem;text-shadow:0 1px 3px rgba(0,0,0,.9)">Brás considera…</span>');
     showTyping();
     const txt = await bras('final_wrong', {guess:raw});
     hideTyping(); addMsg('bras', txt);

@@ -440,6 +440,8 @@ function drawBG(m,cam,T){
   }
 }
 /* ---------- arte final (WebP): usa o desenho em código como reserva se a imagem não carregar ---------- */
+const CHM={"japao": {"w": 392, "h": 212, "top": 16}, "nordeste": {"w": 392, "h": 223, "top": 27}, "china": {"w": 392, "h": 249, "top": 8}, "franca": {"w": 392, "h": 209, "top": 12}, "eua": {"w": 573, "h": 204, "top": 7}};
+const PLM={"japao": {"cl": 105, "cr": 105, "m0": 420, "m1": 560, "top": 5, "w": 964, "h": 141}, "nordeste": {"cl": 70, "cr": 70, "m0": 400, "m1": 580, "top": 18, "w": 965, "h": 137}, "china": {"cl": 100, "cr": 95, "m0": 388, "m1": 578, "top": 4, "w": 964, "h": 143}, "franca": {"cl": 100, "cr": 95, "m0": 390, "m1": 490, "top": 62, "w": 966, "h": 165}, "eua": {"cl": 105, "cr": 105, "m0": 200, "m1": 354, "top": 4, "w": 963, "h": 146}};
 const KIT={dir:'img/kit/',im:{},
   meta:{fogo:[8,158,223],'fogo-bola':[3,234,109],mizu:[4,154,266],lenho:[4,160,276],prata:[4,162,286],duna:[4,151,299],fulgora:[4,151,299],
     'inimigo-japao':[4,153,126],'inimigo-nordeste':[4,138,119],'inimigo-china':[4,148,167],'inimigo-franca':[4,156,134],'inimigo-eua':[4,139,129],'inimigo-voador':[4,144,115],'chefe-genio':[5,200,300],'chefe-grama':[5,200,300],'chefe-metal':[5,200,300],'chefe-lua':[5,200,300],'chefe-ima':[5,200,300],
@@ -450,6 +452,20 @@ const KIT={dir:'img/kit/',im:{},
     ctx.save();ctx.translate(x,y);ctx.scale(face,1);if(alpha<1)ctx.globalAlpha=alpha;ctx.drawImage(r.i,Math.floor(f)%m[0]*cw,0,cw,ch,-w/2,-h,w,h);ctx.restore();return true},
   /* faixa repetível: desenha a imagem repetida em x0..x1 (mundo→tela), topo em y, altura h */
   tile(k,x0,x1,y,h){const r=this.get(k);if(!r)return false;const tw=r.i.naturalWidth*h/r.i.naturalHeight;ctx.save();ctx.beginPath();ctx.rect(x0,y,x1-x0,h);ctx.clip();for(let x=x0;x<x1;x+=tw-1)ctx.drawImage(r.i,x,y,tw,h);ctx.restore();return true},
+  /* chão de faixa repetível: a linha de pisar (topo do piso) fica em G; o fundo da arte encosta na base da tela */
+  floor(id,x0,x1){const r=this.get('chao-'+id);if(!r)return false;const m=CHM[id];if(!m)return false;const sc=(H-G)/(m.h-m.top),tw=m.w*sc,y=G-m.top*sc;
+    ctx.save();ctx.beginPath();ctx.rect(x0,G-90,x1-x0,H-G+90);ctx.clip();for(let x=x0;x<x1;x+=tw-.6)ctx.drawImage(r.i,x,y,tw+.6,m.h*sc);ctx.restore();return true},
+  /* plataforma em 3 partes: pontas da arte + meio repetido (nunca esticado); a linha de pisar fica em y */
+  plat(id,x,w,y){const r=this.get('plataforma-'+id);if(!r)return false;const m=PLM[id];if(!m)return false;const sc=34/(m.h-m.top),yT=y-m.top*sc,hh=m.h*sc;
+    let cl=m.cl*sc,cr=m.cr*sc;if(w<cl+cr){const f=w/(cl+cr);cl*=f;cr*=f}
+    ctx.save();ctx.drawImage(r.i,0,0,m.cl,m.h,x,yT,cl,hh);ctx.drawImage(r.i,m.w-m.cr,0,m.cr,m.h,x+w-cr,yT,cr,hh);
+    const mw=(m.m1-m.m0)*sc;if(w-cl-cr>0){ctx.beginPath();ctx.rect(x+cl,yT-80,w-cl-cr,hh+80);ctx.clip();for(let xx=x+cl;xx<x+w-cr;xx+=mw-.5)ctx.drawImage(r.i,m.m0,0,m.m1-m.m0,m.h,xx,yT,mw+.5,hh)}
+    ctx.restore();return true},
+  /* projéteis dos chefes (a área de colisão continua a do código: p.r) */
+  proj(p,px){const T=p.t,k={orb:['genio',2.7],shard:['metal',3],shoe:['ima',2.9],seed:['grama',3.6],cres:['lua',2.9]}[T];if(!k)return false;const r=this.get('projetil-'+k[0]);if(!r)return false;
+    const sz=p.r*2*k[1]*.9,ar=r.i.naturalHeight/r.i.naturalWidth;ctx.save();ctx.translate(px,p.y);
+    if(T==='orb'||T==='seed')ctx.rotate(Math.atan2(p.vy||0,p.vx||-1)+Math.PI/4);else if(T==='shard')ctx.rotate(S.t*6);else if(T==='shoe')ctx.rotate(p.rot||0);else if(p.vx<0)ctx.scale(-1,1);
+    ctx.drawImage(r.i,-sz/2,-sz*ar/2,sz,sz*ar);ctx.restore();return true},
   bg(id,cam){const r=this.get('bg-'+id);if(!r)return false;const iw=r.i.naturalWidth,ih=r.i.naturalHeight,sc=H/ih,w=iw*sc,off=-((cam*.25)%w+w)%w;
     /* telhas alternadas espelhadas: a emenda não aparece (a arte não é repetível) */
     const t0=Math.floor(((cam*.25)%(2*w)+2*w)%(2*w)/w);
@@ -459,7 +475,7 @@ function drawGround(L,cam){
   const p=L.m.pal;
   for(const s of L.segs){
     const x0=s[0]-cam,x1=s[1]-cam;if(x1<-20||x0>W+20)continue;
-    if(KIT.tile('chao-'+L.m.id,x0,x1,G,H-G))continue;
+    if(KIT.floor(L.m.id,x0,x1))continue;
     const gr=ctx.createLinearGradient(0,G,0,H);gr.addColorStop(0,p.gnd);gr.addColorStop(1,'#2a1a10');
     ctx.fillStyle=gr;ctx.fillRect(x0,G,x1-x0,H-G);
     ctx.fillStyle=p.top;ctx.fillRect(x0,G,x1-x0,10);
@@ -471,7 +487,7 @@ function drawPlats(L,cam){
   const p=L.m.pal;
   for(const pl of L.plats){
     const x=pl.x-cam;if(x<-150||x>W+50)continue;
-    if(KIT.tile('plataforma-'+L.m.id,x,x+pl.w,pl.y-2,22))continue;
+    if(KIT.plat(L.m.id,x,pl.w,pl.y))continue;
     ctx.fillStyle=p.gnd;ctx.fillRect(x,pl.y,pl.w,16);ctx.fillStyle=p.top;ctx.fillRect(x,pl.y,pl.w,6);
     ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(x+4,pl.y+16,pl.w-8,4);
     if(pl.t==='m'){ctx.fillStyle=p.acc;ctx.fillRect(x+pl.w/2-10,pl.y+3,20,4)}
@@ -597,7 +613,7 @@ function drawBoss(){
   ctx.restore();ctx.shadowBlur=0;
   /* projéteis */
   for(const p of B.proj){
-    const px=p.x-cam;ctx.save();
+    const px=p.x-cam;if(KIT.proj(p,px))continue;ctx.save();
     if(p.t==='orb'){ctx.fillStyle='#4aa8ff';ctx.beginPath();ctx.arc(px,p.y,p.r,0,TAU);ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(px-4,p.y-4,4,0,TAU);ctx.fill()}
     else if(p.t==='wave'){ctx.fillStyle='#4aa8ff';ctx.beginPath();ctx.moveTo(px-p.w/2,G);ctx.quadraticCurveTo(px-p.w/2,G-p.h,px,G-p.h);ctx.quadraticCurveTo(px+p.w/2,G-p.h+8,px+p.w/2,G);ctx.fill()}
     else if(p.t==='shard'){ctx.fillStyle='#c8d0da';ctx.translate(px,p.y);ctx.rotate(S.t*6);ctx.fillRect(-7,-11,14,22);ctx.fillStyle='#fff';ctx.fillRect(-4,-9,4,16)}

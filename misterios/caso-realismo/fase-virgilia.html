@@ -72,6 +72,9 @@ body:not(.touch) #touch{display:none}
 .ci.t{background-position:-26px 0}.ci.p{background-position:-52px 0}.ci.c{background-position:-78px 0}
 .ci.g{width:44px;height:44px;background-size:176px 44px;vertical-align:-14px;margin-right:8px}
 .ci.g.t{background-position:-44px 0}.ci.g.p{background-position:-88px 0}.ci.g.c{background-position:-132px 0}
+
+#ov.casinha .panel{background:rgba(24,14,7,.84)}
+#ov.casinha{background:linear-gradient(rgba(12,7,3,.74),rgba(12,7,3,.78)),url(img/q1/bg-casinha-int.webp) center/cover no-repeat !important}
 </style>
 </head>
 <body>
@@ -99,7 +102,7 @@ const $=id=>document.getElementById(id);
 const SAVE='caso_realismo_v1';
 const SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp',bras:'img/q1/bras.webp',hipo:'img/q1/hipopotamo.webp',
  bg:'img/q1/bg-velorio.webp',bgd:'img/q1/bg-delirio.webp',retBras:'img/q1/ret-bras.webp',retDet:'../caso-originais/img/detetive.webp',retDetF:'../caso-originais/img/detetive-f.webp',
- bgi:'img/q1/bg-infancia.webp',vir:'img/q1/virgilia.webp',retVir:'img/q1/ret-virgilia.webp',lobo:'img/q1/lobo.webp',retLobo:'img/q1/ret-lobo.webp',loboL:'img/q1/lobo-luta.webp',bgDuelo:'img/q1/bg-duelo.webp',dItens:'img/q1/duelo-itens.webp'};
+ bgi:'img/q1/bg-gamboa.webp',vir:'img/q1/virgilia.webp',retVir:'img/q1/ret-virgilia.webp',lobo:'img/q1/lobo.webp',retLobo:'img/q1/ret-lobo.webp',loboL:'img/q1/lobo-luta.webp',bgDuelo:'img/q1/bg-duelo.webp',dItens:'img/q1/duelo-itens.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
 const IMG={};
 Object.assign(SRC,{dPena:'img/q1/d/pena.webp',dAgu:'img/q1/d/aguia.webp'});
@@ -230,7 +233,7 @@ function caderno(){
   ov(h+'<button class="btn" id="cdx">Fechar</button>');$('cdx').onclick=()=>{ovClose();state=prev};
 }
 function veredito(){return new Promise(res=>{
-  const prev=state;state='modal';const sel=new Set(),keys=Object.keys(CASO);let erros=0;
+  const prev=state;state='modal';const sel=new Set(),keys=Object.keys(CASO);let erros=0;try{$('ov').classList.add('casinha')}catch(e){}
   const draw=msg=>{
     ov('<h2 style="margin:.2em 0">Fechar o caso</h2><p style="margin:.3em 0;font-size:.92em"><b>Conclusão a provar:</b> '+CASO_CFG.conclusao+' Escolha as <b>duas</b> provas do caderno que sustentam isso.</p>'+keys.map(k=>'<button class="opt'+(sel.has(k)?' ok':'')+'" data-k="'+k+'" style="padding:7px 10px;margin:4px 0;font-size:.88em"><b>'+CASO_NOME[k]+'.</b> '+(F.cl&&F.cl[k]===2?CASO[k]:'(prova ainda não encontrada)')+'</button>').join('')+(msg?'<p style="font-size:.9em">'+msg+'</p>':'')+'<button class="btn" id="vd">Fechar o caso</button>');
     $('ov').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sel.has(k))sel.delete(k);else if(sel.size<2)sel.add(k);draw(msg)});
@@ -241,7 +244,7 @@ function veredito(){return new Promise(res=>{
         if(!certo){sel.clear();CASO_CFG.certas.forEach(k=>sel.add(k))}
         const pts=certo?Math.max(100,400-erros*100):100;
         ov('<h2><i class="ci g c"></i>Caso fechado</h2><p>'+(certo?'Provas certas. ':'Era esta a combinação. ')+CASO_CFG.fecho+'</p><p style="font-size:.85em;opacity:.8">'+CASO_CFG.nota+'</p><button class="btn" id="vok">Continuar (+'+pts+')</button>');
-        $('vok').onclick=()=>{ovClose();state=prev;F.vered=true;addPts(pts,CW/2,200);toast('Caso fechado! +'+pts+' pontos',3200);res()};return}
+        $('vok').onclick=()=>{ovClose();try{$('ov').classList.remove('casinha')}catch(e){}state=prev;F.vered=true;addPts(pts,CW/2,200);toast('Caso fechado! +'+pts+' pontos',3200);res()};return}
       erros++;sel.clear();
       draw('Ainda não. '+CASO_CFG.dicas[Math.min(erros-1,1)]);
     };
