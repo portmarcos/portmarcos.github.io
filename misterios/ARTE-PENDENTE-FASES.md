@@ -19,8 +19,7 @@ Cestas e comida de Quixadá; vinha da Menina de Grama; livro, mão e vento/flech
 
 ## O que ficou ruim / limitações
 - Retratos de diálogo (Carlos, Fabiano) e alguns objetos do Sertão (juazeiro grande, preás) continuam em xilogravura/pixel por cima de fundos realistas: estilos misturados.
-- Vento/flecha da Pandora tem pouco contraste contra a neve (ganhou sombra, ainda fraco).
-- A vinha da Menina de Grama é fina na tela.
+- (melhorado) Vento/flecha da Pandora: maior, com contorno escuro; vinha do Kelvin mais grossa.
 - A moenda do Engenho é peça parada; a bolandeira que gira é código.
 - Emenda de `xilo-trilho` e `xilo-chao`: fantasma muito fraco.
 - Fundos reais têm uma faixa escura reta no terço de baixo em alguns casos; o chão do jogo cobre quase tudo.
