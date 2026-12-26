@@ -32,3 +32,23 @@ Cestas e comida de Quixadá; vinha da Menina de Grama; livro, mão e vento/flech
 
 ## Pedido pendente (opcional)
 Fundo realista da arena do Mandacaru (fazenda 2) e versão realista dos retratos de diálogo, se quiser acabar com a mistura de estilos.
+
+## Prompts: retratos realistas e juazeiro
+Regras comuns: fundo verde chapado #00B140, sem xadrez, sem sombra, sem moldura, sem texto; busto da cintura para cima, olhando levemente para a direita, pintura realista quente (mesma luz dos fundos novos), expressão neutra, boca fechada. Proporção 3:4. Uma prancha por personagem, nome do arquivo na etiqueta.
+
+| nome | descrição |
+|---|---|
+| ret-fabiano-real | Vaqueiro sertanejo magro, chapéu de couro, camisa de algodão cru, pele curtida, olhar duro e cansado. |
+| ret-vitoria-real | Mulher sertaneja, lenço na cabeça, vestido de chita desbotado, rosto magro e firme. |
+| ret-menino-real | Menino mais velho de uns 10 anos, sertão, camisa de saco, cabelo curto, olhar curioso. |
+| ret-soldado-real | Soldado amarelo de farda cáqui antiga e quepe, bigode, expressão autoritária. |
+| ret-mandacaru-real | Homem de feira de terno claro e chapéu, bigode fino, sorriso de agiota, cacto azul na lapela. |
+| ret-carlos-real | Menino de engenho de 12 anos, cabelo cacheado, camisa branca de colégio com suspensório. |
+| ret-cozinheira-real | Cozinheira de casa-grande, negra, lenço branco e avental, expressão acolhedora. |
+| ret-coronel-real | Senhor de engenho idoso, bigode grisalho, chapéu de palha e paletó branco. |
+| ret-silvino-real | Cangaceiro de chapéu de couro com abas dobradas, cartucheira cruzada, olhar sério. |
+| ret-totonha-real | Velha contadora de histórias, cabelo branco preso, xale, rosto enrugado e doce. |
+| ret-trab-real | Trabalhador do eito, chapéu de palha, camisa suada, mãos calejadas. |
+| ret-cordulina-real | Retirante, lenço na cabeça, vestido simples, rosto cansado e digno. |
+| ret-chico-real | Retirante, chapéu de palha, camisa rasgada, barba por fazer. |
+| juazeiro-real | 16:9, sem fundo (verde), sem personagem: juazeiro grande de copa redonda e verde, tronco torto, sertão seco, vista lateral com a base no chão. |
