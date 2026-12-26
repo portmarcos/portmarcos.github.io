@@ -243,7 +243,7 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){ret
 /* ---------------- imagens ---------------- */
 const SRC={detF:'q1/detetive-f',det:'q1/detetive',cap:'q1/capanga',plat:'q1/k-plataforma',caixote:'q1/k-caixote',chao:'q1/k-chao',barril:'q1/k-barril',vapor:'q1/i-vapor',
   pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
-  bgCheg:'q3/bg-chegada',bgCana:'q3/bg-canavial',bgRio:'q3/bg-rio',bgSombra:'q3/bg-sombra',
+  bgCheg:'q3/bg-chegada-real',bgCana:'q3/bg-canavial-real',bgRio:'q3/bg-rio-real',bgSombra:'q3/bg-sombra-real',moendaR:'q3/moenda',tachosR:'q3/tachos',
   carlos:'q3/carlos',cang:'q3/cang',trab:'q3/trab',cozi:'q3/cozi',usina:'kit/chefe-usina',
   boi:'q3/boi',marimb1:'q3/marimb1',marimb2:'q3/marimb2',marimb3:'q3/marimb3',cobra:'q3/cobra',galo:'q3/galo',
   carro:'q3/carro',tacho:'q3/tacho',cana:'q3/cana',garapa:'q3/garapa',engr:'q3/engr',
@@ -1135,7 +1135,9 @@ function drawMain(sx,sy){
   for(const d of Lv.deco)if(d.k!=='canoa')decoImg(d.k,d.x,d.y,d.h,d.rock?Math.sin(RT*1.8)*.08:0);
   for(const p of Lv.plats){if(V&&p[0]>=V.x1&&p[1]<=V.x2)continue;platRd(p[0],p[1],p[2]-4)}
   for(const s of Lv.solids){if(s.img)img(s.img,s.x,s.y,s.w,s.h)}
-  for(const t of Lv.tachos){decoImg('tacho',t.x,G+4,68)}
+  if(IMG.moendaR){const mi=IMG.moendaR,mh=250,mw=mh*mi.width/mi.height;ctx.drawImage(mi,3340-mw/2,G+4-mh,mw,mh)}
+  if(IMG.tachosR&&Lv.tachos.length){const xs=Lv.tachos.map(t=>t.x),cx=(Math.min(...xs)+Math.max(...xs))/2,ti=IMG.tachosR,tw=(Math.max(...xs)-Math.min(...xs))+150,th=tw*ti.height/ti.width;ctx.drawImage(ti,cx-tw/2,G+4-th,tw,th)}
+  else for(const t of Lv.tachos){decoImg('tacho',t.x,G+4,68)}
   if(Lv.wheel){const w=Lv.wheel;if(Math.abs(w.cx-camX-VW/2)<800){ctx.save();ctx.strokeStyle='#4a2810';ctx.lineWidth=8;ctx.beginPath();ctx.arc(w.cx,w.cy,w.r,0,7);ctx.stroke();ctx.lineWidth=5;for(let i=0;i<8;i++){const a=w.a+i*Math.PI/4;ctx.beginPath();ctx.moveTo(w.cx,w.cy);ctx.lineTo(w.cx+Math.cos(a)*w.r,w.cy+Math.sin(a)*w.r);ctx.stroke()}
     ctx.fillStyle='#2b1608';ctx.fillRect(w.cx-12,w.cy,24,G-w.cy);drawGear(w.cx,w.cy,34,10,w.a*2,'#8a5a2c','#2b1608');
     for(const sg of w.segs){const x=(sg.x1+sg.x2)/2;ctx.strokeStyle='#3a1d0b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-30,sg.y1);ctx.lineTo(x,sg.y1-26);ctx.lineTo(x+30,sg.y1);ctx.stroke();tileH('plat',sg.x1,sg.x2,sg.y1-4,40)}ctx.restore()}}

@@ -98,7 +98,7 @@ const SRC={pAtk:'img/q1/pandora-ataques.webp',chaoP:'img/q1/chao-pandora.webp',d
  bgi:'img/q1/bg-arena.webp',qui:'img/q1/quincas.webp',retQui:'img/q1/ret-quincas.webp',pan:'img/q1/pandora.webp',retPan:'img/q1/ret-pandora.webp'};
 const OPCIONAL=['hq2','hq3','amigos','caixao','padre'];
 const IMG={};
-function pAtkFr(f,x,y,w,rot,flip){const i=IMG.pAtk;if(!i)return;const cw=i.width/4,h=w*i.height/cw;ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);ctx.scale(flip||1,1);ctx.drawImage(i,f*cw,0,cw,i.height,-w/2,-h/2,w,h);ctx.restore()}
+function pAtkFr(f,x,y,w,rot,flip){const i=IMG.pAtk;if(!i)return;const cw=i.width/4,h=w*i.height/cw;ctx.save();ctx.shadowColor='rgba(25,12,2,.95)';ctx.shadowBlur=7;ctx.translate(x,y);ctx.rotate(rot||0);ctx.scale(flip||1,1);ctx.drawImage(i,f*cw,0,cw,i.height,-w/2,-h/2,w,h);ctx.restore()}
 const SH={det:{w:269,h:232,s:.47},bras:{w:137,h:340,s:.37},hipo:{w:303,h:230,s:.6},qui:{w:194,h:340,s:.37},pan:{w:223,h:330,s:1.1}};
 function loadAll(cb){
   const keys=Object.keys(SRC);let n=0;

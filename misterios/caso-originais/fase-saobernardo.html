@@ -247,7 +247,7 @@ const SRC={detF:'q1/detetive-f',det:'q1/detetive',cap:'q1/capanga',plat:'q1/k-pl
   marimb1:'q2/urubu1',marimb2:'q2/urubu2',marimb3:'q2/urubu3',
   carro:'q3/carro',boi:'q3/boi',
   escritorio:'q4/escritorio',chave:'i-carta'};
-Object.assign(SRC,{fachadaR:'../../caso-realismo/img/q1/fachadas',chefeS:'kit/chefe-cerca',chaoR:'kit/chao-terra',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira',porteira:'kit/k-porteira',escada:'kit/k-escada',poste:'kit/k-poste',bgFaz:'kit/bg-fazenda-saobernardo'});
+Object.assign(SRC,{acudeR:'q4/acude-saobernardo',serrariaR:'q4/serraria',fachadaR:'../../caso-realismo/img/q1/fachadas',chefeS:'kit/chefe-cerca',chaoR:'kit/chao-terra',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira',porteira:'kit/k-porteira',escada:'kit/k-escada',poste:'kit/k-poste',bgFaz:'kit/bg-fazenda-saobernardo'});
 const CHEFE={w:244,h:273,s:0.97};
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando a fazenda… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
@@ -1126,6 +1126,7 @@ function drawSerra(s){if(s.x<camX-120||s.x>camX+VW+120)return;const cy=G-58;
   const n=12;for(let i=0;i<n*2;i++){const t=i/(n*2)*Math.PI*2,rr=i%2?s.r:s.r*.8;ctx.lineTo(Math.cos(t)*rr,Math.sin(t)*rr)}ctx.closePath();ctx.fill();ctx.stroke();
   ctx.fillStyle='#201108';ctx.beginPath();ctx.arc(0,0,7,0,7);ctx.fill();ctx.restore()}
 function drawAcude(a){if(!a)return;const x1=Math.max(a.x1,camX-40),x2=Math.min(a.x2,camX+VW+40);if(x2<=x1)return;
+  if(IMG.acudeR){const ai=IMG.acudeR,sc=.34,tw=ai.width*sc,th=ai.height*sc,sh=Math.sin(RT*1.6)*3;ctx.save();ctx.beginPath();ctx.rect(x1,G+6,x2-x1,64);ctx.clip();for(let x=Math.floor(x1/tw)*tw;x<x2;x+=tw-1)ctx.drawImage(ai,x+sh,G+5,tw+1,th);ctx.restore();return}
   ctx.save();const g=ctx.createLinearGradient(0,G+4,0,G+44);g.addColorStop(0,'#6a8a8a');g.addColorStop(1,'#2b4444');ctx.fillStyle=g;
   ctx.beginPath();ctx.moveTo(x1,G+34);for(let x=x1;x<=x2;x+=18)ctx.lineTo(x,G+8+Math.sin(x*.05+RT*2)*2);ctx.lineTo(x2,G+34);ctx.fill();
   ctx.strokeStyle='rgba(235,230,200,.4)';ctx.lineWidth=1.5;for(let i=0;i<5;i++){const xx=x1+((i*97+RT*26)%(x2-x1));ctx.beginPath();ctx.moveTo(xx,G+14+(i%3)*5);ctx.lineTo(xx+20,G+14+(i%3)*5);ctx.stroke()}ctx.restore()}
@@ -1161,6 +1162,7 @@ function drawMain(sx,sy){
   for(const t of Lv.tachos){ctx.save();ctx.fillStyle='#4a2810';ctx.fillRect(t.x-40,G-40,80,40);ctx.strokeStyle='#201108';ctx.lineWidth=3;ctx.strokeRect(t.x-40,G-40,80,40);ctx.fillStyle='#8a8a86';ctx.beginPath();ctx.ellipse(t.x,G-42,34,10,0,0,7);ctx.fill();ctx.stroke();ctx.restore()}
   const cv2=Lv.conv;if(cv2&&cv2.x2>camX&&cv2.x1<camX+VW){ctx.save();ctx.fillStyle='#3a2414';ctx.fillRect(cv2.x1,cv2.y-4,cv2.x2-cv2.x1,22);ctx.fillStyle='#c8a050';for(let x=cv2.x1+((cv2.off%28)+28)%28;x<cv2.x2;x+=28)ctx.fillRect(x,cv2.y-2,12,4);
     [cv2.x1+10,cv2.x2-10].forEach(x=>drawGear(x,cv2.y+8,14,8,-(cv2.off||0)/14,'#8a5a2c','#2b1608'));ctx.fillStyle='rgba(244,234,210,.9)';for(let i=0;i<5;i++){const x=cv2.x1+((i*61+(cv2.off||0))%(cv2.x2-cv2.x1)+(cv2.x2-cv2.x1))%(cv2.x2-cv2.x1);ctx.beginPath();ctx.arc(cv2.x1+ (x%(cv2.x2-cv2.x1)),cv2.y-10,7,0,7);ctx.fill()}ctx.restore()}
+  if(IMG.serrariaR&&Lv.serras&&Lv.serras.length){const si=IMG.serrariaR,sh2=190,sw=sh2*si.width/si.height,sx0=(Lv.serras[0].x+Lv.serras[Lv.serras.length-1].x)/2;ctx.drawImage(si,sx0-sw/2,G+4-sh2,sw,sh2)}
   for(const s of Lv.serras||[])drawSerra(s);
   for(const l of Lv.ladders)drawLadder(l);
   for(const v of Lv.vents){if(v.x<camX-80||v.x>camX+VW+80)continue;if(v.active)drawSteam(v.x,v.y,v.len,1);else if(v.warn)drawSteam(v.x,v.y,v.len,1,true)}

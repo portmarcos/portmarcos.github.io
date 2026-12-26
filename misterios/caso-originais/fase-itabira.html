@@ -245,7 +245,7 @@ const SRC={detF:'q1/detetive-f',det:'q1/detetive',cap:'q1/capanga',plat:'q1/k-pl
   pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
   sold:'q2/soldado',bala:'q2/menino1',men2:'q2/menino2',
   bgRua:'q6/bg-rua'};
-Object.assign(SRC,{chefeS:'kit/chefe-pedra',chaoR:'kit/chao-calcamento',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira',escada:'kit/k-escada',lampiaoR:'kit/k-lampiao',igrejaR:'kit/igreja-itabira',pedraR:'kit/pedra-rua',cadernoR:'kit/caderno-aberto'});
+Object.assign(SRC,{minaR:'q6/mina-ferro',chefeS:'kit/chefe-pedra',chaoR:'kit/chao-calcamento',platR:'kit/chao-assoalho',armaIco:'kit/icones-armas',feira:'kit/k-feira',escada:'kit/k-escada',lampiaoR:'kit/k-lampiao',igrejaR:'kit/igreja-itabira',pedraR:'kit/pedra-rua',cadernoR:'kit/caderno-aberto'});
 const CHEFE={w:225,h:216,s:1.25};
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando as ladeiras… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
@@ -1071,6 +1071,7 @@ function drawMontanha(){
   // a montanha de ferro ao fundo da mina
   const x0=3160-camX*.6-camX*.4+camX*.4;const cx2=(4030-camX)*.55+VW*.5;
   ctx.save();ctx.globalAlpha=clamp((camX-2200)/700,0,1)*clamp((5600-camX)/700,0,1);
+  if(ctx.globalAlpha>0&&IMG.minaR){const mi=IMG.minaR,mw=1180,mh=mw*mi.height/mi.width;ctx.drawImage(mi,cx2-mw/2,G+4-mh,mw,mh);ctx.restore();return}
   if(ctx.globalAlpha>0){ctx.fillStyle='#4a3328';ctx.beginPath();ctx.moveTo(cx2-560,470);ctx.lineTo(cx2-290,140);ctx.lineTo(cx2-120,250);ctx.lineTo(cx2+90,90);ctx.lineTo(cx2+330,300);ctx.lineTo(cx2+560,470);ctx.closePath();ctx.fill();
     ctx.strokeStyle='rgba(20,10,5,.5)';ctx.lineWidth=2;for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(cx2-290+i*80,160+(i%3)*40);ctx.lineTo(cx2-230+i*80,470);ctx.stroke()}
     // degraus de mineração

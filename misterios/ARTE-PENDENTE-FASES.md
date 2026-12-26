@@ -1,44 +1,35 @@
-# Relatório da leva de arte (26/dez/2026) e prompts do que falta
+# Relatório da leva de arte (26/dez/2026, 2ª parte)
 
-PR #65 · sem merge · testado em 960×540 e 740×360 (26 páginas, 0 erros de JavaScript; só o `ludgero.webp` opcional da Zona 2 dá 404).
+PR #65 · sem merge · testado em 960×540 e 740×360 · 26 páginas sem erro de JavaScript e **sem nenhum 404** (o `ludgero.webp` opcional foi tirado da lista de imagens da Zona 2).
 
-## O que está funcionando
-- **Quixadá**: 100% xilogravura (comida, água, cestas, escada, porteira, trilho xilo; chão e plataformas xilo já existentes).
-- **Fases 2–6** (Sertão, Engenho, São Bernardo, Salvador, Itabira): chão, plataformas, chefes e props realistas, com algo de cada lugar (cana, cerca, trapiche, carrossel, igreja, lampião, caderno, feira).
-- **Caso 2**: chãos (calçamento, terra, assoalho), fachadas, props de salão e ataques da Pandora.
-- **Kelvin**: onda do Gênio, vinha e touceira da Menina de Grama.
-- **Casos 3–11**: cheia, onda, fogo e pedra já usam `agua`, `onda`, `fogo`, `pedra` dos kits.
-- **Tela preta**: o carregamento agora mostra a capa/cenário (fases de ação, 10 zonas do Caso 2, casos 3–11). Kelvin e Bras Cubas não tinham preto.
+## Instalado nesta leva
+- **Engenho** (`q3`): fundos realistas (chegada, canavial, rio, terreiro à noite), moenda decorativa e as 3 panelas dos tachos (os tachos continuam soltando vapor em código).
+- **Sertão** (`q2`): fundos realistas de fazenda, caatinga, cidade/feira e riacho seco. A arena do Mandacaru reaproveita o fundo da fazenda (não veio um 2º fundo).
+- **São Bernardo** (`q4`): açude em imagem (emenda invisível, leve ondulação) e a serraria como peça atrás das duas serras, que continuam girando em código (são elas que machucam).
+- **Salvador** (`q5`): mar noturno em faixa, estacas do cais em imagem e varal com balanço leve.
+- **Itabira** (`q6`): mina/montanha de ferro (sem trilhos e sem a serra azulada, bordas suavizadas).
+- **Quixadá** continua 100% xilogravura; comida e cestas aumentadas para dar para ver.
 
-## Não visto na tela (conferir ao jogar)
-Cestas e comida de Quixadá; flecha e vinha da Pandora; vinha do Kelvin; casa-grande de São Bernardo e versos do caderno de Itabira depois do último ajuste.
+## Conferido com captura
+Cestas e comida de Quixadá; vinha da Menina de Grama; livro, mão e vento/flecha da Pandora; todas as regiões do Engenho e do Sertão, no computador e no celular (texto legível, personagem visível).
 
-## Ainda em código, cena a cena
-- Quixadá: vapor, barras do HUD, fogo.
-- Engenho: moenda, tachos, vapor, fogo, água da cheia.
-- São Bernardo: açude (retângulo), serraria.
-- Salvador: mar, estacas do cais, varal.
-- Itabira: mina/montanha de ferro (polígono escuro).
-- Sertão: cenário principal.
-- Kelvin: faíscas e raio de luz.
-- Caso 2: Zona 2 e Pandora mantêm chão próprio; sem uso: `bg-gamboa`, `bg-casinha-int`, joias.
+## Confirmações
+- `bg-gamboa` já é o fundo da Zona de Virgília; `bg-casinha-int` é o fundo do painel "casinha" de Virgília; a bandeja `joias` aparece ao olhar a vitrine da joalheria. Não estavam "sem arte": o relatório anterior errou.
+- Falta só `ludgero.webp`, que nunca foi usado no código; a referência foi removida.
 
-## Limitações honestas
-- Emenda de `xilo-trilho` e `xilo-chao`: fantasma muito fraco, não zerado.
-- `LIBERAR_TUDO=true` em `caso-originais/index.html`: desligar antes de usar com alunos.
+## O que ficou ruim / limitações
+- Retratos de diálogo (Carlos, Fabiano) e alguns objetos do Sertão (juazeiro grande, preás) continuam em xilogravura/pixel por cima de fundos realistas: estilos misturados.
+- Vento/flecha da Pandora tem pouco contraste contra a neve (ganhou sombra, ainda fraco).
+- A vinha da Menina de Grama é fina na tela.
+- A moenda do Engenho é peça parada; a bolandeira que gira é código.
+- Emenda de `xilo-trilho` e `xilo-chao`: fantasma muito fraco.
+- Fundos reais têm uma faixa escura reta no terço de baixo em alguns casos; o chão do jogo cobre quase tudo.
 
-## Prompts (fundo verde chapado #00B140 quando houver recorte, sem xadrez e sem sombra; uma folha por peça)
-Fundos de cenário não levam verde.
+## Ainda em código (SVG/canvas, sem imagem)
+- Vapor, fogo, chuva e relâmpago (como combinado); fumaça de tachos.
+- Serras giratórias, bolandeira e esteira de bagaço do Engenho, tachos solidos de colisão.
+- Quixadá: barras do HUD, vapor. Kelvin: faíscas e raio. Sertão: juazeiro desenhado.
+- Personagens e chefes já estão todos em imagem; sobram figuras de reserva em código só se a imagem falhar a carregar.
 
-| nome | proporção | descrição |
-|---|---|---|
-| bg-chegada-real | 16:9 | Porteira do Engenho Santa Rosa ao amanhecer, casa-grande de alpendre, canavial ao fundo, pintura realista quente, sem personagens, chão livre na base. |
-| bg-canavial-real | 16:9 | Canavial alto no Nordeste, sol de fim de tarde, trilha de terra batida, realista. |
-| bg-rio-real | 16:9 | Rio em cheia, margem com bananeiras e telhados na água, céu de chuva, realista. |
-| bg-sombra-real | 16:9 | Terreiro de engenho à noite, fogueira e céu estrelado, sem personagens. |
-| bg-fazenda1-real | 16:9 | Fazenda seca do sertão, casa baixa com curral, caatinga, sol forte. |
-| bg-caatinga-real | 16:9 | Caatinga com mandacarus e juazeiro, terra rachada, realista. |
-| bg-cidade-real | 16:9 | Feira de cidade pequena do sertão, casario caiado e igreja ao fundo. |
-| bg-rio-sertao-real | 16:9 | Riacho seco com poças, galhos, céu aberto. |
-| mina-ferro | 16:9, fundo verde | Mina e montanha de minério de Itabira, paredões vermelho-escuro, trilhos, cenário de fundo. |
-| acude-saobernardo | 3:1, faixa repetível sem emenda | Açude de fazenda, água barrenta e margem de capim, vista lateral. |
+## Pedido pendente (opcional)
+Fundo realista da arena do Mandacaru (fazenda 2) e versão realista dos retratos de diálogo, se quiser acabar com a mistura de estilos.
