@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" as="image" href="img/capa.webp">
 <title>Caso 9 · A Voz de Quem Não Tinha Voz</title>
 <meta name="description" content="Literatura periférica e contemporânea (Quarto de Despejo e Torto Arado): investigue três cenas, monte a primeira página da Gazeta e defenda a tese do jornal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,11 +12,11 @@
 <style>
 :root{--ink:#14100f;--paper:#efe3cf;--amber:#e3a84a;--amber2:#ffd98a;--rust:#8a2d1c;--ok:#6fae5a;--bad:#c0523a;--muted:#bba98a;--line:#7a5a30}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0a0603;color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:linear-gradient(rgba(10,6,3,.35),rgba(10,6,3,.55)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;cursor:pointer;color:inherit}
 .hidden{display:none!important}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:#000;box-shadow:0 0 60px #000;overflow:hidden;font-size:clamp(10px,1.6vw,16px)}
+#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:linear-gradient(rgba(10,6,3,.2),rgba(10,6,3,.4)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);box-shadow:0 0 60px #000;overflow:hidden;font-size:clamp(10px,1.6vw,16px)}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:.5em;padding:.6em .8em;pointer-events:none;z-index:5;background:linear-gradient(180deg,rgba(12,7,3,.85),transparent)}
 .hs{font-family:'Special Elite',monospace;font-size:1em;background:rgba(24,14,7,.75);border:1px solid var(--line);border-radius:.6em;padding:.2em .6em;white-space:nowrap}

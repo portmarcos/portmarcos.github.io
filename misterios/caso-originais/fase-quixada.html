@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" as="image" href="img/cap1-estacao.webp">
 <title>Fase 1 · Estação de Quixadá</title>
 <meta name="description" content="O Caso dos Originais Desaparecidos — fase de ação na estação de Quixadá (O Quinze, Rachel de Queiroz).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,7 +132,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .rk th,.rk td{padding:5px 6px;border-bottom:1px dashed rgba(110,70,30,.35);text-align:left}
 .rk th{font-family:'Special Elite';font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#6b4526}
 .rk tr.me td{background:rgba(244,168,60,.25);font-weight:600}
-#load{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#0b0603;font-family:'Special Elite';color:var(--muted)}
+#load{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:linear-gradient(rgba(11,6,3,.12),rgba(11,6,3,.30)),url(img/cap1-estacao.webp) center/cover no-repeat,linear-gradient(rgb(122, 69, 28),rgb(74, 35, 15));text-shadow:0 2px 8px #000;font-size:1.2rem;font-family:"Special Elite";color:#f1e2c0}
 @media (max-height:520px){#dlg .box{min-height:84px;padding:16px 6% 12px}#dlg .por{height:56vh;bottom:auto;top:4vh}.paper{padding:18px}}
 #dlg .por{transform-origin:50% 100%;transition:transform .16s ease-out}
 #dlg .por.in{animation:porIn .35s ease-out}

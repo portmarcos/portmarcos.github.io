@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preload" as="image" href="img/capa.webp">
 <title>Fase 1 · Zona 3 · Marcela e os onze contos</title>
 <meta name="description" content="O Caso dos Narradores Trocados — Fase 1, zona 3: Marcela e os onze contos (Memórias Póstumas, Machado de Assis).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,11 +12,11 @@
 <style>
 :root{--ink:#14100f;--paper:#efe3cf;--amber:#e3a84a;--amber2:#ffd98a;--rust:#8a2d1c;--ok:#4c8a4a;--bad:#b0301f;--muted:#bba98a;--violet:#8a6a3a}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0a0603;color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:linear-gradient(rgba(10,6,3,.35),rgba(10,6,3,.55)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;cursor:pointer;color:inherit}
 .hidden{display:none!important}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:#000;box-shadow:0 0 60px #000;overflow:hidden}
+#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:linear-gradient(rgba(10,6,3,.2),rgba(10,6,3,.4)),url(img/capa.webp) center/cover no-repeat,linear-gradient(#7a5530,#3a2212);box-shadow:0 0 60px #000;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:8px 10px;pointer-events:none;z-index:5;background:linear-gradient(180deg,rgba(12,7,3,.8),transparent)}
 .hs{font-family:'Special Elite',monospace;font-size:clamp(.7rem,1.4vw,1rem);background:rgba(24,14,7,.72);border:1px solid #7a5a30;border-radius:8px;padding:3px 9px;white-space:nowrap}
@@ -34,6 +35,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 #dlg .x{font-size:clamp(.85rem,1.8vw,1.2rem);line-height:1.45}
 #dlg .k{align-self:flex-end;font-size:.75rem;color:var(--muted);animation:bl 1s infinite}
 @keyframes bl{50%{opacity:.3}}
+.ov:empty{background:transparent!important}
 .ov{position:absolute;inset:0;z-index:20;background:rgba(11,6,3,.93);display:flex;align-items:center;justify-content:center;padding:3%;overflow:auto}
 .panel{background:linear-gradient(180deg,#2a1b0e,#1b1109);border:2px solid #9a7545;border-radius:16px;padding:clamp(12px,2.4vw,26px);max-width:min(860px,100%);width:100%;box-shadow:0 12px 50px #000}
 .panel h2{font-family:'Playfair Display',serif;color:var(--amber2);font-size:clamp(1.1rem,2.8vw,1.8rem);margin-bottom:8px}
