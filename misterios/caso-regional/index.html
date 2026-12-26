@@ -75,6 +75,7 @@ body.touch #touch{display:block}
 #touch button{pointer-events:auto;position:absolute;bottom:3%;width:9%;aspect-ratio:1;border-radius:50%;background:rgba(36,23,11,.72);border:2px solid #9a7545;font-size:1.5em;touch-action:none}
 #touch #tL{left:2%}#touch #tR{left:12.5%}#touch #tD{left:7.2%;bottom:24%}#touch #tJ{right:2%}#touch #tA{right:12.5%;background:rgba(150,90,20,.8)}#touch #tC{right:7.2%;bottom:24%}#touch #tS{right:17.8%;bottom:24%}
 .pg{position:absolute;inset:0;background:#000;z-index:40;display:flex;align-items:center;justify-content:center;font-family:'Special Elite',monospace}
+.capaintro{display:block;width:100%;aspect-ratio:16/9;max-height:34vh;object-fit:cover;border-radius:.5em;margin:0 0 .7em;box-shadow:0 .3em 1em rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -426,7 +427,7 @@ function fimJogo(){S.finished=true;save();enviar();const cs=new Set();Object.key
 /* ---------------- abertura ---------------- */
 function titulo(){state='title';SC=null;$('hud').classList.add('hidden');$('gz').classList.add('hidden');
   const has=S.nome&&(nEv()||S.prol);
-  ov(logo()+'<p class="src">CASO Nº 08 · LITERATURA · ROMANTISMO REGIONALISTA</p><h2>A Honra do Sertão</h2><p>Um romance do Romantismo leva o sertão de Mato Grosso, com sua natureza, seus costumes e sua moral de honra, aos leitores da Corte, e a Gazeta da Corte quer saber o que ele retrata e quem olha. Você é o repórter-detetive: reúna as provas em três cenas, monte a primeira página e defenda a tese do jornal.</p><p class="src">'+esc(D.aviso)+'</p>'+
+  ov('<img class="capaintro" src="img/capa-intro.webp" alt="Capa do caso">'+'<p class="src">CASO Nº 08 · LITERATURA · ROMANTISMO REGIONALISTA</p><h2>A Honra do Sertão</h2><p>Um romance do Romantismo leva o sertão de Mato Grosso, com sua natureza, seus costumes e sua moral de honra, aos leitores da Corte, e a Gazeta da Corte quer saber o que ele retrata e quem olha. Você é o repórter-detetive: reúna as provas em três cenas, monte a primeira página e defenda a tese do jornal.</p><p class="src">'+esc(D.aviso)+'</p>'+
    '<p>Seu primeiro nome ou apelido:</p><input type="text" id="iN" maxlength="16" placeholder="Nome" value="'+esc(S.nome)+'"><input type="text" id="iT" maxlength="12" placeholder="Turma" value="'+esc(S.turma)+'"><p>Detetive:</p><div class="gpick"><button id="gM" class="'+(S.gen==='f'?'':'on')+'">Ele</button><button id="gF" class="'+(S.gen==='f'?'on':'')+'">Ela</button></div>'+
    '<p class="src">Setas ou A/D: andar · Espaço/W: pular · Shift/K: correr de lado (dash) · C: lamparina · E: examinar · ↓: esconder-se · N: caderno · Esc: índice. No celular, use os botões.</p><button class="btn" id="go">'+(has?'Continuar':'Começar')+'</button>'+(has?'<button class="btn sec" id="nw">Novo jogo</button>':'')+'<button class="btn sec" id="bk">Voltar ao Arquivo</button>');
   $('gM').onclick=()=>{S.gen='m';$('gM').classList.add('on');$('gF').classList.remove('on')};$('gF').onclick=()=>{S.gen='f';$('gF').classList.add('on');$('gM').classList.remove('on')};$('bk').onclick=()=>{location.href='../index.html'};
