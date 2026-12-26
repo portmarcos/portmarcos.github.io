@@ -154,7 +154,7 @@ function caderno(back){
 $('bCad').onclick=()=>{audio();if(state==='play')caderno()};
 /* ---------------- cenas ---------------- */
 const IMG={},SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp'};
-D.CENAS.forEach(c=>{SRC['bg_'+c.id]='img/bg-'+c.id+'.webp'});
+SRC.capaintro='img/capa-intro.webp';D.CENAS.forEach(c=>{SRC['bg_'+c.id]='img/bg-'+c.id+'.webp'});
 const SH={det:{w:269,h:232,s:.47}};
 const K={left:0,right:0,jump:0,down:0,lamp:0,act:0,dash:0};
 const P={x:90,y:G,vx:0,vy:0,face:1,ground:true,jumps:2,inv:0,an:0,land:0,hurt:0,hid:false,coy:0,jbuf:0,dsh:0,dcd:0,dd:1,dOk:true};
@@ -290,7 +290,7 @@ function drawGhosts(){if(SC.haz.t!=='ghost')return;for(const g of SC.g){if(g.cx=
 function render(dt){
   ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake*14,(Math.random()-.5)*shake*14);shake=Math.max(0,shake-dt)}
   ctx.clearRect(0,0,CW,CH);
-  if(!SC){ctx.fillStyle='#14100f';ctx.fillRect(0,0,CW,CH);ctx.restore();return}
+  if(!SC){ctx.fillStyle='#14100f';ctx.fillRect(0,0,CW,CH);const ci=IMG.capaintro;if(ci){const k=Math.max(CW/ci.width,CH/ci.height);ctx.globalAlpha=.9;ctx.drawImage(ci,(CW-ci.width*k)/2,(CH-ci.height*k)/2,ci.width*k,ci.height*k);ctx.globalAlpha=1;const g=ctx.createLinearGradient(0,CH*.45,0,CH);g.addColorStop(0,'rgba(10,5,2,0)');g.addColorStop(1,'rgba(10,5,2,.85)');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}ctx.restore();return}
   drawBG();ctx.save();ctx.translate(-camX,0);
   for(const p of SC.plats)if(p.x+p.w>camX-20&&p.x<camX+CW+20)drawPlat(p);
   for(const e of SC.ev)drawEv(e,SC.escuro);
