@@ -252,10 +252,16 @@ let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.te
 /*GANCHOS-ARTE: arquivos opcionais em img/real/ (se existirem, entram sozinhos; senão fica a arte atual)
   detetive-real-D / detetive-f-real-D = 4 quadros de escalada (de costas) lado a lado; paginas-real-v2 = 2 páginas lado a lado (pag1|pag2);
   retratos: ret-guarda-real (Salvador), ret-menino-sorr-real e ret-menina-brav-real (Sertão) */
-const OPTART={detD:'real/detetive-real-D',detFD:'real/detetive-f-real-D',pags:'real/paginas-real-v2'};
+const OPTART={poste:'real/poste-checkpoint-real',lascas:'real/itabira-lascas',esteira:'real/itabira-esteira',pedraE:'real/itabira-pedra',detD:'real/detetive-real-D',detFD:'real/detetive-f-real-D',pags:'real/paginas-real-v2'};
 const OPTPORT=[];
 function pagImg(k,x,y,w,h){const i=IMG[k];if(i&&i.__real){const H=h*1.9,W=H*i.width/i.height;ctx.drawImage(i,x+w/2-W/2,y+h/2-H/2,W,H)}else img(k,x,y,w,h)}
-function loadOpt(){const ps=[];Object.entries(OPTART).forEach(([k,v])=>ps.push(new Promise(r=>{const i=new Image();i.onload=()=>{r();if(k==='pags'){const w=Math.floor(i.width/2),k=240/i.height;['pag1','pag2'].forEach((n,j)=>{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=240;c.getContext('2d').drawImage(i,j*w,0,w,i.height,0,0,c.width,240);c.__real=1;IMG[n]=c});return}IMG[k]=i;const b=k==='detD'?SH.det:SH.detF;SH[k]={w:i.width/4,h:i.height,s:b.s}};i.onerror=()=>r();i.src='img/'+v+'.webp'})));
+/*ARTE-OBJ: objetos finais (img/real/*.webp); sem arquivo, fica o desenho em código*/
+function fitC(i,sx,sy,sw,sh,bw,bh){const c=document.createElement('canvas');c.width=Math.round(bw*3);c.height=Math.round(bh*3);const x=c.getContext('2d'),k=Math.min(c.width/sw,c.height/sh),w=sw*k,h=sh*k;x.drawImage(i,sx,sy,sw,sh,(c.width-w)/2,c.height-h,w,h);c.__real=1;return c}
+function cropC(i,fx,bw,bh){const sh=i.height,sw=Math.min(i.width,sh*bw/bh),sx=Math.max(0,Math.min(i.width-sw,i.width*fx-sw/2));const c=document.createElement('canvas');c.width=Math.round(bw*3);c.height=Math.round(bh*3);const x=c.getContext('2d');x.drawImage(i,sx,0,sw,sh,0,0,c.width,c.height);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,c.width,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.28,'rgba(0,0,0,1)');g.addColorStop(.72,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);c.__real=1;return c}
+function artPost(k,i){if(k==='lascas'){IMG.cobra=cropC(i,.5,72,50);return true}
+  if(k==='pedraE'){IMG.pedraE=i;return true}
+  return false}
+function loadOpt(){const ps=[];Object.entries(OPTART).forEach(([k,v])=>ps.push(new Promise(r=>{const i=new Image();i.onload=()=>{r();if(artPost(k,i))return;if(k==='pags'){const w=Math.floor(i.width/2),k=240/i.height;['pag1','pag2'].forEach((n,j)=>{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=240;c.getContext('2d').drawImage(i,j*w,0,w,i.height,0,0,c.width,240);c.__real=1;IMG[n]=c});return}IMG[k]=i;const b=k==='detD'?SH.det:SH.detF;SH[k]={w:i.width/4,h:i.height,s:b.s}};i.onerror=()=>r();i.src='img/'+v+'.webp'})));
   OPTPORT.forEach(([k,v])=>ps.push(new Promise(r=>{const i=new Image();i.onload=()=>{if(PERSONAGENS[k])PERSONAGENS[k].img='img/real/'+v+'.webp';r()};i.onerror=()=>r();i.src='img/real/'+v+'.webp'})));return Promise.all(ps)}
 function loadAll(){return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'}))).then(loadOpt)}
 const SH={det:{w:192,h:204,s:0.47},cap:{w:162,h:216,s:0.46},sold:{w:198,h:252,s:0.437},bala:{w:118,h:223,s:0.44},men2:{w:86,h:167,s:0.56},detF:{w:188,h:231,s:.47}};
@@ -555,6 +561,9 @@ function drawCheckpoints(){
   for(const tr of (Lv.triggers||[])){if(!tr.cp)continue;
     const x=tr.x+10,y=G,on=!!tr.done,act=on&&checkpoint.scene===scene&&checkpoint.x===x,pul=tr.cpT?Math.max(0,1-(performance.now()-tr.cpT)/900):0;
     ctx.save();ctx.translate(x,y);
+    const pi=IMG.poste;if(pi){const hw=pi.width/2,sc=(act?168:150)/pi.height,dw=hw*sc,dh=pi.height*sc;ctx.drawImage(pi,on?hw:0,0,hw,pi.height,-dw/2,-dh,dw,dh);
+      if(on){const f=.75+.25*Math.sin(performance.now()/130+x),ly=-dh*.835,g=ctx.createRadialGradient(0,ly,2,0,ly,(act?78:52)*f+pul*40);g.addColorStop(0,'rgba(255,214,120,'+(act?.8:.55)+')');g.addColorStop(1,'rgba(255,170,60,0)');ctx.fillStyle=g;ctx.fillRect(-100,ly-100,200,200)}
+      ctx.restore();continue}
     ctx.fillStyle='#2a1a0e';ctx.fillRect(-2,-74,4,74);ctx.fillRect(-8,-4,16,4);
     ctx.fillStyle=on?'#3a2412':'#4a3a30';ctx.fillRect(-9,-96,18,22);
     if(on){const f=.75+.25*Math.sin(performance.now()/130+x);const g=ctx.createRadialGradient(0,-85,2,0,-85,(act?70:46)*f+pul*40);g.addColorStop(0,'rgba(255,214,120,'+(act?.75:.5)+')');g.addColorStop(1,'rgba(255,170,60,0)');ctx.fillStyle=g;ctx.fillRect(-90,-175,180,180);
@@ -1164,7 +1173,8 @@ function drawMain(sx,sy){
   drawCadernoAberto(Lv.caderno.x);
   for(const p of Lv.plats)platRd(p[0],p[1],p[2]-4);
   for(const s of Lv.solids){if(s.img)img(s.img,s.x,s.y,s.w,s.h)}
-  const cv2=Lv.conv;if(cv2&&cv2.x2>camX&&cv2.x1<camX+VW){ctx.save();ctx.fillStyle='#3a2414';ctx.fillRect(cv2.x1,cv2.y-4,cv2.x2-cv2.x1,22);ctx.fillStyle='#c8a050';for(let x=cv2.x1+((cv2.off%28)+28)%28;x<cv2.x2;x+=28)ctx.fillRect(x,cv2.y-2,12,4);
+  const cv2=Lv.conv;if(cv2&&cv2.x2>camX&&cv2.x1<camX+VW&&IMG.esteira){const ei=IMG.esteira,H=36,sc=H/ei.height,cap=Math.min(ei.width*.12,170)*1,L=cv2.x2-cv2.x1,cw=cap*sc;ctx.drawImage(ei,0,0,cap,ei.height,cv2.x1-4,cv2.y-3,cw,H);ctx.drawImage(ei,cap,0,ei.width-2*cap,ei.height,cv2.x1-4+cw,cv2.y-3,L+8-2*cw,H);ctx.drawImage(ei,ei.width-cap,0,cap,ei.height,cv2.x2+4-cw,cv2.y-3,cw,H);
+    if(IMG.cobra)for(let i=0;i<6;i++){const k=((i*53+(cv2.off||0))%L+L)%L;ctx.drawImage(IMG.cobra,cv2.x1+k-12,cv2.y-17,26,18)}}else if(cv2&&cv2.x2>camX&&cv2.x1<camX+VW){ctx.save();ctx.fillStyle='#3a2414';ctx.fillRect(cv2.x1,cv2.y-4,cv2.x2-cv2.x1,22);ctx.fillStyle='#c8a050';for(let x=cv2.x1+((cv2.off%28)+28)%28;x<cv2.x2;x+=28)ctx.fillRect(x,cv2.y-2,12,4);
     [cv2.x1+10,cv2.x2-10].forEach(x=>drawGear(x,cv2.y+8,14,8,-(cv2.off||0)/14,'#8a5a2c','#2b1608'));
     ctx.fillStyle='#55443a';for(let i=0;i<6;i++){const k=((i*53+(cv2.off||0))%(cv2.x2-cv2.x1)+(cv2.x2-cv2.x1))%(cv2.x2-cv2.x1);ctx.beginPath();ctx.moveTo(cv2.x1+k,cv2.y-4);ctx.lineTo(cv2.x1+k+9,cv2.y-16);ctx.lineTo(cv2.x1+k+18,cv2.y-4);ctx.fill()}ctx.restore()}
   for(const l of Lv.ladders)drawLadder(l);
@@ -1257,7 +1267,7 @@ function drawCommon(){
   drawBaleia();
   for(const e of Lv.enemies){let f=[1,2,3,2][Math.floor(e.an)%4];if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
   for(const u of Lv.urubus){const k='marimb'+(1+Math.floor(u.an*2)%3)+SIL(),im=IMG[k];if(!im)continue;const w=im.width*.42,h=im.height*.42;ctx.save();ctx.translate(u.x,u.y);if(u.dir<0)ctx.scale(-1,1);if(u.st==='dead')ctx.rotate(.7);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
-  for(const k of Lv.rocks){ctx.save();ctx.translate(k.x,k.y-22);ctx.rotate(k.rot);img('barril',-19,-24,38,48);ctx.restore()}
+  for(const k of Lv.rocks){ctx.save();ctx.translate(k.x,k.y-22);ctx.rotate(k.rot);IMG.pedraE?ctx.drawImage(IMG.pedraE,-25,-25,50,50):img('barril',-19,-24,38,48);ctx.restore()}
   if(arrib)for(const b of arrib.birds){const k=b.st==='drink'?'arr3':['arr1','arr2'][Math.floor(b.an)%2],im=IMG[k];if(!im)continue;const w=im.width*.32,h=im.height*.32;ctx.save();ctx.translate(b.x,b.y-h/2);if((b.f||1)<0)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const p of Lv.pages){if(p.got)continue;const bb=Math.sin(p.t*3)*5;ctx.save();ctx.translate(p.x,p.y+bb);ctx.rotate(Math.sin(p.t*2)*.25);pagImg(p.t%2>1?'pag2':'pag1',-14,-9,28,17);ctx.restore()}
   for(const l of Lv.lamps){if(!l.got)img('lampada',l.x-12,l.y-32+Math.sin(T*3)*3,24,42)}
@@ -1648,7 +1658,7 @@ function makeSil(){
   const c=document.createElement('canvas');c.width=120;c.height=70;{const x=c.getContext('2d');
     x.fillStyle='#4a3a30';x.strokeStyle='#1c1208';x.lineWidth=2.4;
     [[18,0],[48,8],[80,0],[106,10]].forEach(([bx,dy])=>{x.beginPath();x.moveTo(bx-16,70);x.lineTo(bx-4,22+dy);x.lineTo(bx+2,34+dy);x.lineTo(bx+9,16+dy);x.lineTo(bx+18,70);x.closePath();x.fill();x.stroke()})}
-  IMG.cobra=c;
+  if(!(IMG.cobra&&IMG.cobra.__real))IMG.cobra=c;
   const m=document.createElement('canvas');m.width=58;m.height=62;{const y=m.getContext('2d');
     y.fillStyle='#b8462a';y.strokeStyle='#2b1608';y.lineWidth=3;
     y.beginPath();y.roundRect(10,18,34,36,5);y.fill();y.stroke();
