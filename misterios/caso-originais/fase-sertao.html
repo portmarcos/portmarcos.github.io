@@ -357,12 +357,15 @@ function ambTick(dt){if(!AMB)return;const now=AC.currentTime,set=(g,v)=>g.gain.s
 
 /* ---------------- entrada ---------------- */
 const mkK=()=>({left:0,right:0,up:0,down:0,jump:0,throw:0,act:0,lamp:0,arma:0});
-let K=mkK(),PR={},COOP=false,PLAYERS=[];
+let K=mkK(),PR={},COOP=false,PLAYERS=[],NPJ=1;
 const KM={KeyQ:'arma',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyX:'throw',KeyJ:'throw',KeyE:'act',Enter:'act',KeyC:'lamp',KeyL:'lamp',ShiftLeft:'lamp'};
 /* modo dupla (mesmo teclado): jogador 1 à esquerda, jogador 2 à direita */
 const KM1={KeyQ:'arma',KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',Space:'jump',KeyF:'throw',KeyG:'lamp',KeyE:'act'};
 const KM2={KeyU:'arma',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Numpad0:'jump',KeyL:'jump',Numpad1:'throw',KeyK:'throw',Numpad2:'lamp',KeyJ:'lamp',Numpad3:'act',KeyI:'act',Enter:'act',NumpadEnter:'act'};
-function route(code){if(!COOP)return KM[code]?[PLAYERS[0],KM[code]]:null;if(KM1[code])return[PLAYERS[0],KM1[code]];if(KM2[code]&&PLAYERS[1])return[PLAYERS[1],KM2[code]];return null}
+/* trio (mesmo teclado): 1 = WASD, 2 = setas + teclado numérico/pontuação, 3 = I J K L */
+const KM2T={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Numpad0:'jump',Period:'jump',Numpad1:'throw',Comma:'throw',Numpad2:'lamp',KeyM:'lamp',Numpad3:'act',Slash:'act',Enter:'act',NumpadEnter:'act',Numpad4:'arma',KeyN:'arma'};
+const KM3={KeyI:'up',KeyJ:'left',KeyL:'right',KeyK:'down',KeyH:'jump',KeyY:'throw',KeyU:'lamp',KeyO:'act',KeyP:'arma'};
+function route(code){if(!COOP)return KM[code]?[PLAYERS[0],KM[code]]:null;if(KM1[code])return[PLAYERS[0],KM1[code]];if(NPJ>=3){if(KM2T[code]&&PLAYERS[1])return[PLAYERS[1],KM2T[code]];if(KM3[code]&&PLAYERS[2])return[PLAYERS[2],KM3[code]];return null}if(KM2[code]&&PLAYERS[1])return[PLAYERS[1],KM2[code]];return null}
 function clearInput(){for(const pl of PLAYERS){for(const k in pl.K)pl.K[k]=0;for(const k in pl.PR)pl.PR[k]=0}}
 addEventListener('keydown',e=>{if(document.querySelector('.ov input:focus'))return;if(e.code==='Escape'||(e.code==='KeyP'&&!COOP)){togglePause();return}const rt=route(e.code);
   if(rt){const [pl,k]=rt;if(!pl.K[k])pl.PR[k]=1;pl.K[k]=1;if(state==='play')e.preventDefault()}ac()});
@@ -532,9 +535,9 @@ function damage(fall){
 function respawn(){const sw=checkpoint.scene!==scene;if(sw)switchScene(checkpoint.scene);P.x=checkpoint.x;P.y=checkpoint.y;P.vx=P.vy=0;P.climb=null;if(sw||COOP){const me=P;PLAYERS.forEach(q=>{if(q!==me){q.x=clamp(me.x-34,20,Lv.w-20);q.y=me.y;q.vx=q.vy=0;q.climb=null}})}}
 /*COOPCP*/
 const MORTES=[0,0];let avisos=[];
-function corJog(q){return q.id?'#5fd0c4':'#ffcf7a'}
+function corJog(q){return ['#ffcf7a','#5fd0c4','#f08fc4'][q.id]||'#ffffff'}
 function avisoJog(q,txt){if(!COOP)return;const n=performance.now();if(avisos.some(a=>a.q===q&&a.txt===txt&&n-a.t0<1200))return;avisos.push({q,txt,t0:n})}
-function hudDupla(){if(!COOP)return;const e=document.getElementById('hDupla');if(e)e.textContent='👥 '+PLAYERS.map(q=>(q.nome||'Detetive')+(MORTES[q.id]?' ☠'+MORTES[q.id]:'')).join(' e ')}
+function hudDupla(){if(!COOP)return;const e=document.getElementById('hDupla');if(e)e.textContent='👥 '+PLAYERS.map(q=>(q.nome||'Detetive')+(MORTES[q.id]?' ☠'+MORTES[q.id]:'')).join(PLAYERS.length>2?', ':' e ')}
 function bannerMorte(txt,cor){let b=document.getElementById('morto');if(!b){b=document.createElement('div');b.id='morto';b.style.cssText='position:fixed;top:16%;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;font:bold clamp(.95rem,2.6vw,1.5rem) "Special Elite",monospace;background:rgba(20,10,4,.9);border:2px solid #ffcf7a;border-radius:10px;padding:8px 18px;color:#fff;opacity:0;transition:opacity .25s;text-align:center;max-width:92vw';document.body.appendChild(b)}
   b.textContent=txt;b.style.borderColor=cor;b.style.color=cor;b.style.opacity=1;clearTimeout(b._t);b._t=setTimeout(()=>{b.style.opacity=0},2600)}
 function morreu(q){if(!COOP)return;MORTES[q.id]=(MORTES[q.id]||0)+1;const n=MORTES[q.id];
@@ -989,8 +992,8 @@ function togglePause(){if(state==='play'){state='pause';const ov=showOv(`<span c
   ov.querySelector('[data-close]').onclick=()=>{ov.remove();state='play'}}}
 function controlsHTML(){if(COOP)return `<div class="keys">
   <kbd>Jogador 1</kbd><span><b>W A S D</b> andar (W pula) · <b>ESPAÇO</b> pular · <b>F</b> papel · <b>G</b> lamparina · <b>E</b> ação · <b>Q</b> trocar arma</span>
-  <kbd>Jogador 2</kbd><span><b>setas</b> andar (↑ pula) · <b>L</b> ou <b>0</b> do teclado numérico pular · <b>K</b> ou <b>1</b> papel · <b>J</b> ou <b>2</b> lamparina · <b>I</b>, <b>3</b> ou <b>ENTER</b> ação · <b>U</b> trocar arma</span>
-  <kbd>Juntos</kbd><span>As lamparinas e os pontos são da dupla. Um pode <b>subir na cabeça do outro</b> para alcançar lugares altos, e quem cai num buraco volta para perto do parceiro. <b>ESC</b> pausa.</span></div>`;return `<div class="keys">
+  ${NPJ>=3?'<kbd>Jogador 2</kbd><span><b>setas</b> andar (↑ pula) · <b>.</b> ou <b>0</b> do numérico pular · <b>,</b> ou <b>1</b> papel · <b>M</b> ou <b>2</b> lamparina · <b>/</b>, <b>3</b> ou <b>ENTER</b> ação · <b>N</b> ou <b>4</b> trocar arma</span><kbd>Jogador 3</kbd><span><b>I J K L</b> andar (I pula) · <b>H</b> pular · <b>Y</b> papel · <b>U</b> lamparina · <b>O</b> ação · <b>P</b> trocar arma</span>':`<kbd>Jogador 2</kbd><span><b>setas</b> andar (↑ pula) · <b>L</b> ou <b>0</b> do teclado numérico pular · <b>K</b> ou <b>1</b> papel · <b>J</b> ou <b>2</b> lamparina · <b>I</b>, <b>3</b> ou <b>ENTER</b> ação · <b>U</b> trocar arma</span>`}
+  <kbd>Juntos</kbd><span>As lamparinas e os pontos são ${NPJ>=3?'do trio':'da dupla'}. Um pode <b>subir na cabeça do outro</b> para alcançar lugares altos, e quem cai num buraco volta para perto do parceiro. <b>ESC</b> pausa.</span></div>`;return `<div class="keys">
   <kbd>← →</kbd><span>andar e correr</span><kbd>ESPAÇO</kbd><span>pular — no ar, de novo para o pulo duplo · ↓ + ESPAÇO desce de plataformas</span>
   <kbd>X</kbd><span>arremessar páginas (ou pule na cabeça do capanga)</span><kbd>C</kbd><span>segurar a lamparina — revela pistas e itens escondidos</span>
   <kbd>E</kbd><span>examinar, conversar, abrir portas</span><kbd>Q</kbd><span>trocar de arma: papel, lápis-bumerangue, regador (segure X), dicionário-escudo e conta certa</span><kbd>↑ ↓</kbd><span>subir e descer escadas</span><kbd>ESC</kbd><span>pausa</span></div>${isTouch?'<p style="font-size:.9rem">No celular, use os botões na tela (com o aparelho deitado).</p>':''}`}
@@ -1025,7 +1028,7 @@ function levelComplete(){
     try{localStorage.setItem('caso_turma',turma)}catch(e){}send.disabled=true;registrar(fim,turma)};
 }
 const RKEY='caso_ranking_sertao';
-function nomesDupla(){return PLAYERS.map(q=>q.nome||'Detetive').join(' e ')}
+function nomesDupla(){return PLAYERS.map(q=>q.nome||'Detetive').join(PLAYERS.length>2?', ':' e ')}
 function lerRank(){try{return JSON.parse(localStorage.getItem(RKEY))||[]}catch(e){return[]}}
 function renderRank(meId){const L=lerRank();const el=document.getElementById('rkTab');if(!el)return;if(!L.length){el.innerHTML='<p style="font-size:.88rem;margin-top:6px">Ainda não há registros neste computador. Seja o primeiro!</p>';return}
   el.innerHTML='<table><tr><th>#</th><th>Detetive(s)</th><th>Turma</th><th>Pontos</th><th>Medalha</th><th>Nível</th><th>Tempo</th></tr>'+L.slice(0,10).map((x,i)=>`<tr class="${x.id===meId?'me':''}"><td>${i+1}º</td><td>${esc(x.nomes)}${x.dupla?' 👥':''}</td><td>${esc(x.turma)}</td><td><b>${x.total}</b></td><td>${esc(x.medal)}</td><td>${esc(x.dif||'Normal')}</td><td>${esc(x.tempo)}</td></tr>`).join('')+'</table>'}
@@ -1036,7 +1039,7 @@ function registrar(f,turma){const id=Date.now()+'-'+Math.random().toString(36).s
   let msg=`Registrado! Vocês estão em <b>${pos}º lugar</b> neste computador.`;
   const url=(typeof SHEETS_URL==='string'?SHEETS_URL:'').trim();
   if(url.startsWith('https://')){fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
-      atividade:'Arquivo de Mistérios · Sertão'+(COOP?' (dupla)':''),nome:nomesDupla(),turma,acertos:f.total,total:'pontos',pct:Math.round(pages/totalPages()*100),
+      atividade:'Arquivo de Mistérios · Sertão'+(COOP?(NPJ>=3?' (trio)':' (dupla)'):''),nome:nomesDupla(),turma,acertos:f.total,total:'pontos',pct:Math.round(pages/totalPages()*100),
       abertas:`${COOP?'Quedas '+PLAYERS.map(q=>(q.nome||'J')+' '+(MORTES[q.id]||0)).join(' · ')+' · ':''}Medalha ${f.medal} · nível ${f.dif} · conquistas ${achN()}/${ACH.length} · tempo ${f.tempo} · páginas ${pages}/${totalPages()} · preás ${preas} · água salva ${Math.round(agua)}% · visto pelo soldado ${caught}x · contas ${contasOK}/${contasOK+contasErr} · lamparinas perdidas ${errosFase} · linha do tempo ${timelineN}/${TIMELINE.length}`})})
     .then(()=>{}).catch(()=>{});msg+=' A pontuação também foi enviada ao professor.'}
   document.getElementById('rkMsg').innerHTML=msg}
@@ -1179,11 +1182,11 @@ function drawPlayer(){
   else if(!P.ground)f=P.vy<-150?7:8;else if(P.land>0)f=9;else if(K.lamp&&!run)f=13;else if(run)f=Math.floor(P.an)%5;else if(P.ground&&K.down)f=16;
   const al=(P.inv>0&&Math.sin(T*30)>0?.35:1)*(P.hidden&&Lv.sold&&!Lv.sold.fin?.5:1);
   if(P.cesta)drawCesta(P.x,P.y-P.h-14,.8);
-  const fem=P.gen==='f'&&IMG.detF,alt=COOP&&P.id===1&&!fem;if(fem&&f===5&&!run)f=14;
-  if(alt)ctx.filter='hue-rotate(185deg) saturate(.85)';
+  const fem=P.gen==='f'&&IMG.detF,alt=COOP&&P.id>=1&&!fem;if(fem&&f===5&&!run)f=14;
+  if(alt)ctx.filter=P.id===2?'hue-rotate(95deg) saturate(.9)':'hue-rotate(185deg) saturate(.85)';
   {const dk=fem?'detFD':'detD';if(P.climb&&IMG[dk]&&SH[dk])sheet(dk,SH[dk],Math.floor(P.an*3)%4,P.x,P.y,false,al);else sheet(fem?'detF':'det',fem?SH.detF:SH.det,f,P.x,P.y,P.face<0&&!P.climb,al)}ctx.filter='none';
-  if(COOP){const c=P.id?'#5fd0c4':'#ffcf7a';ctx.save();ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';const t=(P.nome||'J'+(P.id+1)).slice(0,12),w=ctx.measureText(t).width+12;
-    ctx.fillStyle='rgba(20,10,4,.8)';ctx.beginPath();ctx.roundRect(P.x-w/2,P.y-P.h-34,w,17,6);ctx.fill();ctx.fillStyle=c;ctx.fillText(t,P.x,P.y-P.h-21);
+  if(COOP){const c=corJog(P);ctx.save();ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';const t=(P.nome||'J'+(P.id+1)).slice(0,12),w=ctx.measureText(t).width+12;
+    ctx.fillStyle='rgba(20,10,4,.8)';ctx.beginPath();const lk=PLAYERS.filter(o=>o.id<P.id&&Math.abs(o.x-P.x)<85).length*19;ctx.roundRect(P.x-w/2,P.y-P.h-34-lk,w,17,6);ctx.fill();ctx.fillStyle=c;ctx.fillText(t,P.x,P.y-P.h-21-lk);
     ctx.beginPath();ctx.moveTo(P.x-5,P.y-P.h-17);ctx.lineTo(P.x+5,P.y-P.h-17);ctx.lineTo(P.x,P.y-P.h-11);ctx.fill();ctx.restore()}
 }
 function drawLight(){const p0=P,k0=K;for(const q of PLAYERS){P=q;K=q.K;drawLight1()}P=p0;K=k0}
@@ -1550,20 +1553,21 @@ async function start(){
   hudLamps();updHud();$('#load').remove();state='intro';
   const nm0=S.name&&S.name!=='Detetive'?S.name:'';
   const ov=showOv(`<span class="kicker">Capítulo 2 · Modo ação</span><h2>Travessia do Sertão</h2><p style="margin-top:8px">O Censor espalhou os originais de <i>Vidas Secas</i> pelo sertão. Quatro pistas estão <b>escondidas</b> entre a fazenda, a caatinga, a feira da cidade e o rio seco. Sem elas, a porteira do fim do caminho não abre.</p><p style="margin-top:6px">A cachorra <b>Baleia</b> vai com você: ela fareja o que a gente não vê e caça preás. No sol da caatinga a <b>sede</b> aumenta: procure a sombra dos juazeiros. Na feira, não deixe o <b>Soldado Amarelo</b> ver você. Recolha páginas para remontar a <b>linha do tempo do romance</b>.</p>
-    ${isTouch?'':`<h3>Quantos detetives?</h3><div class="pick" id="pkMode"><button data-v="1" class="on">🕵 1 jogador</button><button data-v="2">👥 2 jogadores (mesmo teclado)</button></div>`}
+    ${isTouch?'':`<h3>Quantos detetives?</h3><div class="pick" id="pkMode"><button data-v="1" class="on">🕵 1 jogador</button><button data-v="2">👥 2 jogadores (mesmo teclado)</button><button data-v="3">👥 3 jogadores (mesmo teclado)</button></div>`}
     <div class="pl"><h3 id="plT1">Detetive</h3><input id="nm1" maxlength="16" placeholder="Primeiro nome ou apelido" value="${esc(nm0)}"><div class="pick" id="pkG1"><button data-v="m" class="${S.gen==='f'?'':'on'}">Detetive (ele)</button><button data-v="f" class="${S.gen==='f'?'on':''}">Detetive (ela)</button></div></div>
     <div class="pl hidden" id="pl2"><h3>Jogador 2</h3><input id="nm2" maxlength="16" placeholder="Apelido do parceiro"><div class="pick" id="pkG2"><button data-v="m">Detetive (ele)</button><button data-v="f" class="on">Detetive (ela)</button></div></div>
+    <div class="pl hidden" id="pl3"><h3>Jogador 3</h3><input id="nm3" maxlength="16" placeholder="Apelido do terceiro detetive"><div class="pick" id="pkG3"><button data-v="m" class="on">Detetive (ele)</button><button data-v="f">Detetive (ela)</button></div></div>
     <details class="optbox"><summary>⚙ Opções e dificuldade (${DF().nome})</summary>${optHTML(true)}</details>
     ${isTouch?`<div id="ctl" class="mini">Botões na tela: ◀ ▶ andar, ▲ ▼ escadas, PULAR, PAPEL, LUZ e AÇÃO (acende quando há algo para fazer). Jogue com o celular deitado.</div>`:`<div id="ctl">${controlsHTML()}</div>`}
     <div class="acts stick"><a class="pbtn ghost" href="index.html#mapa">Voltar ao mapa</a><button class="pbtn" id="go">Começar ▸</button></div>`);state='intro';
   const pick=id=>{const box=ov.querySelector(id);if(!box)return()=>null;box.querySelectorAll('button').forEach(b=>b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));box.dispatchEvent(new Event('change'))});return()=>box.querySelector('.on').dataset.v};
-  const gMode=pick('#pkMode'),g1=pick('#pkG1'),g2=pick('#pkG2'),gDif=pick('#pkDif');bindOpt(ov);
-  const pm=ov.querySelector('#pkMode');if(pm)pm.addEventListener('change',()=>{COOP=gMode()==='2';ov.querySelector('#pl2').classList.toggle('hidden',!COOP);ov.querySelector('#plT1').textContent=COOP?'Jogador 1':'Detetive';ov.querySelector('#ctl').innerHTML=controlsHTML()});
+  const gMode=pick('#pkMode'),g1=pick('#pkG1'),g2=pick('#pkG2'),g3=pick('#pkG3'),gDif=pick('#pkDif');bindOpt(ov);
+  const pm=ov.querySelector('#pkMode');if(pm)pm.addEventListener('change',()=>{NPJ=+gMode()||1;COOP=NPJ>=2;ov.querySelector('#pl2').classList.toggle('hidden',!COOP);ov.querySelector('#pl3').classList.toggle('hidden',NPJ<3);ov.querySelector('#plT1').textContent=COOP?'Jogador 1':'Detetive';ov.querySelector('#ctl').innerHTML=controlsHTML()});
   ov.querySelector('#go').onclick=async()=>{
     OPT.dif=gDif()||'normal';saveOpt();const n1=ov.querySelector('#nm1').value.trim()||'Detetive';P.nome=n1;P.gen=g1()||'m';S.name=n1;S.gen=P.gen;
     if(isTouch){const TM={80:'Toque ◀ ▶ para andar e PULAR para pular (toque de novo no ar para o pulo duplo).',300:'PAPEL arremessa páginas datilografadas. Também dá para pular na cabeça dos capangas!',520:'Segure LUZ para acender a lamparina: ela revela o que está escondido.'};W.main.triggers.forEach(t=>{if(TM[t.x])t.msg=TM[t.x]})}
-    if(COOP){const p2=mkP({id:1,x:46,nome:ov.querySelector('#nm2').value.trim()||'Parceiro',gen:g2()||'f'});PLAYERS.push(p2);$('#hDupla').textContent='👥 '+nomesDupla();$('#hDupla').classList.remove('hidden');
-      const TT={80:'Jogador 1: A/D anda, W ou ESPAÇO pula · Jogador 2: setas, ↑ pula. Um pode subir na cabeça do outro!',300:'Papel: F (jogador 1) ou K (jogador 2). Também dá para pular na cabeça dos capangas!',520:'Lamparina: segure G (jogador 1) ou J (jogador 2) — ela revela o que está escondido.'};W.main.triggers.forEach(t=>{if(TT[t.x])t.msg=TT[t.x]})}
+    if(COOP){const p2=mkP({id:1,x:46,nome:ov.querySelector('#nm2').value.trim()||'Parceiro',gen:g2()||'f'});PLAYERS.push(p2);if(NPJ>=3)PLAYERS.push(mkP({id:2,x:12,nome:ov.querySelector('#nm3').value.trim()||'Terceiro',gen:g3()||'m'}));$('#hDupla').textContent='👥 '+nomesDupla();$('#hDupla').classList.remove('hidden');
+      const TT={80:'Jogador 1: A/D anda, W ou ESPAÇO pula · Jogador 2: setas, ↑ pula. Um pode subir na cabeça do outro!',300:'Papel: F (jogador 1) ou K (jogador 2). Também dá para pular na cabeça dos capangas!',520:'Lamparina: segure G (jogador 1) ou J (jogador 2) — ela revela o que está escondido.'};if(NPJ>=3){TT[80]='Jogador 1: A/D anda, W pula · Jogador 2: setas · Jogador 3: J/L anda, I ou H pula. Vocês podem subir na cabeça uns dos outros!';TT[300]='Papel: F (jogador 1), 1 do teclado numérico ou vírgula (2), Y (3).';TT[520]='Lamparina: segure G (1), 2 do numérico ou M (2), U (3).'}W.main.triggers.forEach(t=>{if(TT[t.x])t.msg=TT[t.x]})}
     store.set(S);ov.remove();ac();state='play';
     await trechoOv('mudanca',{kicker:'Vidas Secas · 1938 · capítulo “Mudança”',pre:'Sertão nordestino. Uma família de retirantes atravessa a caatinga fugindo da seca: Fabiano, sinhá Vitória, os dois meninos e a cachorra Baleia. É assim que o romance começa:'});
     await say([{q:'telegrama',t:'SERTÃO. O CENSOR ESPALHOU OS ORIGINAIS DE VIDAS SECAS. PROCURE O VAQUEIRO FABIANO NA FAZENDA. QUATRO PISTAS. ANSELMO'},{q:'detetive',t:'Sol de rachar, chão de pedra… e uma cachorra magra me olhando. Você deve ser a Baleia.'}]);bark();state='play';toast(COOP?'Trabalhem juntos: as lamparinas e os pontos são da dupla.':isTouch?'Toque ◀ ▶ para andar e PULAR para pular. O botão de AÇÃO acende quando há algo para fazer.':'Use ← → para andar e ESPAÇO para pular. Fale com Fabiano, logo ali.')}
