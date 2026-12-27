@@ -165,6 +165,9 @@ body.touch #tLa{right:calc(max(2.5%,env(safe-area-inset-right)) + var(--S)*1.15 
 body.touch #tA{right:max(2.5%,env(safe-area-inset-right));bottom:calc(6% + var(--S)*1.15 + 12px);width:calc(var(--S)*.9);height:calc(var(--S)*.9);text-align:center;line-height:1.05}
 body.touch #tA.hint{background:rgba(244,168,60,.55);border-color:#ffd38a;animation:pulse 1.1s infinite}
 body.touch #tA small{font-size:.62rem;padding:0 4px}
+#tDg{right:25.5%;bottom:4%;width:9.5%;aspect-ratio:1}
+.tb.cd{opacity:.4}
+body.touch #tDg{right:calc(max(2.5%,env(safe-area-inset-right)) + var(--S)*1.95 + 24px);bottom:6%;width:calc(var(--S)*.8);height:calc(var(--S)*.8)}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,200,120,.25)}}
 body.touch #hud{gap:5px;padding:5px max(8px,env(safe-area-inset-left)) 5px max(8px,env(safe-area-inset-right))}
 body.touch .hs{padding:2px 6px;font-size:clamp(.62rem,2.4vmin,.85rem)}
@@ -208,6 +211,7 @@ body.touch .lbl{display:none}
     <div class="tb" id="tD" data-k="down">▼</div>
     <div class="tb" id="tJ" data-k="jump">PULAR</div>
     <div class="tb" id="tT" data-k="throw">PAPEL</div>
+    <div class="tb" id="tDg" data-k="dodge">ROLAR</div>
     <div class="tb" id="tA" data-k="act">AÇÃO</div>
     <div class="tb" id="tLa" data-k="lamp">LUZ</div>
   </div>
@@ -221,6 +225,9 @@ body.touch .lbl{display:none}
    Fase de plataforma: pistas escondidas, inimigos, chefe com enigmas.
    ===================================================================== */
 const CH=CAPITULOS[0], CHI=0;
+const TESTE=/[?&]teste=1(&|$)/.test(location.search);
+if(TESTE){const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='caso_opcoes')return _si.call(this,k,v)};
+  const _ft=window.fetch;window.fetch=function(u,o){if(o&&String(o.method||'').toUpperCase()==='POST')return Promise.resolve(new Response('',{status:200}));return _ft.apply(this,arguments)}}
 const VW=960, VH=540, G=470;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -234,7 +241,7 @@ const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){ret
 const SRC={poste:'q1/poste-checkpoint-xilo',detF:'q1/detetive-f',detD:'q1/xilo-detetive-D',detFD:'q1/xilo-detetive-f-D',menino:'q1/npc-menino',ceu:'q1/ceu',inacia:'q1/npc-inacia',chico:'q1/npc-chico',cordulina:'q1/npc-cordulina',mocinha:'q1/npc-mocinha',vicente:'q1/npc-vicente',cabra:'q1/npc-cabra',oratorio:'q1/oratorio',velaOff:'q1/vela-off',velaOn:'q1/vela-on',campoBg:'q1/alagadico',interior:'q1/vagao-interior',casa:'q1/casa-interior',porta:'q1/porta-aberta',malaF:'q1/mala-trancada',malaAb:'q1/mala-aberta-pista',chave:'q1/chave',chaveB:'q1/chave-brilho',estacao:'q1/estacao',torre:'q1/caixa-dagua',banco:'q1/banco',loco:'q1/locomotiva',vag1:'q1/vagao1',vag2:'q1/vagao2',
   plat:'q1/k-plataforma',pedra:'q1/k-pedra',caixote:'q1/k-caixote',barril:'q1/k-barril',mala:'q1/k-mala',malaA:'q1/k-mala-aberta',trouxa:'q1/k-trouxa',chao:'q1/k-chao',viga:'q1/k-viga',telhado:'q1/k-telhado',
   pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'q1/i-lampada',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',vapor:'q1/i-vapor',fComida:'q1/xilo-farinha-rapadura',fAgua:'q1/xilo-agua',fCesta:'q1/xilo-cestas',escada:'q1/xilo-escada',porteira:'q1/xilo-porteira',trilho:'q1/xilo-trilho-v2',brilho:'q1/i-brilho',
-  det:'q1/detetive',cap:'q1/capanga',boss:'q1/chefe',con:'q1/conceicao',diario:'i-diario',lampOn:'i-lamp-on'};
+  det:'q1/detetive',trole:'q1/xilo-trole-detetive',troleF:'q1/xilo-trole-detetive-f',malaD:'q1/xilo-mala-disfarce',trobs:'q1/xilo-trilho-obstaculos',cap:'q1/capanga',boss:'q1/chefe',con:'q1/conceicao',diario:'i-diario',lampOn:'i-lamp-on'};
 const IMG={};
 let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.textContent='Carregando a estação de Quixadá… '+Math.round(ldN/Object.keys(SRC).length*100)+'%'}
 function loadAll(){return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'})))}
@@ -251,7 +258,7 @@ function optHTML(atStart){const rg=(k,t)=>`<label>${t} <input type="range" min="
   ${atStart?`<div><b style="font-size:.92rem">Dificuldade</b><div class="pick" id="pkDif">${Object.entries(DIF).map(([k,v])=>`<button data-v="${k}" class="${OPT.dif===k?'on':''}">${v.nome}</button>`).join('')}</div><p class="mini">Fácil: a família resiste mais e os capangas são lentos (pontos ×0,8). Difícil: tudo mais rápido e menos tempo no Alagadiço (pontos ×1,3).</p></div>`:`<p class="mini">Dificuldade: <b>${DF().nome}</b> (escolhida no início da fase).</p>`}</div>`}
 function bindOpt(root){root.querySelectorAll('[data-o]').forEach(el=>{el.oninput=el.onchange=()=>{OPT[el.dataset.o]=el.type==='checkbox'?el.checked:+el.value;saveOpt();if(el.dataset.o==='sfx')SFX.page()}})}
 /* ---------------- conquistas ---------------- */
-const ACH=[['pedro','Ninguém fica para trás','Encontrou Pedro com a lamparina'],['josias','Mais rápido que a fome','Alcançou Josias antes da mandioca brava'],['velas','Fé de São José','Acendeu as três velas'],['pistas','Olho de detetive','Achou as cinco pistas'],['familia','Retirada protegida','Levou a família ao trem com 70% de força ou mais'],['cestas','Mãos de Conceição','Entregou todas as cestas no Alagadiço'],['jornal','Leitor de 1915','Leu o jornal no Campo do Alagadiço'],['paginas','Nenhuma página perdida','Recolheu todas as páginas'],['linha','Cronista do sertão','Completou a linha do tempo do romance'],['intocavel','Lamparina acesa','Terminou a fase sem perder lamparina'],['rapido','Expresso Quixadá','Terminou a fase em menos de 8 minutos'],['dupla','Dupla de detetives','Terminou a fase em dupla'],['dificil','Sertão bravo','Terminou a fase no Difícil']];
+const ACH=[['pedro','Ninguém fica para trás','Encontrou Pedro com a lamparina'],['josias','Mais rápido que a fome','Alcançou Josias antes da mandioca brava'],['velas','Fé de São José','Acendeu as três velas'],['pistas','Olho de detetive','Achou as cinco pistas'],['familia','Retirada protegida','Levou a família ao trem com 70% de força ou mais'],['cestas','Mãos de Conceição','Entregou todas as cestas no Alagadiço'],['jornal','Leitor de 1915','Leu o jornal no Campo do Alagadiço'],['paginas','Nenhuma página perdida','Recolheu todas as páginas'],['linha','Cronista do sertão','Completou a linha do tempo do romance'],['intocavel','Lamparina acesa','Terminou a fase sem perder lamparina'],['rapido','Expresso Quixadá','Terminou a fase em menos de 8 minutos'],['dupla','Dupla de detetives','Terminou a fase em dupla'],['dificil','Sertão bravo','Terminou a fase no Difícil'],['esquiva','Pé de vento','Esquivou no último instante e ativou a câmera lenta'],['mala','Mala esperta','Convenceu um vigia com a mala-disfarce'],['trole','Trole desgovernado','Chegou ao fim da linha no trole']];
 let ACHS={};try{ACHS=JSON.parse(localStorage.getItem('caso_conquistas_q1'))||{}}catch(e){}
 function ach(id){if(ACHS[id])return;const a=ACH.find(x=>x[0]===id);if(!a)return;ACHS[id]=new Date().toISOString().slice(0,10);try{localStorage.setItem('caso_conquistas_q1',JSON.stringify(ACHS))}catch(e){}
   const n=document.querySelectorAll('.achpop').length,el=document.createElement('div');el.className='achpop';el.style.top=(70+n*82)+'px';el.innerHTML=`<b>🏅 Conquista!</b><span>${esc(a[1])}</span><small>${esc(a[2])}</small>`;document.body.appendChild(el);
@@ -333,19 +340,16 @@ function ambTick(dt){if(!AMB)return;const now=AC.currentTime,set=(g,v)=>g.gain.s
   if(scene==='main'&&state==='play'&&P&&P.x>2400&&P.x<4800){AMB.wh-=dt;if(AMB.wh<=0){AMB.wh=25+Math.random()*15;if(!muted)whistle()}}}
 
 /* ---------------- entrada ---------------- */
-const mkK=()=>({left:0,right:0,up:0,down:0,jump:0,throw:0,act:0,lamp:0});
-let K=mkK(),PR={},COOP=false,PLAYERS=[],NPJ=1;
-const KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyX:'throw',KeyJ:'throw',KeyE:'act',Enter:'act',KeyC:'lamp',KeyL:'lamp',ShiftLeft:'lamp'};
+const mkK=()=>({left:0,right:0,up:0,down:0,jump:0,throw:0,act:0,lamp:0,dodge:0});
+let K=mkK(),PR={},COOP=false,PLAYERS=[];
+const KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyZ:'jump',KeyK:'jump',KeyX:'throw',KeyJ:'throw',KeyE:'act',Enter:'act',KeyC:'lamp',KeyL:'lamp',ShiftLeft:'lamp',KeyQ:'dodge'};
 /* modo dupla (mesmo teclado): jogador 1 à esquerda, jogador 2 à direita */
-const KM1={KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',Space:'jump',KeyF:'throw',KeyG:'lamp',KeyE:'act'};
-const KM2={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Numpad0:'jump',KeyL:'jump',Numpad1:'throw',KeyK:'throw',Numpad2:'lamp',KeyJ:'lamp',Numpad3:'act',KeyI:'act',Enter:'act',NumpadEnter:'act'};
-/* trio (mesmo teclado): 1 = WASD, 2 = setas + teclado numérico/pontuação, 3 = I J K L */
-const KM2T={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Numpad0:'jump',Period:'jump',Numpad1:'throw',Comma:'throw',Numpad2:'lamp',KeyM:'lamp',Numpad3:'act',Slash:'act',Enter:'act',NumpadEnter:'act',Numpad4:'arma',KeyN:'arma'};
-const KM3={KeyI:'up',KeyJ:'left',KeyL:'right',KeyK:'down',KeyH:'jump',KeyY:'throw',KeyU:'lamp',KeyO:'act',KeyP:'arma'};
-function route(code){if(!COOP)return KM[code]?[PLAYERS[0],KM[code]]:null;if(KM1[code])return[PLAYERS[0],KM1[code]];if(NPJ>=3){if(KM2T[code]&&PLAYERS[1])return[PLAYERS[1],KM2T[code]];if(KM3[code]&&PLAYERS[2])return[PLAYERS[2],KM3[code]];return null}if(KM2[code]&&PLAYERS[1])return[PLAYERS[1],KM2[code]];return null}
+const KM1={KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',Space:'jump',KeyF:'throw',KeyG:'lamp',KeyE:'act',KeyQ:'dodge'};
+const KM2={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Numpad0:'jump',KeyL:'jump',Numpad1:'throw',KeyK:'throw',Numpad2:'lamp',KeyJ:'lamp',Numpad3:'act',KeyI:'act',Enter:'act',NumpadEnter:'act',Numpad5:'dodge',KeyO:'dodge'};
+function route(code){if(!COOP)return KM[code]?[PLAYERS[0],KM[code]]:null;if(KM1[code])return[PLAYERS[0],KM1[code]];if(KM2[code]&&PLAYERS[1])return[PLAYERS[1],KM2[code]];return null}
 function clearInput(){for(const pl of PLAYERS){for(const k in pl.K)pl.K[k]=0;for(const k in pl.PR)pl.PR[k]=0}}
 addEventListener('keydown',e=>{if(document.querySelector('.ov input:focus'))return;if(e.code==='Escape'||(e.code==='KeyP'&&!COOP)){togglePause();return}if(e.code==='KeyV'&&state==='play'){callFam();return}const rt=route(e.code);
-  if(rt){const [pl,k]=rt;if(!pl.K[k])pl.PR[k]=1;pl.K[k]=1;if(state==='play')e.preventDefault()}ac()});
+  if(rt){const [pl,k]=rt;if(!pl.K[k])pl.PR[k]=1;pl.K[k]=1;if(state==='play'||state==='trole')e.preventDefault()}ac()});
 addEventListener('keyup',e=>{const rt=route(e.code);if(rt)rt[0].K[rt[1]]=0});
 const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
 if(isTouch){$('#touch').classList.remove('hidden');document.body.classList.add('touch');
@@ -363,7 +367,7 @@ function resize(){const r=$('#game').getBoundingClientRect();DPR=Math.min(isTouc
 addEventListener('resize',resize);
 
 /* ---------------- estado global ---------------- */
-let S=store.get();if(!S)S={name:'Detetive',ch:0,done:[],letters:[],items:[],notes:[],score:0,lamps:5,lupas:3,found:{},talked:{},err:{},stats:{acertos:0,erros:0},finished:false};
+let S=TESTE?null:store.get();if(!S)S={name:'Detetive',ch:0,done:[],letters:[],items:[],notes:[],score:0,lamps:5,lupas:3,found:{},talked:{},err:{},stats:{acertos:0,erros:0},finished:false};
 const MAXL=5;
 let _lseca=0,state='load',scene='main',T=0,score=0,lamps=Math.max(3,Math.min(MAXL,S.lamps||5)),pages=0,clues=[false,false,false,false,false],keys={vagao:false,casa:false},candles=0,cabraSeen=false,comida=[],FAM=null,mission=null,hasPass=false,delivered=false,timelineN=0,raining=false,talked=false,gateOpen=false,checkpoint={x:80,y:G,scene:'main'},combo=0,comboT=0,shake=0,camX=0,camY=0,elapsed=0,bossActive=false,bossDone=false,errosFase=0;
 
@@ -420,11 +424,12 @@ function buildMain(){
   L.inter.push({x:5600,y:G-120,w:60,h:120,label:'Examinar o portão',use:tryGate,cond:()=>!gateOpen});
   L.inter.push({x:L.pile.x-30,y:L.pile.y-60,w:60,h:60,label:'Examinar a pilha de malas',use:()=>foundClue(1),cond:()=>L.thrower.dead&&!clues[1]});
   // --- inimigos ---
-  [[340,470],[860,1100,G-36],[1420,1580],[2760,2950],[3060,3220],[3650,3880,vy+28*vs],[4330,4700],[4580,4760],[5240,5380]].forEach(e=>L.enemies.push(mkCap(e[0],e[1],e[2]||G)));
+  [[340,470],[860,1100,G-36],[1420,1580],[3060,3220],[3650,3880,vy+28*vs]].forEach(e=>L.enemies.push(mkCap(e[0],e[1],e[2]||G)));
+  L.guards=[mkGuard(2770,2950,0,2700,3250),mkGuard(5300,5440,1,5200,5650),mkGuard(5440,5590,2,5200,5650)];
   // --- páginas ---
   [[200,420],[300,400],[650,G-80],[720,250],[790,180],[900,250],[1000,230],[1270,140],[1310,140],[1660,G-40],[1900,330],[2100,330],[2300,215],[1900,215],[2200,100],[2400,100],[2800,G-60],[3035,G-200],[3450,320],[3520,290],[3750,300],[4050,300],[4500,G-60],[4840,G-60],[5055,G-110],[5120,G-180],[5300,G-60]].forEach(p=>L.pages.push({x:p[0],y:p[1],t:Math.random()*6}));
   // --- pontos de controle e dicas ---
-  [[80,'Use ← → para andar e ESPAÇO para pular (aperte de novo no ar para o pulo duplo).'],[300,'X arremessa páginas datilografadas. Também dá para pular na cabeça dos capangas!'],[520,'Segure C para acender a lamparina: ela revela o que está escondido.'],[1540,'Ponto de controle.'],[1660,'Use ↑ e ↓ nas escadas. Cuidado com as malas!'],[3240,'Ponto de controle.'],[4600,'Ponto de controle. O chão rachado desmorona!'],[5320,'Ponto de controle.']].forEach(([x,msg])=>L.triggers.push({x,msg,cp:/controle/.test(msg)||x===80}));
+  [[80,'Use ← → para andar e ESPAÇO para pular (aperte de novo no ar para o pulo duplo).'],[300,'X arremessa páginas datilografadas. Também dá para pular na cabeça dos capangas!'],[420,'Q (ou o botão ROLAR) faz uma esquiva de 0,3 s: você fica invulnerável. Esquivar no último instante ativa a câmera lenta e +50 pontos.'],[520,'Segure C para acender a lamparina: ela revela o que está escondido.'],[1540,'Ponto de controle.'],[1660,'Use ↑ e ↓ nas escadas. Cuidado com as malas!'],[3240,'Ponto de controle.'],[4600,'Ponto de controle. O chão rachado desmorona!'],[5320,'Ponto de controle.']].forEach(([x,msg])=>L.triggers.push({x,msg,cp:/controle/.test(msg)||x===80}));
   // personagens de O Quinze (falas parafraseadas, sem pausar o jogo)
   L.npcs=[
     {k:'mocinha',x:3060,y:G,lines:FALAS.mocinha,nome:'Mocinha'},
@@ -483,7 +488,7 @@ function buildWagon(){
 function mkCap(x1,x2,y){return{x:(x1+x2)/2,y,x1,x2,dir:-1,hp:2,st:'walk',t:0,cd:0,an:Math.random()*4,w:34,h:92}}
 
 /* ================== JOGADOR ================== */
-function mkP(o){return Object.assign({x:80,y:G,vx:0,vy:0,w:28,h:84,face:1,ground:false,jumps:0,coy:0,buf:0,inv:0,hurt:0,throwT:0,land:0,climb:null,drop:0,an:0,onSeg:null,K:mkK(),PR:{},near:null,id:0,nome:'Detetive',gen:'m'},o)}
+function mkP(o){return Object.assign({x:80,y:G,vx:0,vy:0,w:28,h:84,face:1,ground:false,jumps:0,coy:0,buf:0,inv:0,hurt:0,dgT:0,dgCd:0,dgOk:false,mala:false,mlOut:0,trT:0,throwT:0,land:0,climb:null,drop:0,an:0,onSeg:null,K:mkK(),PR:{},near:null,id:0,nome:'Detetive',gen:'m'},o)}
 let P=mkP({id:0});PLAYERS=[P];K=P.K;PR=P.PR;
 function use(pl){P=pl;K=pl.K;PR=pl.PR;near=pl.near}
 function nearestP(x,y){let b=PLAYERS[0],bd=1e9;for(const q of PLAYERS){const d=Math.abs(q.x-x)+Math.abs(q.y-y)*.5;if(d<bd){bd=d;b=q}}return b}
@@ -505,12 +510,15 @@ function updatePlayer(dt){
     if(pressed('jump')){P.climb=null;P.vy=-560;P.vx=ax*200;SFX.jump()}
     if(ax&&P.climb&&Math.abs(dy)<1){P.climb=null}
     return}
-  const acc=P.ground?2200:1500,max=270;
+  const wasM=P.mala;P.mala=!!(K.down&&P.ground&&!P.onSeg&&inMalaZone(P)&&!(P.dgT>0));if(wasM&&!P.mala)P.mlOut=.3;
+  const acc=P.ground?2200:1500,max=P.dgT>0?560:P.mala?85:270;
   if(ax){P.vx+=ax*acc*dt;P.face=ax}else{const f=P.ground?1800:500;P.vx=Math.abs(P.vx)<f*dt?0:P.vx-Math.sign(P.vx)*f*dt}
+  if(pressed('dodge')&&P.dgCd<=0&&P.ground&&!P.mala&&!(P.dgT>0)){P.dgT=.3;P.dgCd=.75;P.dgOk=false;if(ax)P.face=ax;SFX.throw();puff(P.x,P.y,.6)}
+  if(P.dgT>0){P.vx=P.face*540;if(Math.random()<.45)puff(P.x,P.y,.3)}
   P.vx=clamp(P.vx,-max,max);
   P.coy=P.ground?.09:P.coy-dt;
   if(PR.up&&!lad&&!near){PR.up=0;PR.jump=1}
-  if(pressed('jump'))P.buf=.12;else P.buf-=dt;
+  if(P.mala){P.buf=0;PR.jump=0}else if(pressed('jump'))P.buf=.12;else P.buf-=dt;
   if(P.buf>0){
     if(K.down&&P.ground&&P.onSeg){P.drop=.25;P.ground=false;P.buf=0}
     else if(P.coy>0){P.vy=-760;P.coy=0;P.buf=0;P.jumps=1;P.ground=false;SFX.jump();puff(P.x,P.y,.5)}
@@ -533,13 +541,14 @@ function updatePlayer(dt){
   if(P.ground){P.jumps=0;if(!wasG&&prevY<P.y-0||(!wasG)){P.land=.12;puff(P.x,P.y,.35)}}
   // animação
   P.an+=dt*(Math.abs(P.vx)>20?Math.abs(P.vx)/22:0);
-  if(P.inv>0)P.inv-=dt;if(P.hurt>0)P.hurt-=dt;if(P.throwT>0)P.throwT-=dt;if(P.land>0)P.land-=dt;
+  if(P.inv>0)P.inv-=dt;if(P.hurt>0)P.hurt-=dt;if(P.throwT>0)P.throwT-=dt;if(P.land>0)P.land-=dt;if(P.dgT>0)P.dgT-=dt;if(P.dgCd>0)P.dgCd-=dt;if(P.mlOut>0)P.mlOut-=dt;
   // arremesso
-  if(pressed('throw')&&P.throwT<=0&&projs.length<3){P.throwT=.28;SFX.throw();projs.push({x:P.x+P.face*24,y:P.y-58,vx:P.face*620+P.vx*.3,life:.7,rot:0,dir:P.face})}
+  if(pressed('throw')&&P.throwT<=0&&projs.length<3&&!P.mala){P.throwT=.28;SFX.throw();projs.push({x:P.x+P.face*24,y:P.y-58,vx:P.face*620+P.vx*.3,life:.7,rot:0,dir:P.face})}
   // queda em buraco
   if(P.y>VH+160)damage(true);
 }
 function damage(fall){
+  if(!fall&&P.dgT>0){dodgePerfect();return}
   if(!fall&&P.inv>0)return;
   lamps--;errosFase++;score=Math.max(0,score-50);combo=0;P.inv=DF().inv;P.hurt=.4;SFX.hurt();shake=.35;hudLamps(true);
   if(P.cesta){P.cesta=false;toast('A Brigada confiscou a cesta! Volte até Conceição e pegue outra.')}
@@ -552,7 +561,7 @@ function respawn(){const sw=checkpoint.scene!==scene;if(sw)switchScene(checkpoin
 const MORTES=[0,0];let avisos=[];
 function corJog(q){return ['#ffcf7a','#5fd0c4','#f08fc4'][q.id]||'#ffffff'}
 function avisoJog(q,txt){if(!COOP)return;const n=performance.now();if(avisos.some(a=>a.q===q&&a.txt===txt&&n-a.t0<1200))return;avisos.push({q,txt,t0:n})}
-function hudDupla(){if(!COOP)return;const e=document.getElementById('hDupla');if(e)e.textContent='👥 '+PLAYERS.map(q=>(q.nome||'Detetive')+(MORTES[q.id]?' ☠'+MORTES[q.id]:'')).join(PLAYERS.length>2?', ':' e ')}
+function hudDupla(){if(!COOP)return;const e=document.getElementById('hDupla');if(e)e.textContent='👥 '+PLAYERS.map(q=>(q.nome||'Detetive')+(MORTES[q.id]?' ☠'+MORTES[q.id]:'')).join(' e ')}
 function bannerMorte(txt,cor){let b=document.getElementById('morto');if(!b){b=document.createElement('div');b.id='morto';b.style.cssText='position:fixed;top:16%;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;font:bold clamp(.95rem,2.6vw,1.5rem) "Special Elite",monospace;background:rgba(20,10,4,.9);border:2px solid #ffcf7a;border-radius:10px;padding:8px 18px;color:#fff;opacity:0;transition:opacity .25s;text-align:center;max-width:92vw';document.body.appendChild(b)}
   b.textContent=txt;b.style.borderColor=cor;b.style.color=cor;b.style.opacity=1;clearTimeout(b._t);b._t=setTimeout(()=>{b.style.opacity=0},2600)}
 function morreu(q){if(!COOP)return;MORTES[q.id]=(MORTES[q.id]||0)+1;const n=MORTES[q.id];
@@ -584,7 +593,7 @@ function updEnemies(dt){
     if(e.st==='dead'){e.t+=dt;continue}
     if(e.st==='stun'){e.t-=dt;if(e.t<=0)e.st='walk';continue}
     if(e.st==='atk'){e.t+=dt;if(e.tgt==='fam'&&!e.fhit&&e.t>.28&&famOn()&&Math.abs(FAM.x-(e.x+e.dir*35))<60){e.fhit=true;famHit(15,'Um capanga atacou a família!')}if(e.t>.6){e.st='walk';e.cd=1.1}continue}
-    e.cd-=dt;e.x+=e.dir*62*DF().spd*dt;if(e.x<e.x1){e.x=e.x1;e.dir=1}if(e.x>e.x2){e.x=e.x2;e.dir=-1}
+    e.cd-=dt;if(e.chase){const tp0=nearestP(e.x,e.y);e.dir=tp0.x<e.x?-1:1}e.x+=e.dir*62*(e.sp||1)*DF().spd*dt;if(e.x<e.x1){e.x=e.x1;e.dir=1}if(e.x>e.x2){e.x=e.x2;e.dir=-1}
     const tp=nearestP(e.x,e.y),dx=tp.x-e.x;if(e.cd<=0&&Math.abs(dx)<105&&Math.abs(tp.y-e.y)<40&&Math.sign(dx)===e.dir){e.st='atk';e.t=0;e.tgt='p';e.fhit=false}
     else if(e.cd<=0&&famOn()&&Math.abs(FAM.y-e.y)<40){const fx=FAM.x-e.x;if(Math.abs(fx)<95&&Math.sign(fx)===e.dir){e.st='atk';e.t=0;e.tgt='fam';e.fhit=false}}
   }
@@ -659,7 +668,7 @@ function updCrumble(dt){for(const c of Lv.crumble){if(c.st===1){c.t-=dt;if(c.t<=
 /* ---------------- interação ---------------- */
 let near=null;
 function updInter(){near=null;
-  for(const c of (Lv.candles||[])){if(!c.lit&&Math.abs(P.x-c.x)<40&&Math.abs(P.y-c.y)<70){const lk=isTouch?'LUZ':COOP?(NPJ>=3?['G','M','U'][P.id]:P.id?'J':'G'):'C';near={label:'Vela apagada · segure '+lk,use:()=>toast('Segure '+lk+' perto da vela para acendê-la com a lamparina.'),x:c.x-20,y:c.y-40,w:40,h:30}}}
+  for(const c of (Lv.candles||[])){if(!c.lit&&Math.abs(P.x-c.x)<40&&Math.abs(P.y-c.y)<70){const lk=isTouch?'LUZ':COOP?(P.id?'J':'G'):'C';near={label:'Vela apagada · segure '+lk,use:()=>toast('Segure '+lk+' perto da vela para acendê-la com a lamparina.'),x:c.x-20,y:c.y-40,w:40,h:30}}}
   for(const it of Lv.inter){if(it.cond&&!it.cond())continue;if(boxHit(pbox(),it)){near=it;break}}
   if(!near&&famOn()&&comida.length&&Math.abs(P.x-FAM.x)<80&&Math.abs(P.y-FAM.y)<60)near={label:'Dar comida à família ('+comida.length+')',use:feedFamily,x:FAM.x-40,y:FAM.y-130,w:80,h:20};
   for(const h of Lv.hidden){if(h.kind==='clue'&&h.ready&&!clues[h.j]){near={label:'Ler o recado escondido',use:()=>foundClue(h.j),x:h.x-20,y:h.y-20,w:40,h:20}}}
@@ -984,11 +993,11 @@ function togglePause(){if(state==='play'){state='pause';const ov=showOv(`<span c
   ov.querySelector('[data-close]').onclick=()=>{ov.remove();state='play'}}}
 function controlsHTML(){if(COOP)return `<div class="keys">
   <kbd>Jogador 1</kbd><span><b>W A S D</b> andar (W pula) · <b>ESPAÇO</b> pular · <b>F</b> papel · <b>G</b> lamparina · <b>E</b> ação</span>
-  ${NPJ>=3?'<kbd>Jogador 2</kbd><span><b>setas</b> andar (↑ pula) · <b>.</b> ou <b>0</b> do numérico pular · <b>,</b> ou <b>1</b> papel · <b>M</b> ou <b>2</b> lamparina · <b>/</b>, <b>3</b> ou <b>ENTER</b> ação · <b>N</b> ou <b>4</b> trocar arma</span><kbd>Jogador 3</kbd><span><b>I J K L</b> andar (I pula) · <b>H</b> pular · <b>Y</b> papel · <b>U</b> lamparina · <b>O</b> ação · <b>P</b> trocar arma</span>':`<kbd>Jogador 2</kbd><span><b>setas</b> andar (↑ pula) · <b>L</b> ou <b>0</b> do teclado numérico pular · <b>K</b> ou <b>1</b> papel · <b>J</b> ou <b>2</b> lamparina · <b>I</b>, <b>3</b> ou <b>ENTER</b> ação</span>`}
-  <kbd>Juntos</kbd><span>As lamparinas e os pontos são ${NPJ>=3?'do trio':'da dupla'}. Um pode <b>subir na cabeça do outro</b> para alcançar lugares altos, e quem cai num buraco volta para perto do parceiro. <b>ESC</b> pausa.</span></div>`;return `<div class="keys">
+  <kbd>Jogador 2</kbd><span><b>setas</b> andar (↑ pula) · <b>L</b> ou <b>0</b> do teclado numérico pular · <b>K</b> ou <b>1</b> papel · <b>J</b> ou <b>2</b> lamparina · <b>I</b>, <b>3</b> ou <b>ENTER</b> ação</span>
+  <kbd>Esquiva</kbd><span>J1 <b>Q</b> · J2 <b>5</b> do numérico (ou <b>O</b>) · segure ↓ perto de vigias para virar mala</span><kbd>Juntos</kbd><span>As lamparinas e os pontos são da dupla. Um pode <b>subir na cabeça do outro</b> para alcançar lugares altos, e quem cai num buraco volta para perto do parceiro. <b>ESC</b> pausa.</span></div>`;return `<div class="keys">
   <kbd>← →</kbd><span>andar e correr</span><kbd>ESPAÇO</kbd><span>pular — no ar, de novo para o pulo duplo · ↓ + ESPAÇO desce de plataformas</span>
   <kbd>X</kbd><span>arremessar páginas (ou pule na cabeça do capanga)</span><kbd>C</kbd><span>segurar a lamparina — revela pistas e itens escondidos</span>
-  <kbd>E</kbd><span>examinar, conversar, abrir portas</span><kbd>↑ ↓</kbd><span>subir e descer escadas</span><kbd>ESC</kbd><span>pausa</span></div>${isTouch?'<p style="font-size:.9rem">No celular, use os botões na tela (com o aparelho deitado).</p>':''}`}
+  <kbd>Q</kbd><span>esquiva rápida (0,3 s invulnerável; no último instante, câmera lenta) · segure ↓ perto de vigias para virar mala</span><kbd>E</kbd><span>examinar, conversar, abrir portas</span><kbd>↑ ↓</kbd><span>subir e descer escadas</span><kbd>ESC</kbd><span>pausa</span></div>${isTouch?'<p style="font-size:.9rem">No celular, use os botões na tela (com o aparelho deitado).</p>':''}`}
 function gameOver(){if(state==='over')return;state='over';const ov=showOv(`<div class="center"><span class="kicker">As lamparinas se apagaram</span><h2>No escuro, a pista se perde</h2>
   <p style="margin-top:8px">Reacenda três lamparinas e volte ao último ponto de controle (−100 pontos), ou recomece a fase.</p>
   <div class="acts stick" style="justify-content:center"><button class="pbtn" id="rt">Reacender e continuar</button><button class="pbtn ghost" id="rr">Recomeçar a fase</button><a class="pbtn ghost" href="index.html#mapa">Mapa</a></div></div>`);state='over';
@@ -1008,7 +1017,7 @@ function levelComplete(){
     <p style="margin-top:6px"><i>${esc(CH.obra)}</i> — ${esc(CH.autor)} (${CH.ano})</p><div class="bigletter">${CH.letra}</div>
     <p>Primeira letra da senha do cofre.</p><p class="medal" style="margin-top:8px">Medalha de ${medal}</p></div>
     <div class="stats"><div><b>${score}</b><span>pontos</span></div><div><b>+${tb}</b><span>bônus de tempo (${m}:${s})</span></div><div><b>+${lb}</b><span>lamparinas</span></div><div><b>×${String(DF().mult).replace('.',',')}</b><span>${DF().nome}</span></div><div><b>${total}</b><span>total</span></div></div>
-    <p class="center" style="font-size:.92rem">Páginas recolhidas: ${pages}/${totalPages()} · Velas de São José: ${candles}/3 · Família: ${FAM&&FAM.state==='gone'?'protegida até a estação':'—'} · Cestas no Alagadiço: ${mission?mission.ok+'/'+mission.total:'—'} · Lamparinas perdidas: ${errosFase}</p>${timelineHTML()}
+    <p class="center" style="font-size:.92rem">Páginas recolhidas: ${pages}/${totalPages()} · Velas de São José: ${candles}/3 · Família: ${FAM&&FAM.state==='gone'?'protegida até a estação':'—'} · Cestas no Alagadiço: ${mission?mission.ok+'/'+mission.total:'—'} · Lamparinas perdidas: ${errosFase}</p><p class="center" style="font-size:.88rem">Desafios novos · esquivas no último instante: ${PLUS.esq} · trole: desvios certos ${PLUS.fork.filter(Boolean).length}/${PLUS.fork.length} (${PLUS.falls} tombos) · mala-disfarce: respostas certas ${PLUS.mala.filter(Boolean).length}/${PLUS.mala.length}</p>${timelineHTML()}
     <details class="optbox" open><summary>🏅 Conquistas (${achN()}/${ACH.length})</summary>${achHTML()}</details>
     <div class="rk"><h3>Placar da turma</h3><p style="font-size:.88rem;color:#6b4526">Registre sua pontuação: ela entra no placar deste computador e é enviada ao professor. Use só o primeiro nome ou um apelido.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px"><input id="rkTurma" placeholder="Turma (ex.: 3º A)" maxlength="20"><button class="pbtn" id="rkSend">Registrar no placar</button></div>
@@ -1020,19 +1029,19 @@ function levelComplete(){
     try{localStorage.setItem('caso_turma',turma)}catch(e){}send.disabled=true;registrar(fim,turma)};
 }
 const RKEY='caso_ranking_quixada';
-function nomesDupla(){return PLAYERS.map(q=>q.nome||'Detetive').join(PLAYERS.length>2?', ':' e ')}
+function nomesDupla(){return PLAYERS.map(q=>q.nome||'Detetive').join(' e ')}
 function lerRank(){try{return JSON.parse(localStorage.getItem(RKEY))||[]}catch(e){return[]}}
 function renderRank(meId){const L=lerRank();const el=document.getElementById('rkTab');if(!el)return;if(!L.length){el.innerHTML='<p style="font-size:.88rem;margin-top:6px">Ainda não há registros neste computador. Seja o primeiro!</p>';return}
   el.innerHTML='<table><tr><th>#</th><th>Detetive(s)</th><th>Turma</th><th>Pontos</th><th>Medalha</th><th>Nível</th><th>Tempo</th></tr>'+L.slice(0,10).map((x,i)=>`<tr class="${x.id===meId?'me':''}"><td>${i+1}º</td><td>${esc(x.nomes)}${x.dupla?' 👥':''}</td><td>${esc(x.turma)}</td><td><b>${x.total}</b></td><td>${esc(x.medal)}</td><td>${esc(x.dif||'Normal')}</td><td>${esc(x.tempo)}</td></tr>`).join('')+'</table>'}
-function registrar(f,turma){const id=Date.now()+'-'+Math.random().toString(36).slice(2,6);const L=lerRank();
+function registrar(f,turma){if(TESTE){toast('Modo de teste: nada foi registrado.');return}const id=Date.now()+'-'+Math.random().toString(36).slice(2,6);const L=lerRank();
   L.push({id,nomes:nomesDupla(),turma,total:f.total,medal:f.medal,tempo:f.tempo,dif:f.dif,dupla:COOP,data:new Date().toISOString().slice(0,10)});L.sort((a,b)=>b.total-a.total);
   try{localStorage.setItem(RKEY,JSON.stringify(L.slice(0,50)))}catch(e){}
   const pos=L.findIndex(x=>x.id===id)+1;renderRank(id);
   let msg=`Registrado! Vocês estão em <b>${pos}º lugar</b> neste computador.`;
   const url=(typeof SHEETS_URL==='string'?SHEETS_URL:'').trim();
   if(url.startsWith('https://')){fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
-      atividade:'Arquivo de Mistérios · Quixadá'+(COOP?(NPJ>=3?' (trio)':' (dupla)'):''),nome:nomesDupla(),turma,acertos:f.total,total:'pontos',pct:Math.round(pages/totalPages()*100),
-      abertas:`${COOP?'Quedas '+PLAYERS.map(q=>(q.nome||'J')+' '+(MORTES[q.id]||0)).join(' · ')+' · ':''}Medalha ${f.medal} · nível ${f.dif} · conquistas ${achN()}/${ACH.length} · tempo ${f.tempo} · páginas ${pages}/${totalPages()} · velas ${candles}/3 · lamparinas perdidas ${errosFase} · linha do tempo ${timelineN}/${TIMELINE.length} · leituras ${Object.values(S.leituras||{}).filter(v=>v===2).length}/${Object.keys(LEITURAS).length}`})})
+      atividade:'Arquivo de Mistérios · Quixadá'+(COOP?' (dupla)':''),nome:nomesDupla(),turma,acertos:f.total,total:'pontos',pct:Math.round(pages/totalPages()*100),
+      abertas:`${COOP?'Quedas '+PLAYERS.map(q=>(q.nome||'J')+' '+(MORTES[q.id]||0)).join(' · ')+' · ':''}Medalha ${f.medal} · nível ${f.dif} · conquistas ${achN()}/${ACH.length} · tempo ${f.tempo} · páginas ${pages}/${totalPages()} · velas ${candles}/3 · lamparinas perdidas ${errosFase} · linha do tempo ${timelineN}/${TIMELINE.length} · esquivas ${PLUS.esq} · trole desvios certos ${PLUS.fork.filter(Boolean).length}/${PLUS.fork.length} (${PLUS.falls} tombos, ${PLUS.trSecs}s) · mala ${PLUS.mala.filter(Boolean).length}/${PLUS.mala.length} · leituras ${Object.values(S.leituras||{}).filter(v=>v===2).length}/${Object.keys(LEITURAS).length}`})})
     .then(()=>{}).catch(()=>{});msg+=' A pontuação também foi enviada ao professor.'}
   document.getElementById('rkMsg').innerHTML=msg}
 
@@ -1060,8 +1069,9 @@ function drawLadderR(l){const i=IMG.escada;if(!i)return false;const w=34,len=l.b
 function draw(){
   ctx.setTransform(SC,0,0,SC,0,0);
   const sh=OPT.shake?shake:0,sx=(Math.random()-.5)*sh*16,sy=(Math.random()-.5)*sh*16;
-  if(scene==='main')drawMain(sx,sy);else if(scene==='campo')drawCampo(sx,sy);else drawRoom(scene==='vagao'?'interior':'casa',sx,sy);
+  if(TR&&TR.on)drawTrole(sx,sy);else if(scene==='main')drawMain(sx,sy);else if(scene==='campo')drawCampo(sx,sy);else drawRoom(scene==='vagao'?'interior':'casa',sx,sy);
   if(raining)drawRain();
+  if(slowT>0)drawSlow();
   // vinheta quente
   const g=ctx.createRadialGradient(VW/2,VH*.55,VH*.35,VW/2,VH*.55,VH*.95);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(20,8,2,.55)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
   if(fading){ctx.fillStyle=`rgba(0,0,0,${Math.min(1,fading)})`;ctx.fillRect(0,0,VW,VH)}
@@ -1100,7 +1110,7 @@ function drawMain(sx,sy){
   // vapor
   for(const v of Lv.vents){const r=ventRect(v);if(v.active){ctx.save();ctx.globalAlpha=.85;if(v.dir===0){ctx.translate(v.x,v.y);ctx.rotate(-Math.PI/2);img('vapor',0,-22,v.len,44)}else if(v.dir<0){ctx.translate(v.x,v.y-30);ctx.scale(-1,1);img('vapor',0,0,v.len,40)}else img('vapor',v.x,v.y-30,v.len,40);ctx.restore()}
     else if(v.warn){ctx.globalAlpha=.5;img('poeira',v.x-12,v.y-24+Math.sin(T*30)*2,24,14);ctx.globalAlpha=1}}
-  drawCommon();
+  drawCommon();drawGuards();
   // chefe
   if(boss){const b=boss,f={walk:0,intro:0,wind:1,slam:2,rec:2,dizzy:3,hurt:3,quiz:3,dead:3}[b.st]||0;
     const bob=b.st==='walk'?Math.abs(Math.sin(T*6))*4:0;const al=b.st==='dead'?Math.max(0,1-b.t/2):(b.flash>0&&Math.sin(T*40)>0?.4:1);
@@ -1172,8 +1182,8 @@ function drawPlayer(){
   const al=P.inv>0&&Math.sin(T*30)>0?.35:1;
   if(P.cesta)drawCesta(P.x,P.y-P.h-14,.8);
   const fem=P.gen==='f'&&IMG.detF,alt=COOP&&P.id>=1&&!fem;if(fem&&f===5&&!run)f=14;
-  if(alt)ctx.filter=P.id===2?'hue-rotate(95deg) saturate(.9)':'hue-rotate(185deg) saturate(.85)';
-  {const dk=fem?'detFD':'detD';if(P.climb&&IMG[dk]&&SH[dk])sheet(dk,SH[dk],(((Math.floor(-P.y/18))%4)+4)%4,P.x,P.y,false,al);else sheet(fem?'detF':'det',SH.det,f,P.x,P.y,P.face<0&&!P.climb,al)}ctx.filter='none';
+  if(alt)ctx.filter='hue-rotate(185deg) saturate(.85)';
+  {const dk=fem?'detFD':'detD';if(P.mala||P.mlOut>0){const mv=Math.abs(P.vx)>8,mf=P.mala?(mv?(Math.floor(P.an)%2?2:3):(Math.sin(T*1.7+P.id*2)>.96?1:0)):5;sheet('malaD',SH.mala,mf,P.x,P.y,P.face<0,al)}else if(P.dgT>0){ctx.save();const cy=P.y-34;ctx.translate(P.x,cy);ctx.rotate((1-P.dgT/.3)*Math.PI*2*P.face);ctx.translate(-P.x,-cy);sheet(fem?'detF':'det',SH.det,9,P.x,P.y,P.face<0,al);ctx.restore()}else if(P.climb&&IMG[dk]&&SH[dk])sheet(dk,SH[dk],(((Math.floor(-P.y/18))%4)+4)%4,P.x,P.y,false,al);else sheet(fem?'detF':'det',SH.det,f,P.x,P.y,P.face<0&&!P.climb,al)}ctx.filter='none';
   if(COOP){const c=corJog(P);ctx.save();ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';const t=(P.nome||'J'+(P.id+1)).slice(0,12),w=ctx.measureText(t).width+12;
     ctx.fillStyle='rgba(20,10,4,.8)';ctx.beginPath();const lk=PLAYERS.filter(o=>o.id<P.id&&Math.abs(o.x-P.x)<85).length*19;ctx.roundRect(P.x-w/2,P.y-P.h-34-lk,w,17,6);ctx.fill();ctx.fillStyle=c;ctx.fillText(t,P.x,P.y-P.h-21-lk);
     ctx.beginPath();ctx.moveTo(P.x-5,P.y-P.h-17);ctx.lineTo(P.x+5,P.y-P.h-17);ctx.lineTo(P.x,P.y-P.h-11);ctx.fill();ctx.restore()}
@@ -1184,15 +1194,255 @@ function drawLight1(){
   ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,4,x,y,200);g.addColorStop(0,'rgba(255,200,110,.45)');g.addColorStop(.5,'rgba(255,150,50,.15)');g.addColorStop(1,'rgba(255,120,30,0)');ctx.fillStyle=g;ctx.fillRect(x-200,y-200,400,400);ctx.restore();
 }
 
+/*ESQUIVA-MALA-TROLE*/
+let slowT=0,TR=null,TROLE_DONE=false;
+const PLUS={fork:[],mala:[],esq:0,falls:0,trSecs:0};
+SH.mala={w:274,h:231,s:.42};
+function dodgePerfect(){if(P.dgOk)return;P.dgOk=true;slowT=.8;score+=50;PLUS.esq++;floatTxt(P.x,P.y-130,'ESQUIVA! +50');SFX.ok();ink(P.x,P.y-50,6);ach('esquiva');updHud()}
+function drawSlow(){const g=ctx.createRadialGradient(VW/2,VH/2,VH*.25,VW/2,VH/2,VH*.8);g.addColorStop(0,'rgba(255,230,170,0)');g.addColorStop(1,'rgba(255,214,140,.28)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
+  ctx.strokeStyle='rgba(255,240,200,.35)';ctx.lineWidth=2;for(let i=0;i<14;i++){const a=i/14*6.283+T,r1=VH*.42,r2=VH*.62;ctx.beginPath();ctx.moveTo(VW/2+Math.cos(a)*r1*1.6,VH/2+Math.sin(a)*r1);ctx.lineTo(VW/2+Math.cos(a)*r2*1.6,VH/2+Math.sin(a)*r2);ctx.stroke()}}
+
+/* ================== MALA-DISFARCE: vigias com cone de visão ================== */
+const GR=250;
+const MALAQ=[
+ {fala:'“Ei! Essa mala se mexeu! Quem está aí dentro?”',situ:'Um vigia da estação, em serviço, desconfia da mala.',o:[
+   {t:'“E aí, tio, de boa? Tô só passeando de mala, relaxa!”',rx:'O vigia arregala os olhos: “Mala que me chama de TIO? Pega!”'},
+   {t:'“Boa tarde, senhor. Sou da Companhia de Bagagens: esta mala segue para o vagão e o trem já vai sair.”',ok:1},
+   {t:'“Eu não sou mala, sou um pavão de Belém do Pará!”',rx:'O vigia ri até chorar, enxuga os olhos… e vem correndo atrás de você.'}],
+  e:'Com um vigia em serviço, vale linguagem formal e um argumento que faça sentido (a bagagem vai para o vagão). Gíria e invenção não convencem.'},
+ {fala:'“Documentos! Mala de passageiro precisa de etiqueta.”',situ:'O chefe dos vigias exige a etiqueta da bagagem.',o:[
+   {t:'“Etiqueta? Eu uso é crachá, sô, e quem manda aqui sou eu!”',rx:'O vigia perde a paciência: “Mala atrevida! Volte aqui!”'},
+   {t:'“Senhor, a etiqueta se soltou no transporte. O recibo da bagagem está comigo; pode conferir.”',ok:1},
+   {t:'“Cala a boca e me deixa passar.”',rx:'O vigia fica vermelho feito pimenta: “Mala mal-educada!”'}],
+  e:'Diante de uma autoridade, o tom é respeitoso e o argumento é concreto (a etiqueta caiu, há um recibo). Grosseria e bravata só pioram.'},
+ {fala:'“Ei, parceiro! Essa mala tá andando sozinha, hein…”',situ:'Um vigia mais novo, que se acha esperto, puxa conversa.',o:[
+   {t:'“Prezado colega, cessai imediatamente vossa inquirição!”',rx:'O vigia coça a cabeça: “Falou grego? Mala esquisita… PEGA!”'},
+   {t:'“Opa, colega! Tô levando a bagagem do chefe até o açude; ele quer tudo pronto antes de escurecer.”',ok:1},
+   {t:'“Deixa de ser enxerido, rapaz!”',rx:'O vigia se ofende: “Enxerido?! Eu vou é abrir essa mala!”'}],
+  e:'Com um colega, um tom mais próximo e cordial funciona — desde que haja um motivo claro. Formalidade exagerada ou grosseria falham.'}];
+function mkGuard(x1,x2,q,zx1,zx2){return{x:(x1+x2)/2,y:G,x1,x2,zx1,zx2,face:1,st:'patrol',sus:0,q,an:0,wait:0,blind:0,h:92}}
+function inMalaZone(p){return scene==='main'&&((p.x>2700&&p.x<3250)||(p.x>5140&&p.x<5650))}
+function convGuard(g,stun,msg){g.st='conv';const e=mkCap(Math.max(g.zx1,g.x-450),Math.min(g.zx2,g.x+450),G);e.x=g.x;e.dir=g.face;e.sp=1.4;e.chase=true;if(stun){e.st='stun';e.t=1.2}Lv.enemies.push(e);if(msg)toast(msg)}
+let _malaTip=0;
+function updGuards(dt){if(scene!=='main'||!Lv.guards)return;
+ for(const g of Lv.guards){if(g.st==='conv'||g.st==='ask')continue;g.an+=dt*7;
+  if(!_malaTip&&PLAYERS.some(q=>Math.abs(q.x-g.x)<520)){_malaTip=1;toast('Vigia adiante! Segure '+(isTouch?'▼':'↓')+' para virar uma mala: parada, é só uma mala; andando, aparecem as pernas — e ele desconfia se vir a mala andar.')}
+  let seen=null,add=0;
+  if(!g.blind)for(const q of PLAYERS){const dx=q.x-g.x,dy=Math.abs(q.y-g.y);if(Math.abs(dx)<GR&&Math.sign(dx||g.face)===g.face&&dy<95){const v=q.mala?(Math.abs(q.vx)>8?.9:0):1.3;if(v>add){add=v;seen=q}}}
+  g.sus=clamp(g.sus+(add?add*dt:-.5*dt),0,1.2);
+  if(seen&&!seen.mala&&g.sus>=1){convGuard(g,false,'Visto! O vigia vem atrás de você.');continue}
+  if(g.sus>.45&&g.st==='patrol'){g.st='invest';g.tgt=seen||nearestP(g.x,g.y);g.wait=0}
+  if(g.st==='invest'){const t=g.tgt,dx=t.x-g.x;g.face=dx>=0?1:-1;
+    if(g.sus<.06){g.st='patrol';floatTxt(g.x,g.y-120,'Hum… imaginação minha.')}
+    else if(Math.abs(dx)>70)g.x=clamp(g.x+g.face*88*dt,g.zx1,g.zx2);
+    else if(t.mala&&g.sus>.3){malaAsk(g,t)}else if(!t.mala){convGuard(g,false,'Visto! O vigia vem atrás de você.')}}
+  else{if(g.wait>0)g.wait-=dt;else{g.x+=g.face*46*dt;if(g.x<g.x1){g.x=g.x1;g.face=1;g.wait=1.1}if(g.x>g.x2){g.x=g.x2;g.face=-1;g.wait=1.1}}}}}
+function malaAsk(g,q){g.st='ask';const Q=MALAQ[g.q%MALAQ.length],ops=shuffle(Q.o);
+ const ov=showOv(`<span class="kicker">Mala-disfarce · o vigia desconfiou</span><h2>${Q.fala}</h2><p style="margin:0 0 8px"><i>${Q.situ}</i> Qual resposta convence — pelo argumento <b>e</b> pelo jeito de falar?</p><div id="mqO"></div><div id="mqF"></div>`,{noClose:1});
+ const box=ov.querySelector('#mqO');
+ ops.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<b>${'ABC'[k]}</b><span>${o.t}</span>`;box.appendChild(b);
+  b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=!!o.ok;b.classList.add(ok?'right':'wrong');if(!ok)box.children[ops.findIndex(x=>x.ok)].classList.add('right');
+   PLUS.mala.push(ok?1:0);if(ok){score+=150;S.stats.acertos++;SFX.ok();ach('mala')}else{S.stats.erros++;SFX.bad()}store.set(S);updHud();
+   ov.querySelector('#mqF').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Convenceu! +150.':'Que mico!'}</b> ${ok?'O vigia coça o queixo, bate continência e segue sem olhar para trás.':o.rx}<br><span style="font-size:.9rem">${Q.e}</span></div><div class="acts stick" style="justify-content:flex-end"><button class="pbtn" id="mqOk">Continuar</button></div>`;ov.querySelector('#mqOk').scrollIntoView({block:'end'});
+   ov.querySelector('#mqOk').onclick=()=>{ov.remove();state='play';clearInput();g.sus=0;if(ok){g.st='patrol';g.blind=1;g.wait=0;floatTxt(g.x,g.y-120,'“Pode seguir!”')}else convGuard(g,true,'Corra! O vigia tropeçou no próprio chapéu, mas já se levanta.')}}})}
+function drawGuards(){for(const g of (Lv.guards||[])){if(g.st==='conv')continue;
+ if(!g.blind&&g.st!=='ask'){const hx=g.x+g.face*14,hy=g.y-72,c=g.sus>.45?'255,90,40':'255,214,120';ctx.save();const gr=ctx.createLinearGradient(hx,0,hx+g.face*GR,0);gr.addColorStop(0,`rgba(${c},.36)`);gr.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+g.face*GR,g.y-160);ctx.lineTo(hx+g.face*GR,g.y+3);ctx.closePath();ctx.fill();ctx.restore()}
+ const mv=(g.st==='patrol'&&g.wait<=0)||g.st==='invest';sheet('cap',SH.cap,mv?[1,2,3,2][Math.floor(g.an)%4]:0,g.x,g.y,g.face>0);
+ ctx.save();ctx.textAlign='center';ctx.font='bold 30px "Special Elite",monospace';
+ if(g.blind){ctx.fillStyle='#ffe6b5';ctx.font='bold 18px "Special Elite",monospace';ctx.fillText('♪',g.x+10,g.y-g.h-6-Math.sin(T*3)*3)}
+ else if(g.st==='invest'||g.sus>.25){ctx.fillStyle=g.sus>.8?'#ff4b2a':'#ffd27a';ctx.fillText(g.sus>.8?'!':'?',g.x,g.y-g.h-4-Math.sin(T*8)*3);ctx.fillStyle='rgba(20,8,2,.7)';ctx.fillRect(g.x-18,g.y-g.h+8,36,5);ctx.fillStyle=g.sus>.8?'#ff4b2a':'#ffd27a';ctx.fillRect(g.x-17,g.y-g.h+9,34*clamp(g.sus,0,1),3)}
+ ctx.restore()}}
+
+/* ================== TROLE DESGOVERNADO ================== */
+const TRQ=[
+ {t:'Por que o gado foi solto e o vaqueiro Chico Bento ficou sem trabalho?',a:['Porque a seca acabou com o pasto.','Porque Chico Bento foi preso.'],k:0,e:'Sem chuva não há pasto: a dona da fazenda mandou soltar o gado e Chico Bento perdeu o trabalho.'},
+ {t:'Sem conseguir passagem de trem, o que a família de Chico Bento fez?',a:['Voltou para a fazenda.','Partiu a pé para Fortaleza.'],k:1,e:'Sem passagem, a família seguiu a pé para Fortaleza — a chamada retirada.'},
+ {t:'O que veio primeiro no caminho dos retirantes?',a:['Conceição consegue passagens para São Paulo.','Os retirantes são levados ao Campo do Alagadiço.'],k:1,e:'Primeiro os retirantes chegam ao Alagadiço; só depois Conceição consegue as passagens.'}];
+let TX=250;const RY=G;
+/* O pulo é medido em DISTÂNCIA, não em tempo: ele cobre sempre TJ.L px de trilho (duração entre tmin e tmax).
+   Assim, em qualquer velocidade (Fácil, freando, logo depois de um tombo) a faixa do obstáculo cabe na parte alta do pulo, com folga. */
+const TJ={L:360,Hp:190,tmin:.7,tmax:1.9,vmin:190,vmax:620,vf:150,post:6.5};
+const TREAD={facil:15,normal:10,dificil:8};   /* segundos para ler o desvio */
+const trSp=()=>720;
+const trZ=hw=>Math.round(hw*.62+22);           /* meia-largura da colisão */
+const trSm=t=>t*t*(3-2*t);
+function trGen(from,n,hard,sp,easy){const types=hard?['bode','galho','cancela','pedra','malas','bode','galho']:['bode','malas','galho','pedra','cancela'];let x=from,last='';
+  for(let i=0;i<n;i++){let t,tries=0;do{t=types[(Math.random()*types.length)|0]}while(t===last&&tries++<6);last=t;
+    const hw=(t==='galho'||t==='cancela')?50:44;
+    TR.obs.push({t,x,hw,z:trZ(hw),h:t==='bode'?104:t==='malas'?92:96,done:0,hit:0});
+    if(i%2===1)TR.pags.push({x:x+sp*(hard?.4:.5),y:70+((Math.random()*50)|0),got:0});
+    x+=sp*(hard?.92:easy?1.12:1)*(.92+Math.random()*.28)}
+  return x}
+function trStage(i,from,right){const R=TR,sp=trSp();R.stage=i;
+  const n=i===0?7:right?4:(i===3?5:6);
+  const e=trGen(from,n,R.hard,sp,right);
+  if(right)for(let k=0;k<3;k++)R.pags.push({x:from+120+k*150,y:78+k*10,got:0});
+  if(i<3){const rd=TREAD[OPT.dif]||TREAD.normal,xs=e+380,xl=xs+TJ.vf*(rd+1);
+    R.fk={i,xs,xl,xe:xl+TJ.vf*TJ.post,ph:'pre',pick:0,order:shuffle([0,1]),wait:0,t:0,ok:0,dir:0,ex:null,chips:[]}}
+  else{const fx=e+300;R.obs.push({t:'cancela',x:fx,hw:50,z:trZ(50),h:0,done:0,hit:0,fin:1});R.finX=fx;R.total=fx+1100;R.cx=R.x-520;R.fk=null}}
+function trTrigger(){if(TROLE_DONE||TR||scene!=='main'||state!=='play'||!FAM||!FAM.ep.mocinha||FAM.state!=='gone'||!PLAYERS.some(q=>q.x>4300&&q.ground))return;TROLE_DONE=true;trIntro()}
+function trIntro(){clearInput();
+ const keys=isTouch?`<kbd>PULAR</kbd><span>pular (bode, malas, pedra) — o pulo é mais longo quando o trole anda devagar</span><kbd>▼</kbd><span>abaixar (galho e cancela)</span><kbd>▶ / ◀</kbd><span>acelerar / frear</span><kbd>PAPEL</kbd><span>jogar papel num obstáculo</span>`
+  :`<kbd>↑ / ESPAÇO</kbd><span>pular (bode, malas, pedra) — o pulo é mais longo quando o trole anda devagar</span><kbd>↓</kbd><span>abaixar (galho e cancela)</span><kbd>→ / ←</kbd><span>acelerar / frear</span><kbd>X</kbd><span>jogar papel num obstáculo (os parceiros também!)</span>`;
+ const esc=isTouch?'toque no trilho de cima ou de baixo, ou use os botões <b>▲</b> e <b>▼</b>':'tecle <b>↑</b> ou <b>↓</b>, ou clique no trilho de cima ou de baixo';
+ const ov=showOv(`<span class="kicker">Trole desgovernado</span><h2>Um trole, uma descida e nenhum freio!</h2>
+  <p>Há um trole abandonado nos trilhos: ele leva até a caatinga, mas sozinho. Desvie do que aparecer — <b>sem cair</b>.</p>
+  <div class="keys">${keys}</div>
+  <p style="font-size:.92rem">Em 3 desvios o trole <b>anda devagar e o jogo não para</b>: leia a pergunta sobre <i>O Quinze</i> na faixa do alto e escolha o trilho de cima ou o de baixo (${esc}). Acertou: trilho <b>mais lento, com atalho e páginas</b>. Errou: trilho veloz e cheio de bichos. Sem escolha, o trole espera na alavanca. Depois de 3 tombos, você pode pular o trole.</p>
+  <div class="acts stick" style="justify-content:center"><button class="pbtn" id="trGo">Subir no trole ▸</button></div>`,{noClose:1});
+ ov.querySelector('#trGo').onclick=()=>{ov.remove();startTrole()}}
+function startTrole(){clearInput();
+ TR={on:true,x:0,v:200,ty:0,ju:-1,jb:0,yo:0,duck:false,t:0,obs:[],pags:[],shots:[],fx:[],fk:null,falls:0,hitT:0,inv:0,mm:1,modT:1,hard:false,pump:0,pg:0,total:99999,cx:null,capHit:false,capT:0,ban:null,bg:0,okN:0,skipBtn:null,finX:0};
+ TX=isTouch?430:250;trStage(0,900);state='trole';}
+function trFx(t,x,y,col){TR.fx.push({t,x,y,life:1.3,col:col||'#ffe6b5'})}
+function trBanner(t){TR.ban={t,life:3.2}}
+function trHit(o){const R=TR;o.hit=1;R.hitT=1.1;R.inv=1.5;R.falls++;PLUS.falls++;score=Math.max(0,score-30);SFX.hurt();shake=.3;
+ trFx(['Ai, meu chapéu!','Que susto!','PLAFT!','Segura o chapéu!'][(Math.random()*4)|0],TX,RY-190,'#ffcf7a');updHud();
+ if(R.falls>=3&&!R.skipBtn){const b=document.createElement('button');b.className='pbtn';b.id='trSkip';b.textContent='Pular o trole ▸';b.style.cssText='position:absolute;right:12px;top:64px;z-index:6';b.onclick=e=>{e.stopPropagation();endTrole(true)};$('#game').appendChild(b);R.skipBtn=b}}
+function trPick(d){const f=TR&&TR.fk;if(!f||f.ph!=='ask')return;if(f.pick!==d){f.pick=d;SFX.jump()}}
+function trResolve(){const R=TR,f=R.fk,Q=TRQ[f.i];const idx=f.order[f.pick<0?0:1],ok=idx===Q.k;f.ph='post';f.ok=ok;f.dir=f.pick;f.ex={ok,txt:Q.e};
+ PLUS.fork.push(ok?1:0);if(ok){score+=100;S.stats.acertos++;SFX.ok()}else{S.stats.erros++;SFX.bad()}store.set(S);updHud();
+ R.hard=!ok;R.modT=ok?.78:1.22}
+function updTrole(dt){const R=TR;if(!R||!R.on)return;T+=dt;R.t+=dt;R.bg+=R.v*dt;
+ const f=R.fk,asking=!!f&&f.ph==='ask';
+ let jump=0,duck=0,acc=0,brk=0;
+ for(const q of PLAYERS){
+  if(asking){if(q.PR.up)trPick(-1);if(q.K.down&&!q.pdn)trPick(1);q.pdn=q.K.down}
+  if(q.PR.jump||(q.PR.up&&!asking))jump=1;q.PR.jump=q.PR.up=0;
+  if(q.K.down)duck=1;if(q.K.right)acc=1;if(q.K.left)brk=1;q.PR.dodge=0;q.PR.act=0;
+  q.trT=Math.max(0,(q.trT||0)-dt);
+  if(q.PR.throw){q.PR.throw=0;if(q.trT<=0){const o=R.obs.find(o=>!o.done&&!o.hit&&!o.fin&&o.x-R.x>100&&o.x-R.x<430);q.trT=o?.9:.35;SFX.throw();if(o){o.done=2;R.shots.push({x:TX+50,y:RY-110,o,t:0,col:q.id})}}}}
+ /* pulo com 'memória' de 0,14 s (apertar um pouco antes de pousar também vale) */
+ if(jump)R.jb=.14;
+ if(R.jb>0){R.jb-=dt;if(R.ju<0&&!R.duck){R.ju=0;R.jb=0;SFX.jump()}}
+ if(R.ju>=0){R.ju+=dt*clamp(R.v/TJ.L,1/TJ.tmax,1/TJ.tmin);if(R.ju>=1){R.ju=-1;R.ty=0}else R.ty=4*TJ.Hp*R.ju*(1-R.ju)}
+ R.duck=!!duck&&R.ju<0&&R.hitT<=0;
+ /* velocidade */
+ let tg;
+ if(f&&f.ph==='ask'){const d=f.xl-90-R.x;tg=(!f.pick&&d<160)?TJ.vf*Math.max(0,d/160):TJ.vf}
+ else if(f&&f.ph==='post')tg=TJ.vf;
+ else{const prog=Math.min(1,R.x/16000),base=(300+220*prog)*DF().spd;R.mm+=(R.modT-R.mm)*Math.min(1,dt*1.6);
+  tg=clamp(base*R.mm*(acc?1.18:brk?.7:1)*(R.hitT>0?.75:1),TJ.vmin,TJ.vmax)}
+ R.v+=(tg-R.v)*Math.min(1,dt*3);R.x+=R.v*dt;R.pump+=dt*R.v/60;
+ if(R.hitT>0)R.hitT-=dt;if(R.inv>0)R.inv-=dt;
+ for(const o of R.obs){if(o.done===2||o.hit)continue;const sx=o.x-R.x;
+  if(!o.done&&R.inv<=0&&Math.abs(sx)<o.z){const high=o.t==='galho'||o.t==='cancela';const hit=high?!(R.duck&&R.ty<5):R.ty<o.h-18;if(hit)trHit(o)}
+  if(!o.done&&!o.hit&&sx<-(o.z+20)){o.done=1;score+=10}}
+ for(const p of R.pags){if(!p.got&&Math.abs(p.x-R.x)<70){p.got=1;R.pg++;score+=30;SFX.ok();trFx('+30',TX,RY-200)}}
+ for(const s of R.shots){s.t+=dt*2.6;if(s.t>=1&&!s.dead){s.dead=1;trFx('+10 plaft!',TX+(s.o.x-R.x),RY-110);score+=10;SFX.stomp()}}
+ R.shots=R.shots.filter(s=>!s.dead);
+ for(const fx of R.fx)fx.life-=dt;R.fx=R.fx.filter(fx=>fx.life>0);if(R.ban){R.ban.life-=dt;if(R.ban.life<=0)R.ban=null}
+ if(R.cx!=null){R.capT+=dt;if(!R.capHit){R.cx+=R.v*1.04*dt;if(R.cx>R.x-130)R.cx=R.x-130;if(R.finX&&R.cx>=R.finX-30){R.capHit=1;R.capT=0;shake=.35;SFX.stomp();trFx('TCHUM!',TX+(R.cx-R.x),RY-170,'#ffcf7a')}}}
+ /* desvio sem janela: pergunta numa faixa, trilho dividido, trole devagar e sem obstáculos */
+ R.yo=0;
+ if(f){
+  if(f.ph==='pre'&&R.x>=f.xs){f.ph='ask';f.t=0;SFX.ok();for(const q of PLAYERS)q.pdn=q.K.down}
+  else if(f.ph==='ask'){f.t+=dt;
+   if(!f.pick&&R.x>f.xl-90){R.x=f.xl-90;R.v=Math.min(R.v,6)}   /* sem escolha: espera na alavanca */
+   f.wait=!f.pick&&R.x>=f.xl-91;
+   if(f.pick&&R.x>=f.xl)trResolve()}
+  else if(f.ph==='post'){
+   const a=clamp((R.x-f.xl)/240,0,1),b=clamp((f.xe-R.x)/240,0,1),sm=trSm(Math.min(a,b));R.yo=f.dir<0?-90*sm:34*sm;
+   if(R.x>=f.xe){R.fk=null;R.yo=0;trBanner(f.ok?'Atalho! O trole anda devagar e há páginas no caminho.':'Trilho veloz! Segure o chapéu!');trStage(f.i+1,R.x+420,f.ok)}}}
+ if(R.x>=R.total)endTrole(false);
+ if(Math.floor(T*2)!==Math.floor((T-dt)*2))updHud()}
+function endTrole(skipped){const R=TR;if(!R||!R.on)return;R.on=false;if(R.skipBtn){R.skipBtn.remove();R.skipBtn=null}
+ PLUS.trSecs=Math.round(R.t);const okF=PLUS.fork.filter(Boolean).length;
+ if(!skipped){score+=150+R.pg*0;ach('trole')}
+ state='play';clearInput();
+ PLAYERS.forEach((q,i)=>{q.x=4770-i*34;q.y=G;q.vx=q.vy=0;q.ground=true;q.climb=null;q.dgT=0;q.inv=1});
+ checkpoint={x:4770,y:G,scene:'main'};camX=4770-VW*.45;
+ S.trole={ok:okF,falls:R.falls,secs:PLUS.trSecs,pg:R.pg,skipped:!!skipped};store.set(S);
+ toast(skipped?'Você desceu do trole. A caatinga está logo adiante.':'Fim da linha! Desvios certos: '+okF+'/3 · tombos: '+R.falls+' · páginas soltas: '+R.pg+'. +150.');
+  updHud()}
+function trObs(i,sx,by,s,ds){const im=IMG.trobs;if(!im)return false;ctx.drawImage(im,i*307,0,307,228,sx-307*s/2,by-224*s,307*s,228*s);return true}
+function trWrap(t,w){const W=t.split(' '),L=[];let c='';for(const x of W){const tt=c?c+' '+x:x;if(ctx.measureText(tt).width>w&&c){L.push(c);c=x}else c=tt}if(c)L.push(c);return L}
+function trRail(f,dir,sel){const R=TR;ctx.beginPath();let first=true;
+ for(let wx=f.xl-20;wx<=f.xe+20;wx+=20){const a=clamp((wx-f.xl)/240,0,1),b=clamp((f.xe-wx)/240,0,1),sm=trSm(Math.min(a,b)),x=TX+wx-R.x,y=RY-2+(dir<0?-90*sm:34*sm);
+  if(x>VW+30){break}if(x<-30)continue;if(first){ctx.moveTo(x,y);first=false}else ctx.lineTo(x,y)}
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=sel?'rgba(255,214,120,.45)':'rgba(0,0,0,0)';ctx.lineWidth=18;if(sel)ctx.stroke();
+ ctx.strokeStyle='#2a1507';ctx.lineWidth=9;ctx.stroke();ctx.strokeStyle=sel?'#ffd27a':'#b98a52';ctx.lineWidth=3;ctx.stroke()}
+function trBoard(x,y,txt,sel,glyph){ctx.save();ctx.font='bold 15px "Special Elite",monospace';const L=trWrap(txt,236).slice(0,2),h=18+L.length*18;
+ ctx.fillStyle=sel?'rgba(70,40,8,.95)':'rgba(24,12,4,.85)';ctx.strokeStyle=sel?'#ffd27a':'#8a6535';ctx.lineWidth=sel?3:2;ctx.beginPath();ctx.roundRect(x,y,270,h,8);ctx.fill();ctx.stroke();
+ ctx.fillStyle=sel?'#ffe6b5':'#e3c590';ctx.textAlign='left';ctx.fillText(glyph,x+10,y+22);L.forEach((l,i)=>ctx.fillText(l,x+30,y+22+i*18));ctx.restore()}
+function trDrawFork(f){const R=TR,Q=TRQ[f.i],lx=TX+f.xl-R.x;if(lx>VW+400)return;
+ trRail(f,-1,f.pick<0);trRail(f,1,f.pick>0);
+ trObs(5,lx,RY+4,.85);
+ if(lx<VW+300){trBoard(lx+250,RY-90-66,Q.a[f.order[0]],f.pick<0,'▲');trBoard(lx+250,RY+34-62,Q.a[f.order[1]],f.pick>0,'▼')}}
+function trDrawBand(R){const f=R.fk;if(!f||(f.ph!=='ask'&&f.ph!=='post'))return;const Q=TRQ[f.i],t=isTouch;
+ ctx.save();ctx.textAlign='left';const X=30,W=900,Y=94,pad=12;
+ if(f.ph==='ask'){
+  ctx.font='bold '+(t?22:19)+'px "Special Elite",monospace';const ql=trWrap(Q.t,W-2*pad).slice(0,2);
+  const cf=(t?19:16),cw=(W-3*pad)/2;ctx.font='bold '+cf+'px "Special Elite",monospace';
+  const cl=[0,1].map(k=>trWrap(Q.a[f.order[k]],cw-46).slice(0,2));const ch=Math.max(cl[0].length,cl[1].length)*(cf+5)+16;
+  const H=26+ql.length*(t?27:24)+8+ch+pad;
+  ctx.fillStyle='rgba(20,8,2,.88)';ctx.strokeStyle='#e0a040';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(X,Y,W,H,10);ctx.fill();ctx.stroke();
+  ctx.font='bold 13px "Special Elite",monospace';ctx.fillStyle='#e0a040';ctx.fillText('DESVIO '+(f.i+1)+' DE 3 · O trole vai devagar — leia com calma. '+(t?'Toque no trilho de cima/baixo ou use ▲ ▼':'↑ trilho de cima · ↓ trilho de baixo (ou clique no trilho)'),X+pad,Y+19);
+  ctx.font='bold '+(t?22:19)+'px "Special Elite",monospace';ctx.fillStyle='#ffe6b5';ql.forEach((l,i)=>ctx.fillText(l,X+pad,Y+26+(i+1)*(t?27:24)-6));
+  const cy=Y+26+ql.length*(t?27:24)+8;f.chips=[];
+  [0,1].forEach(k=>{const cx=X+pad+k*(cw+pad),sel=f.pick===(k?1:-1);f.chips.push({x:cx,y:cy,w:cw,h:ch,d:k?1:-1});
+   ctx.fillStyle=sel?'rgba(120,76,14,.95)':'rgba(60,34,10,.9)';ctx.strokeStyle=sel?'#ffd27a':'#8a6535';ctx.lineWidth=sel?3:2;ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,8);ctx.fill();ctx.stroke();
+   ctx.font='bold '+cf+'px "Special Elite",monospace';ctx.fillStyle=sel?'#fff1cf':'#e3c590';ctx.fillText(k?'▼':'▲',cx+10,cy+cf+6);cl[k].forEach((l,i)=>ctx.fillText(l,cx+36,cy+cf+6+i*(cf+5)))});
+  if(f.wait){ctx.font='bold 16px "Special Elite",monospace';ctx.textAlign='center';const msg='O trole parou na alavanca. Escolha ▲ ou ▼ para seguir.';const w=ctx.measureText(msg).width+30;ctx.fillStyle='rgba(20,8,2,.9)';ctx.fillRect(VW/2-w/2,Y+H+8,w,30);ctx.fillStyle='#ffd27a';ctx.fillText(msg,VW/2,Y+H+29)}
+ }else if(f.ex){
+  const col=f.ok?'#8fdc8a':'#ff9a7a';ctx.font='bold '+(t?19:17)+'px "Special Elite",monospace';const L=trWrap(f.ex.txt+' '+(f.ok?'O trole desacelera: atalho e páginas pela frente!':'O trole vai disparar por um trilho veloz e cheio de bichos!'),W-2*pad).slice(0,3);
+  const H=36+L.length*(t?24:22)+pad-6;ctx.fillStyle='rgba(20,8,2,.88)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(X,Y,W,H,10);ctx.fill();ctx.stroke();
+  ctx.font='bold '+(t?21:19)+'px "Special Elite",monospace';ctx.fillStyle=col;ctx.fillText(f.ok?'Trilho certo! +100':'Trilho errado.',X+pad,Y+26);
+  ctx.font='bold '+(t?19:17)+'px "Special Elite",monospace';ctx.fillStyle='#ffe6b5';L.forEach((l,i)=>ctx.fillText(l,X+pad,Y+26+(i+1)*(t?24:22)))}
+ ctx.restore()}
+cv.addEventListener('pointerdown',e=>{const R=TR;if(!R||!R.on||!R.fk||R.fk.ph!=='ask')return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*VW,y=(e.clientY-r.top)/r.height*VH;
+ for(const c of R.fk.chips||[])if(x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h){trPick(c.d);return}
+ trPick(y<RY-25?-1:1)});
+function drawTrole(sx,sy){const R=TR;
+ ctx.fillStyle='#c9611b';ctx.fillRect(0,0,VW,VH);
+ const ci=IMG.ceu;if(ci){const k=.74,w=ci.width*k,h=ci.height*k;let off=-(R.bg*.05)%(w*2);for(let x=off,i=0;x<VW;x+=w,i++){ctx.save();if(Math.floor((x-off)/w)%2){ctx.translate(x+w,-60);ctx.scale(-1,1);ctx.drawImage(ci,0,0,w,h)}else ctx.drawImage(ci,x,-60,w,h);ctx.restore()}}
+ ctx.save();ctx.translate(sx,sy);
+ if(farCv){const off=-(R.bg*.25)%2000;ctx.drawImage(farCv,off,G-210);ctx.drawImage(farCv,off+2000,G-210)}
+ const gr=ctx.createLinearGradient(0,RY-4,0,VH);gr.addColorStop(0,'#6b3a17');gr.addColorStop(1,'#1e0e05');ctx.fillStyle=gr;ctx.fillRect(-20,RY+4,VW+40,VH-RY);
+ ctx.save();{const f0=R.fk;if(f0){const a=TX+f0.xl-R.x,b=TX+f0.xe-R.x;ctx.beginPath();ctx.rect(-80,0,a+80,VH);ctx.rect(b,0,VW+200,VH);ctx.clip()}}
+ if(IMG.trilho){const ti=IMG.trilho,tw=ti.width*.3-1,th=ti.height*.3;const o0=-(R.bg%tw);for(let x=o0-tw;x<VW+tw;x+=tw)ctx.drawImage(ti,x,RY-34,tw+1,th)}else{ctx.fillStyle='#3a200e';ctx.fillRect(0,RY-6,VW,6)}
+ ctx.restore();
+ // cartaz do desvio
+ if(R.fk)trDrawFork(R.fk);
+ // páginas
+ for(const p of R.pags){if(p.got)continue;const x=TX+p.x-R.x;if(x<-60||x>VW+60)continue;const im=IMG.pag1;if(im)ctx.drawImage(im,x-17,RY-p.y-Math.sin(T*4+p.x)*5-20,34,40)}
+ // obstáculos
+ for(const o of R.obs){if(o.done===2)continue;const x=TX+o.x-R.x;if(x<-300||x>VW+300)continue;ctx.save();if(o.hit)ctx.globalAlpha=.45;
+  if(o.t==='bode')trObs(0,x,RY+4,.5);else if(o.t==='malas')trObs(1,x,RY+4,.55);else if(o.t==='pedra')trObs(3,x,RY+4,.55);
+  else if(o.t==='galho'){ctx.strokeStyle='#3a200e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-55,-10);ctx.lineTo(x-55,RY-114-110);ctx.moveTo(x+55,-10);ctx.lineTo(x+55,RY-114-110);ctx.stroke();trObs(2,x,RY-114,.7)}
+  else if(o.t==='cancela'){if(o.fin&&R.capHit){ctx.translate(x,RY);ctx.rotate(.18);ctx.translate(-x,-RY)}trObs(4,x,RY+4,1.1)}
+  ctx.restore()}
+ // capanga perseguidor
+ if(R.cx!=null){const x=TX+R.cx-R.x;const fr=R.capHit?(R.capT<1.6?6:0):[1,2,3,2][Math.floor(R.pump*1.2)%4];sheet('cap',SH.cap,fr,x,RY+6,true);
+  if(R.capHit&&R.capT<1.6){ctx.fillStyle='#ffd27a';ctx.font='bold 22px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('★ ✦ ★',x,RY-120+Math.sin(T*10)*3)}}
+ // trole
+ {const fem=PLAYERS[0].gen==='f'&&IMG.troleF,im=fem?IMG.troleF:IMG.trole,cw=fem?337:325;if(im){let f=R.hitT>0?3:R.duck?2:(Math.floor(R.pump)%2);const s=.62;ctx.save();ctx.translate(TX,RY+6-R.ty+R.yo);
+   if(R.hitT>0)ctx.rotate(Math.sin(R.hitT*18)*.05);else if(fem&&f<2)ctx.rotate(Math.sin(R.pump*Math.PI)*.03);
+   if(R.inv>0&&R.hitT<=0&&Math.sin(T*30)>0)ctx.globalAlpha=.5;
+   ctx.drawImage(im,f*cw,0,cw,im.height,-cw*s/2,-im.height*s,cw*s,im.height*s);ctx.restore();
+   if(COOP)PLAYERS.forEach((q,i)=>{const c=corJog(q);ctx.save();ctx.font='bold 12px "Special Elite",monospace';ctx.textAlign='center';const t=(q.nome||'J'+(q.id+1)).slice(0,12),w=ctx.measureText(t).width+12,yy=RY-R.ty+R.yo-200-i*19;ctx.fillStyle='rgba(20,10,4,.8)';ctx.beginPath();ctx.roundRect(TX-w/2,yy,w,17,6);ctx.fill();ctx.fillStyle=c;ctx.fillText(t,TX,yy+13);ctx.restore()})}}
+ if(COOP)PLAYERS.forEach((q,i)=>{if(!i)return;const ox=i===1?64:-78;ctx.save();ctx.filter='hue-rotate(185deg) saturate(.85)';sheet('det',{w:269,h:232,s:.34},(q.trT||0)>.55?11:5,TX+ox,RY+6-R.ty-50+R.yo,false);ctx.restore()});
+ // papéis voando
+ for(const s of R.shots){const tx=TX+(s.o.x-R.x),x=TX+50+(tx-TX-50)*s.t,y=RY-110-Math.sin(s.t*Math.PI)*50,im=IMG.pag2;if(im){ctx.save();ctx.translate(x,y);ctx.rotate(s.t*9);ctx.drawImage(im,-14,-16,28,32);ctx.restore()}}
+ // textos
+ ctx.textAlign='center';for(const f of R.fx){ctx.globalAlpha=Math.min(1,f.life);ctx.fillStyle=f.col;ctx.font='bold 24px "Special Elite",monospace';ctx.fillText(f.t,f.x,f.y-(1.3-f.life)*40)}ctx.globalAlpha=1;
+ ctx.restore();
+ // HUD do trole
+ ctx.save();const pw=360,px=(VW-pw)/2,py=46,pr=clamp(R.x/Math.max(1,R.total<90000?R.total:16000),0,1);ctx.fillStyle='rgba(20,8,2,.7)';ctx.fillRect(px,py,pw,14);ctx.fillStyle='#e0a040';ctx.fillRect(px+2,py+2,(pw-4)*pr,10);
+ ctx.fillStyle='#ffe6b5';ctx.font='bold 14px "Special Elite",monospace';ctx.textAlign='center';ctx.fillText('TROLE DESGOVERNADO · desvios certos '+PLUS.fork.filter(Boolean).length+'/'+PLUS.fork.length+' · tombos '+R.falls+' · '+Math.round(R.v/6)+' km/h',VW/2,py+36);
+ trDrawBand(R);
+ if(R.ban&&!R.fk){ctx.globalAlpha=Math.min(1,R.ban.life);ctx.fillStyle='rgba(20,8,2,.75)';ctx.fillRect(VW/2-330,110,660,40);ctx.fillStyle='#ffe6b5';ctx.font='bold 18px "Special Elite",monospace';ctx.fillText(R.ban.t,VW/2,136)}
+ ctx.restore()}
+
 /* ================== LOOP ================== */
 let last=0;
 let lastNearLb=null;
 function frame(now){
   requestAnimationFrame(frame);if(!Lv)return;
-  const dt=Math.min(.033,(now-last)/1000||0);last=now;
+  let dt=Math.min(.033,(now-last)/1000||0);last=now;if(slowT>0){slowT-=dt;dt*=.35}
   if(state==='play'){T+=dt;elapsed+=dt;
     if(fading&&fadeCb){fading+=dt*4;if(fading>=1.5&&fadeCb){const cb=fadeCb;fadeCb=null;use(PLAYERS[0]);cb();gather();fading=1}}
-    if(!fading||fading<1){updEnemies(dt);updMalas(dt);updVents(dt);updBoss(dt);updProjs(dt);updCrumble(dt);updFamily(dt);updMission(dt);if(FAM&&scene==='main'&&Math.floor(T*2)!==Math.floor((T-dt)*2))updHud();
+    if(!fading||fading<1){updEnemies(dt);updMalas(dt);updVents(dt);updBoss(dt);updProjs(dt);updCrumble(dt);updFamily(dt);updMission(dt);updGuards(dt);trTrigger();if(FAM&&scene==='main'&&Math.floor(T*2)!==Math.floor((T-dt)*2))updHud();
       for(const q of PLAYERS){use(q);updatePlayer(dt);if(state!=='play')break;hazards();updPickups(dt);updInter();q.near=near;if(state!=='play'||fadeCb)break}
       use(PLAYERS[0]);for(const h of Lv.hidden){h.vis=h._v>0?h._v:Math.max(0,(h.vis||0)-dt*2);h._v=0}}
     if(fading&&!fadeCb){fading-=dt*3;if(fading<=0)fading=0}
@@ -1203,10 +1453,10 @@ function frame(now){
     if(scene==='main'||scene==='campo'){const mx=PLAYERS.reduce((a,q)=>a+q.x,0)/PLAYERS.length,my=Math.min(...PLAYERS.map(q=>q.y));let tx=COOP?mx-VW*.5:P.x-VW*.42+P.face*40;let minX=0,maxX=Lv.w-VW;if(bossActive&&scene==='main'){minX=5680;maxX=6660-VW}camX+=(clamp(tx,minX,maxX)-camX)*Math.min(1,dt*5);
       if(scene==='main'){const ty=Math.min(0,(COOP?my:P.y)-330);camY+=(clamp(ty,-280,0)-camY)*Math.min(1,dt*4)}else camY=0}
     if(scene==='main'&&!bossActive&&!bossDone&&gateOpen&&PLAYERS.some(q=>q.x>5760)){startBoss();PLAYERS.forEach(q=>{if(q.x<5720){q.x=5730;q.y=G;q.vx=q.vy=0}})}
-  }else if(state==='cine'){T+=dt;updParts(dt);if(fading&&!fadeCb){fading-=dt*3;if(fading<=0)fading=0}}
+  }else if(state==='trole'){updTrole(dt)}else if(state==='cine'){T+=dt;updParts(dt);if(fading&&!fadeCb){fading-=dt*3;if(fading<=0)fading=0}}
   else if(state==='pause'||state==='modal'){for(const q of PLAYERS)for(const k in q.PR)q.PR[k]=0}
   if(AC&&OUT){musicTick(dt);ambTick(dt)}
-  if(isTouch&&PLAYERS[0]){const nl=state==='play'?PLAYERS[0].near:null,lb=nl?nl.label:'';if(lb!==lastNearLb){lastNearLb=lb;const tA=$('#tA');tA.classList.toggle('hint',!!lb);tA.innerHTML=lb?'<small>'+esc(lb.length>22?lb.slice(0,21)+'…':lb)+'</small>':'AÇÃO'}}
+  if(isTouch&&PLAYERS[0]){const dg=$('#tDg');if(dg)dg.classList.toggle('cd',PLAYERS[0].dgCd>0);const nl=state==='play'?PLAYERS[0].near:null,lb=nl?nl.label:'';if(lb!==lastNearLb){lastNearLb=lb;const tA=$('#tA');tA.classList.toggle('hint',!!lb);tA.innerHTML=lb?'<small>'+esc(lb.length>22?lb.slice(0,21)+'…':lb)+'</small>':'AÇÃO'}}
   try{draw()}catch(e){console.error(e)}
 }
 
@@ -1223,27 +1473,47 @@ function comic(){return new Promise(res=>{let i=0;const d=document.createElement
   const kd=e=>{if(['Space','Enter','ArrowRight'].includes(e.code)){e.preventDefault();next()}else if(e.code==='Escape')end()};
   d.addEventListener('click',next);addEventListener('keydown',kd);show()})}
 
+/* ================== MODO DE TESTE (?teste=1) ================== */
+function testMenu(){
+ let dif=OPT.dif||'normal',np=1;
+ const ov=showOv(`<span class="kicker">Modo de teste · professor</span><h2>Testar as novidades de Quixadá</h2><p style="margin:4px 0 8px;font-size:.92rem">Vai direto ao ponto, sem abertura. <b>Nada é gravado</b>: nem progresso, nem placar, nem planilha.</p>
+  <h3>Dificuldade</h3><div class="pick" id="tDif"><button data-v="facil">Fácil</button><button data-v="normal">Normal</button><button data-v="dificil">Difícil</button></div>
+  ${isTouch?'':'<h3>Detetives</h3><div class="pick" id="tNp"><button data-v="1">1 jogador</button><button data-v="2">2 jogadores (mesmo teclado)</button></div>'}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px"><button class="pbtn" data-t="esq">Testar esquiva</button><button class="pbtn" data-t="mala">Testar mala-disfarce</button><button class="pbtn" data-t="trole">Testar trole</button><button class="pbtn" data-t="full">Fase completa</button></div>
+  <div class="acts"><a class="pbtn ghost" href="professor.html">Voltar ao guia do professor</a></div>`,{noClose:1});
+ const link=(id,get,set)=>{const box=ov.querySelector(id);if(!box)return;const bs=[...box.querySelectorAll('button')],mark=()=>bs.forEach(b=>b.classList.toggle('on',b.dataset.v===String(get())));mark();bs.forEach(b=>b.onclick=()=>{set(b.dataset.v);mark()})};
+ link('#tDif',()=>dif,v=>dif=v);link('#tNp',()=>np,v=>np=+v);
+ ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+  OPT.dif=dif;saveOpt();P.nome='Professor';P.gen='m';S.name='Professor';S.gen='m';
+  if(np>=2){COOP=true;PLAYERS.push(mkP({id:1,x:46,nome:'Parceiro',gen:'f'}));$('#hDupla').textContent='👥 '+nomesDupla();$('#hDupla').classList.remove('hidden')}
+  ov.remove();ac();state='play';
+  const k=b.dataset.t,X={esq:330,mala:2640,trole:4350,full:0}[k];
+  if(X){W.main.triggers.forEach(t=>{if(t.x<=X)t.done=1});PLAYERS.forEach((q,i)=>{q.x=X-i*40;q.y=G;q.vx=q.vy=0;q.ground=true});camX=X-VW*.45;FAM.x=X-120;checkpoint={x:X,y:G,scene:'main'};
+   if(k==='trole'){FAM.ep.mocinha=true;FAM.state='gone'}}
+  toast({esq:'Teste da esquiva: '+(isTouch?'toque ROLAR':'tecle Q')+' quando um capanga ou uma mala chegar perto.',mala:'Teste da mala-disfarce: os vigias estão logo adiante.',trole:'Teste do trole: ele começa assim que você pisar no chão.',full:'Fase completa (modo de teste, sem abertura).'}[k])});
+ const tg=document.createElement('a');tg.href='?teste=1';tg.id='testeTag';tg.textContent='🧪 modo de teste · nada é gravado · voltar ao menu';
+ tg.style.cssText='position:fixed;left:50%;bottom:4px;transform:translateX(-50%);z-index:35;font:'+(isTouch?'10':'12')+'px "Special Elite",monospace;background:rgba(20,8,2,.8);color:#ffd27a;padding:2px 8px;border-radius:10px;text-decoration:none;opacity:.8;white-space:nowrap';if(!isTouch)document.body.appendChild(tg)}
 /* ================== INÍCIO ================== */
 async function start(){
   resize();await loadAll();makeFar();W.main=buildMain();W.vagao=buildWagon();W.casa=buildCasa();W.campo=buildCampo();Lv=W.main;famInit();$('#hPagesT').textContent=totalPages();
   hudLamps();updHud();$('#load').remove();state='intro';
   const nm0=S.name&&S.name!=='Detetive'?S.name:'';
+  if(TESTE){testMenu();return}
   const ov=showOv(`<span class="kicker">Capítulo 1 · Modo ação</span><h2>Estação de Quixadá</h2><p style="margin-top:8px">A Brigada da Censura tomou a estação. Cinco pistas estão <b>escondidas</b> — no alto, dentro de objetos, atrás de portas e no escuro. Sem elas, o portão do pátio não abre.</p><p style="margin-top:6px">Proteja a <b>família de Chico Bento</b> na retirada: ela segue você, sente fome e sede e enfrenta os episódios do livro. Pelo caminho, acenda as <b>três velas de São José</b> e recolha páginas para remontar a <b>linha do tempo do romance</b>.</p>
-    ${isTouch?'':`<h3>Quantos detetives?</h3><div class="pick" id="pkMode"><button data-v="1" class="on">🕵 1 jogador</button><button data-v="2">👥 2 jogadores (mesmo teclado)</button><button data-v="3">👥 3 jogadores (mesmo teclado)</button></div>`}
+    ${isTouch?'':`<h3>Quantos detetives?</h3><div class="pick" id="pkMode"><button data-v="1" class="on">🕵 1 jogador</button><button data-v="2">👥 2 jogadores (mesmo teclado)</button></div>`}
     <div class="pl"><h3 id="plT1">Detetive</h3><input id="nm1" maxlength="16" placeholder="Primeiro nome ou apelido" value="${esc(nm0)}"><div class="pick" id="pkG1"><button data-v="m" class="${S.gen==='f'?'':'on'}">Detetive (ele)</button><button data-v="f" class="${S.gen==='f'?'on':''}">Detetive (ela)</button></div></div>
     <div class="pl hidden" id="pl2"><h3>Jogador 2</h3><input id="nm2" maxlength="16" placeholder="Apelido do parceiro"><div class="pick" id="pkG2"><button data-v="m">Detetive (ele)</button><button data-v="f" class="on">Detetive (ela)</button></div></div>
-    <div class="pl hidden" id="pl3"><h3>Jogador 3</h3><input id="nm3" maxlength="16" placeholder="Apelido do terceiro detetive"><div class="pick" id="pkG3"><button data-v="m" class="on">Detetive (ele)</button><button data-v="f">Detetive (ela)</button></div></div>
     <details class="optbox"><summary>⚙ Opções e dificuldade (${DF().nome})</summary>${optHTML(true)}</details>
     ${isTouch?`<div id="ctl" class="mini">Botões na tela: ◀ ▶ andar, ▲ ▼ escadas, PULAR, PAPEL, LUZ e AÇÃO (acende quando há algo para fazer). Jogue com o celular deitado.</div>`:`<div id="ctl">${controlsHTML()}</div>`}
     <div class="acts stick"><a class="pbtn ghost" href="index.html#mapa">Voltar ao mapa</a><button class="pbtn" id="go">Começar ▸</button></div>`);state='intro';
   const pick=id=>{const box=ov.querySelector(id);if(!box)return()=>null;box.querySelectorAll('button').forEach(b=>b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));box.dispatchEvent(new Event('change'))});return()=>box.querySelector('.on').dataset.v};
-  const gMode=pick('#pkMode'),g1=pick('#pkG1'),g2=pick('#pkG2'),g3=pick('#pkG3'),gDif=pick('#pkDif');bindOpt(ov);
-  const pm=ov.querySelector('#pkMode');if(pm)pm.addEventListener('change',()=>{NPJ=+gMode()||1;COOP=NPJ>=2;ov.querySelector('#pl2').classList.toggle('hidden',!COOP);ov.querySelector('#pl3').classList.toggle('hidden',NPJ<3);ov.querySelector('#plT1').textContent=COOP?'Jogador 1':'Detetive';ov.querySelector('#ctl').innerHTML=controlsHTML()});
+  const gMode=pick('#pkMode'),g1=pick('#pkG1'),g2=pick('#pkG2'),gDif=pick('#pkDif');bindOpt(ov);
+  const pm=ov.querySelector('#pkMode');if(pm)pm.addEventListener('change',()=>{COOP=(+gMode()||1)>=2;ov.querySelector('#pl2').classList.toggle('hidden',!COOP);ov.querySelector('#plT1').textContent=COOP?'Jogador 1':'Detetive';ov.querySelector('#ctl').innerHTML=controlsHTML()});
   ov.querySelector('#go').onclick=async()=>{
     OPT.dif=gDif()||'normal';saveOpt();const n1=ov.querySelector('#nm1').value.trim()||'Detetive';P.nome=n1;P.gen=g1()||'m';S.name=n1;S.gen=P.gen;
-    if(isTouch){const TM={80:'Toque ◀ ▶ para andar e PULAR para pular (toque de novo no ar para o pulo duplo).',300:'PAPEL arremessa páginas datilografadas. Também dá para pular na cabeça dos capangas!',520:'Segure LUZ para acender a lamparina: ela revela o que está escondido.',1660:'Use ▲ e ▼ nas escadas. Cuidado com as malas!'};W.main.triggers.forEach(t=>{if(TM[t.x])t.msg=TM[t.x]})}
-    if(COOP){const p2=mkP({id:1,x:46,nome:ov.querySelector('#nm2').value.trim()||'Parceiro',gen:g2()||'f'});PLAYERS.push(p2);if(NPJ>=3)PLAYERS.push(mkP({id:2,x:12,nome:ov.querySelector('#nm3').value.trim()||'Terceiro',gen:g3()||'m'}));$('#hDupla').textContent='👥 '+nomesDupla();$('#hDupla').classList.remove('hidden');
-      const TT={80:'Jogador 1: A/D anda, W ou ESPAÇO pula · Jogador 2: setas, ↑ pula. Um pode subir na cabeça do outro!',300:'Papel: F (jogador 1) ou K (jogador 2). Também dá para pular na cabeça dos capangas!',520:'Lamparina: segure G (jogador 1) ou J (jogador 2) — ela revela o que está escondido.'};if(NPJ>=3){TT[80]='Jogador 1: A/D anda, W pula · Jogador 2: setas · Jogador 3: J/L anda, I ou H pula. Vocês podem subir na cabeça uns dos outros!';TT[300]='Papel: F (jogador 1), 1 do teclado numérico ou vírgula (2), Y (3).';TT[520]='Lamparina: segure G (1), 2 do numérico ou M (2), U (3).'}W.main.triggers.forEach(t=>{if(TT[t.x])t.msg=TT[t.x]})}
+    if(isTouch){const TM={80:'Toque ◀ ▶ para andar e PULAR para pular (toque de novo no ar para o pulo duplo).',300:'PAPEL arremessa páginas datilografadas. Também dá para pular na cabeça dos capangas!',520:'Segure LUZ para acender a lamparina: ela revela o que está escondido.',1660:'Use ▲ e ▼ nas escadas. Cuidado com as malas!',420:'O botão ROLAR faz uma esquiva de 0,3 s: você fica invulnerável. Esquivar no último instante ativa a câmera lenta e +50 pontos.'};W.main.triggers.forEach(t=>{if(TM[t.x])t.msg=TM[t.x]})}
+    if(COOP){const p2=mkP({id:1,x:46,nome:ov.querySelector('#nm2').value.trim()||'Parceiro',gen:g2()||'f'});PLAYERS.push(p2);$('#hDupla').textContent='👥 '+nomesDupla();$('#hDupla').classList.remove('hidden');
+      const TT={80:'Jogador 1: A/D anda, W ou ESPAÇO pula · Jogador 2: setas, ↑ pula. Um pode subir na cabeça do outro!',300:'Papel: F (jogador 1) ou K (jogador 2). Também dá para pular na cabeça dos capangas!',520:'Lamparina: segure G (jogador 1) ou J (jogador 2) — ela revela o que está escondido.'};W.main.triggers.forEach(t=>{if(TT[t.x])t.msg=TT[t.x]})}
     store.set(S);ov.remove();ac();await comic();state='play';await say([{q:'telegrama',t:'QUIXADÁ. A BRIGADA DA CENSURA ESTÁ NA ESTAÇÃO. CINCO PISTAS ESCONDIDAS. SEM ELAS O PORTÃO DO PÁTIO NÃO ABRE. ANSELMO'},{q:'detetive',t:'Malas rolando, capangas de tinta... Vou precisar de agilidade — e da minha lamparina para enxergar o que está escondido.'}]);state='play';toast(COOP?'Trabalhem juntos: as lamparinas e os pontos são da dupla.':isTouch?'Toque ◀ ▶ para andar e PULAR para pular. O botão de AÇÃO acende quando há algo para fazer.':'Use ← → para andar e ESPAÇO para pular.')}
 }
 document.body.classList.toggle('big',!!OPT.big);requestAnimationFrame(frame);start();
