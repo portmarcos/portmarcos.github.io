@@ -252,7 +252,7 @@ let ldN=0;function ldShow(){const el=document.getElementById('load');if(el)el.te
 /*GANCHOS-ARTE: arquivos opcionais em img/real/ (se existirem, entram sozinhos; senão fica a arte atual)
   detetive-real-D / detetive-f-real-D = 4 quadros de escalada (de costas) lado a lado; paginas-real-v2 = 2 páginas lado a lado (pag1|pag2);
   retratos: ret-guarda-real (Salvador), ret-menino-sorr-real e ret-menina-brav-real (Sertão) */
-const OPTART={poste:'real/poste-checkpoint-real',cacos:'real/salvador-cacos',crab:'real/salvador-caranguejo',detD:'real/detetive-real-D',detFD:'real/detetive-f-real-D',pags:'real/paginas-real-v2'};
+const OPTART={poste:'real/poste-checkpoint-real',cacos:'real/salvador-cacos-v2',crab:'real/salvador-caranguejo',detD:'real/detetive-real-D',detFD:'real/detetive-f-real-D',pags:'real/paginas-real-v2'};
 const OPTPORT=[['soldado','ret-guarda-real']];
 function pagImg(k,x,y,w,h){const i=IMG[k];if(i&&i.__real){const H=h*1.9,W=H*i.width/i.height;ctx.drawImage(i,x+w/2-W/2,y+h/2-H/2,W,H)}else img(k,x,y,w,h)}
 /*ARTE-OBJ: objetos finais (img/real/*.webp); sem arquivo, fica o desenho em código*/
