@@ -242,7 +242,7 @@ const KEY='caso_originais_v1';
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 
 /* ---------------- imagens ---------------- */
-const SRC={detF:'real/detetive-f',det:'real/detetive',cap:'real/capanga',plat:'q1/k-plataforma',caixote:'real/caixote',chao:'q1/k-chao',barril:'real/barril',vapor:'q1/i-vapor',
+const SRC={detF:'real/detetive-f',det:'real/detetive',cap:'real/capanga',bau:'real/bau',plat:'q1/k-plataforma',caixote:'real/caixote',chao:'q1/k-chao',barril:'real/barril',vapor:'q1/i-vapor',
   pag1:'q1/i-pagina1',pag2:'q1/i-pagina2',lampada:'real/lamparina',tinta1:'q1/i-tinta1',tinta2:'q1/i-tinta2',tinta3:'q1/i-tinta3',poeira:'q1/i-poeira',brilho:'q1/i-brilho',
   marimb1:'real/uru1',marimb2:'real/uru2',marimb3:'real/uru3',
   carro:'real/carro',boi:'real/boi',
@@ -264,7 +264,7 @@ function artPost(k,i){return false}
 function loadOpt(){const ps=[];Object.entries(OPTART).forEach(([k,v])=>ps.push(new Promise(r=>{const i=new Image();i.onload=()=>{r();if(artPost(k,i))return;if(k==='pags'){const w=Math.floor(i.width/2),k=240/i.height;['pag1','pag2'].forEach((n,j)=>{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=240;c.getContext('2d').drawImage(i,j*w,0,w,i.height,0,0,c.width,240);c.__real=1;IMG[n]=c});return}IMG[k]=i;const b=k==='detD'?SH.det:SH.detF;SH[k]={w:i.width/4,h:i.height,s:b.s}};i.onerror=()=>r();i.src='img/'+v+'.webp'})));
   OPTPORT.forEach(([k,v])=>ps.push(new Promise(r=>{const i=new Image();i.onload=()=>{if(PERSONAGENS[k])PERSONAGENS[k].img='img/real/'+v+'.webp';r()};i.onerror=()=>r();i.src='img/real/'+v+'.webp'})));return Promise.all(ps)}
 function loadAll(){return Promise.all(Object.entries(SRC).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;ldN++;ldShow();r()};i.onerror=()=>{IMG[k]=null;ldN++;ldShow();r()};i.src='img/'+v+'.webp'}))).then(loadOpt)}
-const SH={det:{w:192,h:204,s:0.47},cap:{w:162,h:216,s:0.46},detF:{w:188,h:231,s:.47}};
+const SH={det:{w:192,h:204,s:0.47},cap:{w:162,h:216,s:0.46},bau:{w:286,h:306,s:.40},detF:{w:188,h:231,s:.47}};
 
 /* ---------------- opções e dificuldade ---------------- */
 const OPT=Object.assign({mus:.7,sfx:.8,amb:.6,shake:true,big:false,dif:'normal'},(()=>{try{return JSON.parse(localStorage.getItem('caso_opcoes'))||{}}catch(e){return{}}})());
@@ -333,7 +333,7 @@ function sanf(m,d,t,v){const T0=AC.currentTime+t,f=midi(m),g=AC.createGain(),lp=
 MOODS.furia=Object.assign({},MOODS.tenso,{bpm:162,zab:2,zv:1.6,tri:1.6});
 function moodNow(){if(scene==='sonho')return 'sonho';if(state==='cine')return 'triste';if(bossActive&&!bossDone)return boss&&boss.hp<=1&&boss.st!=='rise'?'furia':'tenso';if(arrib&&arrib.on)return 'tenso';
   const s=Lv.sold;if(s&&!s.fin&&s.alert>.05)return 'tenso';
-  for(const e of Lv.enemies)if(e.st!=='dead'&&PLAYERS.some(q=>Math.abs(q.x-e.x)<300&&Math.abs(q.y-e.y)<160))return 'tenso';
+  for(const e of Lv.enemies)if((e.st!=='dead'&&e.st!=='hide')&&PLAYERS.some(q=>Math.abs(q.x-e.x)<300&&Math.abs(q.y-e.y)<160))return 'tenso';
   for(const u of Lv.urubus)if(u.st==='dive')return 'tenso';
   const x=PLAYERS[0].x;return x>3300&&x<5000?'interior':'calmo'}
 
@@ -446,6 +446,7 @@ function buildMain(){
   plat(6660,6810,G-130);plat(7300,7450,G-130);
   // --- capangas ---
   [[900,1200],[1550,1880],[2200,2480],[4400,4700],[5000,5260],[6050,6350]].forEach(e=>L.enemies.push(mkCap(e[0],e[1],G)));
+  [1380,2900,3800,5650].forEach(x=>L.enemies.push(mkBau(x,G)));
   // --- folhas do manuscrito ---
   [[260,G-60],[430,G-200],[640,G-60],[770,G-180],[950,G-60],
    [1180,G-60],[1360,G-190],[1540,G-60],[1770,G-205],[1960,G-60],[2180,G-185],[2400,G-60],
@@ -482,6 +483,14 @@ function buildSombra(){
   return L}
 
 function mkCap(x1,x2,y){return{x:(x1+x2)/2,y,x1,x2,dir:-1,hp:2,st:'walk',t:0,cd:0,an:Math.random()*4,w:34,h:92}}
+/*BAU-EMBOSCADA*/
+function mkBau(x,y){return Object.assign(mkCap(x-260,x+260,y),{x:x,bau:1,st:'hide',w:46,h:96,chase:true,sp:1.12})}
+function drawBau(e){const M=SH.bau;if(!IMG.bau)return;let f,sc=1,dy=0,dx=0;
+  if(e.st==='hide'){f=7;sc=.8}
+  else if(e.st==='pop'){const u=Math.min(1,e.t/.5);f=e.t<.14?7:0;sc=.8+.2*Math.min(1,u*2.2);dy=-Math.sin(Math.min(1,u*1.6)*Math.PI)*46;if(e.t<.14)dx=Math.sin(e.t*140)*3}
+  else if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;else f=[1,2,3,2][Math.floor(e.an)%4];
+  sheet('bau',{w:M.w,h:M.h,s:M.s*sc},f,e.x+dx,e.y+dy,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
+function bauPop(e){const tp=nearestP(e.x,e.y);e.st='pop';e.t=0;e.dir=tp.x<e.x?-1:1;SFX.crack();SFX.hit();puff(e.x,e.y,.5);if(typeof shake==='number')shake=Math.max(shake,.3)}
 const onGround=x=>Lv.grounds.some(g=>x>=g[0]&&x<=g[1]);
 
 /* ================== JOGADOR ================== */
@@ -585,6 +594,8 @@ function drawAvisos(){const now=performance.now();avisos=avisos.filter(a=>now-a.
 function updEnemies(dt){
   for(const e of Lv.enemies){
     e.an+=dt*8;
+    if(e.bau&&e.st==='hide'){const tp=nearestP(e.x,e.y);if(Math.abs(tp.x-e.x)<170&&Math.abs(tp.y-e.y)<90)bauPop(e);continue}
+    if(e.bau&&e.st==='pop'){e.t+=dt;if(e.t>.5){e.st='walk';e.cd=.15}continue}
     if(e.st==='dead'){e.t+=dt;continue}
     if(e.st==='stun'){e.t-=dt;if(e.t<=0)e.st='walk';continue}
     if(e.st==='atk'){e.t+=dt;if(e.tgt==='fam'&&!e.fhit&&e.t>.28&&famOn()&&Math.abs(FAM.x-(e.x+e.dir*35))<60){e.fhit=true;famHit(15,'Um capanga atacou a família!')}if(e.t>.6){e.st='walk';e.cd=1.1}continue}
@@ -596,7 +607,7 @@ function updEnemies(dt){
 }
 function hazards(){
   const pb=pbox();hazEngenho(pb);
-  for(const e of Lv.enemies){if(e.st==='dead')continue;
+  for(const e of Lv.enemies){if(e.st==='dead'||e.st==='hide'||e.st==='pop')continue;
     if(e.st==='atk'&&e.t>.28&&e.t<.5&&P.inv<=0){const hb={x:e.dir>0?e.x:e.x-70,y:e.y-80,w:70,h:60};if(boxHit(hb,pb)){damage();continue}}
     const eb={x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h};
     if(boxHit(pb,eb)){if(P.vy>80&&P.y-eb.y<26){killEnemy(e,true);P.vy=(K.jump||K.up)?-700:-480;P.jumps=1}else if(e.st!=='stun')damage()}}
@@ -624,7 +635,7 @@ function updVents(dt){for(const v of Lv.vents){const t=(T+v.ph)%v.per;const was=
 /* ---------------- projéteis ---------------- */
 function updProjs(dt){
   for(const p of projs){if(p.kind==='lapis'){updLapis(p,dt);continue}if(p.kind==='bomba'){updBomba(p,dt);continue}p.x+=p.vx*dt;p.life-=dt;p.rot+=dt*14;const pb={x:p.x-12,y:p.y-8,w:24,h:16};
-    for(const e of Lv.enemies){if(e.st==='dead')continue;if(boxHit(pb,{x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h})){p.life=0;e.hp--;SFX.hit();ink(p.x,p.y,4);if(e.hp<=0)killEnemy(e);else{e.st='stun';e.t=.35;e.x+=p.dir*10}break}}
+    for(const e of Lv.enemies){if(e.st==='dead'||e.st==='hide'||e.st==='pop')continue;if(boxHit(pb,{x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h})){p.life=0;e.hp--;SFX.hit();ink(p.x,p.y,4);if(e.hp<=0)killEnemy(e);else{e.st='stun';e.t=.35;e.x+=p.dir*10}break}}
     if(p.life>0)for(const u of Lv.urubus){if(u.st!=='dead'&&boxHit(pb,{x:u.x-28,y:u.y-24,w:56,h:38})){p.life=0;killUrubu(u);break}}
     if(p.life>0&&arrib)for(const b of arrib.birds){if(b.st!=='flee'&&boxHit(pb,{x:b.x-20,y:b.y-30,w:40,h:34})){p.life=0;scareBird(b);break}}
     const s=Lv.sold;if(p.life>0&&s&&!s.fin&&!s.gone&&boxHit(pb,{x:s.x-20,y:s.y-110,w:40,h:110})){p.life=0;s.alert=Math.min(.95,s.alert+.5);floatTxt(s.x,s.y-130,'Desafasta!');if(!updProjs.tip){updProjs.tip=1;toast('O papel bate na farda e cai. Contra o governo, papel não adianta: melhor não ser visto.')}}
@@ -1281,7 +1292,7 @@ function drawCommon(){
   for(const s of Lv.spikes){ctx.save();ctx.translate(s.x,G+2);ctx.scale(1+Math.sin(RT*3+s.x)*.04,1);img('cobra',-30,-46,60,46);ctx.restore()}
   drawCacto();
   drawBaleia();
-  for(const e of Lv.enemies){let f=[1,2,3,2][Math.floor(e.an)%4];if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
+  for(const e of Lv.enemies){if(e.bau){drawBau(e);continue}let f=[1,2,3,2][Math.floor(e.an)%4];if(e.st==='atk')f=e.t<.28?4:5;else if(e.st==='stun')f=6;else if(e.st==='dead')f=7;sheet('cap'+SIL(),SH.cap,f,e.x,e.y,e.dir>0,e.st==='dead'?Math.max(0,1-e.t/.7):1)}
   for(const u of Lv.urubus){const k='marimb'+(1+Math.floor(u.an*2)%3)+SIL(),im=IMG[k];if(!im)continue;const w=im.width*.42,h=im.height*.42;ctx.save();ctx.translate(u.x,u.y);if(u.dir<0)ctx.scale(-1,1);if(u.st==='dead')ctx.rotate(.7);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
   for(const k of Lv.rocks){ctx.save();ctx.translate(k.x,k.y-22);ctx.rotate(k.rot);img('barril',-19,-24,38,48);ctx.restore()}
   if(arrib)for(const b of arrib.birds){const k=b.st==='drink'?'arr3':['arr1','arr2'][Math.floor(b.an)%2],im=IMG[k];if(!im)continue;const w=im.width*.32,h=im.height*.32;ctx.save();ctx.translate(b.x,b.y-h/2);if((b.f||1)<0)ctx.scale(-1,1);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore()}
@@ -1471,7 +1482,7 @@ function bossPress(n){const b=boss;if(!b||!bossActive||bossDone||!['idle','spine
   if(b.press>=100){b.press=0;b.st='stun';b.t=0;b.hy=0;b.cyc++;b.spines=[];toast('O arame afrouxou! A Cerca cambaleou: os mourões vão abrir mais cedo.');bossSay('Ei! Assim não vale!');SFX.stomp();shake=.4}}
 function sprayRect(){return{x:P.face>0?P.x+12:P.x-182,y:P.y-96,w:170,h:90}}
 function sprayEffects(dt){const r=sprayRect();
-  for(const e of Lv.enemies){if(e.st==='dead')continue;if(boxHit(r,{x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h})){e.st='stun';e.t=.25;e.x=clamp(e.x+P.face*110*dt,e.x1,e.x2)}}
+  for(const e of Lv.enemies){if(e.st==='dead'||e.st==='hide'||e.st==='pop')continue;if(boxHit(r,{x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h})){e.st='stun';e.t=.25;e.x=clamp(e.x+P.face*110*dt,e.x1,e.x2)}}
   for(const u of Lv.urubus){if((u.st==='fly'||u.st==='dive')&&boxHit(r,{x:u.x-26,y:u.y-22,w:52,h:34})){u.st='up';u.t=0;u.cd=2.5}}
   if(arrib)for(const b of arrib.birds)if(b.st!=='flee'&&boxHit(r,{x:b.x-20,y:b.y-30,w:40,h:34}))scareBird(b);
   const s=Lv.sold;if(s&&!s.fin&&!s.gone&&boxHit(r,{x:s.x-20,y:s.y-110,w:40,h:110}))s.alert=Math.min(.95,s.alert+dt);
@@ -1481,7 +1492,7 @@ function updLapis(p,dt){p.life-=dt;p.rot+=dt*22;const o=p.owner;
   if(p.leg===0){p.vx-=p.dir*950*dt;p.x+=p.vx*dt;if(p.vx*p.dir<=0){p.leg=1;p.hits.clear()}}
   else{const dx=o.x-p.x,dy=(o.y-56)-p.y;p.vx+=Math.sign(dx)*1500*dt;p.vx=clamp(p.vx,-700,700);p.x+=p.vx*dt;p.y+=dy*Math.min(1,dt*5);if(Math.abs(dx)<26&&Math.abs(dy)<50){p.life=0;SFX.key()}}
   const pb={x:p.x-15,y:p.y-8,w:30,h:16},once=o2=>{if(p.hits.has(o2))return false;p.hits.add(o2);return true};
-  for(const e of Lv.enemies){if(e.st==='dead')continue;if(boxHit(pb,{x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h})&&once(e)){e.hp--;SFX.hit();ink(p.x,p.y,4);if(e.hp<=0)killEnemy(e);else{e.st='stun';e.t=.35}}}
+  for(const e of Lv.enemies){if(e.st==='dead'||e.st==='hide'||e.st==='pop')continue;if(boxHit(pb,{x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h})&&once(e)){e.hp--;SFX.hit();ink(p.x,p.y,4);if(e.hp<=0)killEnemy(e);else{e.st='stun';e.t=.35}}}
   for(const u of Lv.urubus){if(u.st!=='dead'&&boxHit(pb,{x:u.x-28,y:u.y-24,w:56,h:38})&&once(u))killUrubu(u)}
   if(arrib)for(const b of arrib.birds)if(b.st!=='flee'&&boxHit(pb,{x:b.x-20,y:b.y-30,w:40,h:34}))scareBird(b);
   const ct=Lv.cacto;if(ct&&!ct.broken&&boxHit(pb,{x:ct.x-22,y:G-70,w:44,h:70}))breakCacto();
@@ -1492,7 +1503,7 @@ function updBomba(p,dt){p.life-=dt;p.x+=p.vx*dt;p.vy+=900*dt;p.y+=p.vy*dt;p.rot+
   const hitB=boss&&bossActive&&!bossDone&&boxHit({x:p.x-16,y:p.y-16,w:32,h:32},bossBox());if(hitB||p.y>=G-10||p.life<=0){p.life=0;explodeConta(p,hitB)}}
 function explodeConta(p,hitB){SFX.slam();SFX.win();shake=.7;floatTxt(p.x,p.y-60,'CONTA CERTA!');ink(p.x,p.y,24);
   for(let i=0;i<24;i++)parts.push({img:Math.random()<.5?'pag1':'pag2',x:p.x,y:p.y,vx:(Math.random()-.5)*700,vy:-Math.random()*600,life:1.8,rot:Math.random()*6,vr:(Math.random()-.5)*10,s:.05+Math.random()*.04,g:900});
-  for(const e of Lv.enemies)if(e.st!=='dead'&&Math.abs(e.x-p.x)<170)killEnemy(e);
+  for(const e of Lv.enemies)if((e.st!=='dead'&&e.st!=='hide')&&Math.abs(e.x-p.x)<170)killEnemy(e);
   for(const u of Lv.urubus)if(u.st!=='dead'&&Math.hypot(u.x-p.x,u.y-p.y)<220)killUrubu(u);
   const b=boss;if(hitB&&b&&!['dead','quiz','rise','intro','conta','open'].includes(b.st)){b.hy=0;b.spines=[];b.flash=.6;toast('A conta certa explodiu no livro-caixa! Ele abriu na marra.');bossSay('Minha contabilidade!!');openBook()}}
 function drawArmaIco(k,x,y,s=1){if(armaR(k,x,y,s))return;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineWidth=2;ctx.strokeStyle='#2b1a0d';
