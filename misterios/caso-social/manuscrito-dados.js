@@ -1,0 +1,73 @@
+/* O Dicionário do Senhor — Caso 7 (O Navio Negreiro, A Escrava Isaura, prefácio de Os Miseráveis; domínio público). Aspas = trechos conferidos em dados.js.
+   sup:1 = eufemismo que esconde a violência; sup:0 = o nome certo, a verdade. Tema grave: sem piada com a escravidão. */
+window.MANU={
+cfg:{key:'social_manuscrito_v1',caso:'Caso 7',titulo:'O Dicionário do Senhor',obra:'<i>O Navio Negreiro</i>, <i>A Escrava Isaura</i> e o prefácio de <i>Os Miseráveis</i>',
+ abre:'Leôncio escreve um dicionário em que cada violência ganha um nome bonito. <b>As palavras dele fecham o caminho.</b> Risque o disfarce. O que é verdade não se risca.',
+ alvo:'eufemismo',fato:'verdade',pistas:'“carga”, “peças”, “correção”, “bom senhor”, “favor”',medidor:'Silêncio',txMax:'O dicionário abafou as vozes. Releia: <b>a palavra mostra ou esconde a violência?</b>',txSombra:'Uma palavra bonita escondeu uma violência.',
+ vil:{nome:'Leôncio',curto:'Leôncio',spr:'leoncio'},onda:'img/kit/onda.webp',sombra:['img/kit/murmurio.webp',3,120,40],homem:['img/kit/capataz.webp',4,170],
+ nomes:{leoncio:['Leôncio','m'],isaura:['Isaura','f'],malvina:['Malvina','f'],alvaro:['Álvaro','m'],poeta:['O Poeta','m'],hugo:['O velho escritor','v'],capataz:['Capataz','m','img/kit/capataz.webp']},
+ riso:['Isso é verdade. E a verdade não se risca.','O senhor quase apagou o que precisava ficar.','Leia de novo: aqui a palavra não esconde nada.'],
+ queda:['O caminho cedeu. Levante-se e continue.','Mais uma armadilha do dicionário.','Ele conta com o seu cansaço.'],
+ boa:['Quem lhe deu licença para trocar as minhas palavras?','Fale baixo! Os convidados podem ouvir.','Esse nome não se diz nesta casa!'],
+ fase:['Tenho outras palavras. Tenho a lei do meu lado!','Ninguém vai acreditar neles!'],
+ escrever:'Escolha um eufemismo do dicionário de Leôncio e escreva o nome certo do que ele esconde. Que efeito a troca produz em quem lê? Existe eufemismo parecido hoje?',
+ atos:[
+ {t:'A fazenda das palavras bonitas',cap:'A Escrava Isaura',bg:'img/bg-fazenda.webp',par:'malvina',vigia:{spr:'capataz',h:168,flagra:'Capataz: “Quem está aí? Ninguém circula sem ordem!”'},pede:'“Malvina, fale com o capataz!”',pressa:'Basta. Vou escrever mais depressa do que vocês leem.',
+  papo:[['c','Leve estas cartas à vila. Agora.'],['j','Mas o senhor Leôncio mandou vigiar…'],['c','E eu estou mandando levar.'],['j','Sim, senhora.']],
+  ini:[['narr','Brasil, segundo reinado. A escravidão é lei, e quem lucra com ela escolhe com cuidado as palavras.'],['vil','Aqui todos são bem tratados. Está escrito no meu dicionário.'],['det','Então vim ler o que o dicionário esconde.']],
+  enc:[['malvina','Meu marido chama de “cuidado” o que ele faz com Isaura.'],['det','E como a senhora chama?'],['malvina','De perseguição. Demorei a dizer a palavra em voz alta.']],
+  esc:{q:'O que você responde a Malvina?',o:[['“Vamos ouvir o que Isaura quer.”',2,[['malvina','Ninguém nesta casa perguntou isso. Venha, eu afasto o capataz.']]],['“Talvez ele tenha boas intenções.”',-1,[['malvina','Boa intenção não tranca ninguém. O senhor também está usando o dicionário dele.']]],['“A senhora pode me ajudar a passar?”',1,[['malvina','Posso. É pouco, mas é um começo.']]]]}},
+ {t:'O sarau',cap:'A Escrava Isaura, XI',bg:'img/bg-sarau.webp',chao:505,abre:'Uma festa de gente rica. Isaura está no salão, fugida, sob outro nome. Leôncio pode chegar a qualquer momento.',ic:'🎼',disf:'a pasta de partituras',parado:'O músico parou de tocar? Mostre essa pasta.',flagra:'Leôncio: “Revistem o salão! Ninguém sai!”',
+  elenco:[['isaura',600],['alvaro',690],['poeta',1290],['hugo',1380],['malvina',2080]],
+  ini:[['vil','Uma festa tão fina. Seria uma pena alguém dizer a palavra errada.'],['det','Vou entre os músicos. Hoje quero ouvir mais do que falar.']]},
+ {t:'No convés',cap:'O Navio Negreiro',bg:'img/bg-navio.webp',mod:{balanco:70},regra:'<p>Castro Alves escreveu para que ninguém pudesse fingir que não sabia. O mar joga o navio, as palavras de Leôncio tentam cobrir o crime, e você corre para que o poema seja ouvido.</p>',pego:'O mar cobriu a voz',perto:'O mar avançou!',fuja:'Leve o poema:',
+  ini:[['poeta','No porão há gente. Nos papéis do capitão está escrito “carga”.'],['det','Então é por aí que a gente começa.'],['narr','O convés balança. O poema precisa chegar à terra.']]},
+ {t:'O nome certo das coisas',cap:'Diante de todos',bg:'img/bg-sarau.webp',nota:'As frases entre aspas são de Castro Alves e Bernardo Guimarães. Muitas são denúncia: denúncia não se risca.',
+  ini:[['vil','Diante dos meus convidados o senhor vai medir as palavras.'],['det','Vou. Com as medidas certas.']]}
+ ]},
+aviso:'O dicionário de Leôncio e as falas são invenção do jogo. Só é dos livros o que aparece entre aspas com a obra. A escravidão foi um crime contra milhões de pessoas; estes textos foram escritos por autores livres, e quase não trazem a voz das pessoas escravizadas.',
+FR:{
+ muro:[{t:'As *peças* ficam guardadas atrás deste muro.',sup:1,e:'“Peças” eram pessoas. A palavra as transforma em objeto.'},{t:'É só uma *medida de correção*.',sup:1,e:'“Correção” esconde castigo e tortura.'},{t:'Fechei a porta *para o bem dela*.',sup:1,e:'Trancar alguém não é cuidado. É prisão.'}],
+ buracoS:[{t:'Houve uma *pequena perda de carga* no caminho.',sup:1,e:'“Perda de carga” queria dizer pessoas mortas.'},{t:'Foi um *incidente lamentável*, nada mais.',sup:1,e:'“Incidente” apaga quem fez e quem sofreu.'}],
+ buraco:[{t:'A enxurrada abriu uma vala no terreiro.',sup:0,e:'Descreve o caminho. Pule.'},{t:'Uma tábua do piso quebrou.',sup:0,e:'É o que aconteceu. Pule.'}],
+ bau:[{t:'Um baú de viagem ficou no caminho.',sup:0,e:'Só descreve. Pule.'},{t:'Deixaram uma arca atravessada na passagem.',sup:0,e:'Descrição. Pule.'}],
+ sombra:[{t:'Aqui *todos são da família*.',sup:1,e:'Ninguém é dono da própria família. A frase esconde a escravidão.'},{t:'Um *bom senhor* não precisa explicar nada.',sup:1,e:'“Bom senhor” disfarça a posse de pessoas.'}],
+ homem:[{t:'O capataz fazia a ronda com a lanterna.',sup:0,e:'É verdade, e é perigo. Use a esquiva.'},{t:'Um vigia atravessou o caminho.',sup:0,e:'Aconteceu. Desvie.'}],
+ ponte:[{t:'Mandei pôr tábuas, *por pura bondade*.',sup:1,boa:1,e:'A bondade era disfarce, mas as tábuas serviam a você.'},{t:'Abri uma passagem, *como favor*.',sup:1,boa:1,e:'Favor não é direito, mas agora você precisava passar.'}]},
+PAG:[
+ {a:0,cap:'A Escrava Isaura, III',t:'“Leôncio era um digno herdeiro de todos os maus instintos e da brutal devassidão do comendador.”',d:'O narrador diz quem ele é, sem eufemismo.'},
+ {a:0,cap:'A Escrava Isaura, VIII',t:'“[...] teu pai havia feito promessa solene ao pai de Isaura de dar-lhe alforria [...]”',d:'A liberdade aparece como promessa de um senhor, e não como direito.'},
+ {a:0,cap:'A Escrava Isaura, IX',t:'“[...] da roça para o tronco, do tronco para o pelourinho [...]”',d:'O caminho da violência, com os nomes certos.'},
+ {a:1,cap:'A Escrava Isaura, I',t:'“A tez é como o marfim do teclado, alva que não deslumbra,”',d:'O autor fez a heroína quase branca para comover o leitor branco da época.'},
+ {a:1,cap:'A Escrava Isaura, XI',t:'“[...] eu pobre escrava, no meio dos saráos dos ricos e dos fidalgos!...”',d:'Isaura diz a palavra que a festa esconde.'},
+ {a:1,cap:'A Escrava Isaura, XI',t:'“[...] abolicionista exaltado, e não o era só em palavras.”',d:'Álvaro age. Repare: a ação do livro fica com o herói branco.'},
+ {a:2,cap:'O Navio Negreiro, I',t:'“’Stamos em pleno mar... Doudo no espaço / Brinca o luar — dourada borboleta;”',d:'A beleza do começo aumenta o choque do que vem depois.'},
+ {a:2,cap:'O Navio Negreiro, V',t:'“Senhor Deus dos desgraçados! / Dizei-me vós, Senhor Deus,”',d:'O poeta cobra uma resposta: é a apóstrofe.'},
+ {a:2,cap:'O Navio Negreiro, VI',t:'“Existe um povo que a bandeira empresta / P’ra cobrir tanta infâmia e cobardia!...”',d:'A denúncia tem endereço: o próprio país.'}],
+CONV:[
+ {q:['isaura','alvaro'],x:640,cap:'A Escrava Isaura',f:[[0,'O meu nome aqui não é o meu nome.'],[1,'De quem a senhora se esconde?'],[0,'De quem diz que é meu dono.']],n:['A moça','se afastou','da fazenda,','ingrata,','e abusou','da minha confiança.'],c:[3,4,5],e:'Ela fugiu do cativeiro. “Ingrata” e “abusou da confiança” põem a culpa em quem sofreu.'},
+ {q:['poeta','hugo'],x:1330,cap:'Conversa criada para o jogo',f:[[0,'No meu poema, o navio leva gente acorrentada.'],[1,'E nos documentos?'],[0,'Nos documentos, leva mercadoria.']],n:['O navio','levou','mercadoria,','em boas condições,','da África ao Brasil.'],c:[2,3],e:'Levou pessoas, à força. “Mercadoria em boas condições” é o eufemismo do crime.'},
+ {q:['malvina','isaura'],x:2060,cap:'A Escrava Isaura',f:[[0,'Pedi a Leôncio que cumprisse a promessa da sua alforria.'],[1,'E ele?'],[0,'Riu. Disse que promessa não é lei.']],n:['Minha mulher','pediu a alforria.','Com toda a paciência,','eu disse que não','era o momento.'],c:[2,4],e:'Ele riu e negou. “Paciência” e “não era o momento” maquiam a recusa.'},
+ {q:['alvaro','poeta'],x:980,cap:'Conversa criada para o jogo',f:[[0,'Libertei os que trabalhavam para mim. Agora ganham salário.'],[1,'E os vizinhos?'],[0,'Dizem que eu estraguei o negócio deles.']],n:['Álvaro','libertou','os trabalhadores,','um gesto perigoso','que perturba','a harmonia da região.'],c:[3,4,5],e:'“Harmonia” era o nome que davam ao silêncio de quem era escravizado.'}],
+DUELO:[
+ {t:'A mercadoria chegou com pequenas avarias.',sup:1,e:'Eram pessoas feridas. O eufemismo esconde o crime.'},
+ {t:'Apliquei apenas a disciplina necessária.',sup:1,e:'“Disciplina” esconde tortura.'},
+ {t:'Eles são felizes aqui, veja como cantam.',sup:1,e:'Canto não é prova de felicidade. É disfarce para o cativeiro.'},
+ {t:'Dei a ela tudo, até educação.',sup:1,e:'Menos a liberdade. O “dei tudo” esconde o que falta.'},
+ {t:'É um costume antigo e respeitável.',sup:1,e:'Chamar a escravidão de costume a torna aceitável.'},
+ {t:'Não houve fuga, houve um mal-entendido.',sup:1,e:'Ela fugiu, e tinha razão. A palavra tira a vontade dela.'},
+ {t:'“da roça para o tronco, do tronco para o pelourinho”',sup:0,e:'Os nomes certos da violência. Não se risca.'},
+ {t:'“P’ra cobrir tanta infâmia e cobardia!...”',sup:0,e:'É denúncia: Castro Alves não esconde nada.'},
+ {t:'“Senhor Deus dos desgraçados!”',sup:0,e:'O poeta cobra uma resposta em voz alta. É verdade gritada.'},
+ {t:'Pessoas foram acorrentadas no porão.',sup:0,e:'É a verdade que o dicionário quer apagar.'},
+ {t:'A escravidão era lei no Brasil até 1888.',sup:0,e:'Fato histórico.'}],
+CONTRA:[
+ {b:'Isaura sempre teve a promessa de ser livre. Do que reclama?',o:[3,1,6],c:1,e:'Era só promessa de um senhor a outro, nunca cumprida. Liberdade não é favor.'},
+ {b:'Nesta casa não há castigo. Há correção.',o:[2,5,7],c:0,e:'“Da roça para o tronco, do tronco para o pelourinho”: o livro dá os nomes certos.'},
+ {b:'O país não tem nada com isso. São negócios particulares.',o:[4,0,8],c:2,e:'Castro Alves acusa a bandeira, isto é, o país inteiro.'}],
+FINAIS:{q:'O que a literatura abolicionista fez pelas pessoas escravizadas?',o:[
+ {b:'<b>Acabou com a escravidão sozinha.</b>',t:'A página que faltou',f:[['alvaro','Os livros ajudaram. Mas quem lutou primeiro foi quem estava preso.'],['narr','Fugas, quilombos, revoltas, compra da alforria, irmandades. Isso não estava no salão.']],l:'Os textos comoveram leitores, mas a luta principal foi das próprias pessoas negras, escravizadas e livres.'},
+ {b:'<b>Nada.</b> Eram só palavras.',t:'O dicionário intacto',f:[['vil','Exatamente. Palavras não valem nada. Por isso eu cuidava tanto das minhas.'],['det','Se não valessem, o senhor não teria tanto medo delas.']],l:'Se palavra não valesse nada, ninguém gastaria tanto esforço para esconder a violência com eufemismo.'},
+ {b:'<b>Denunciou, com limites.</b>',t:'O nome certo',f:[['vil','Limites! Está vendo? Nem eles eram perfeitos.'],['isaura','Não eram. E, mesmo assim, chamaram o crime de crime.'],['narr','O dicionário fecha. Alguém escreve na capa: “corrigido”.']],l:'É a leitura mais sustentada: a denúncia foi importante, mas quase sempre falou no lugar das pessoas escravizadas, e até clareou a pele da heroína.'}],
+ secreto:[['isaura','Você perguntou o que eu queria.'],['isaura','Eu queria contar a minha história sem que ninguém precisasse me emprestar a voz.'],['narr','A última página fica em branco. Desta vez, de propósito: é para quem não pôde escrever.']]}
+};
