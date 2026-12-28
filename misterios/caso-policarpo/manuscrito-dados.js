@@ -1,0 +1,73 @@
+/* O Requerimento — Caso 13 (Triste Fim de Policarpo Quaresma, Lima Barreto, domínio público). Aspas = trechos conferidos em dados.js.
+   sup:1 = enrolação (linguagem burocrática vazia, que esconde quem decide e o que vai acontecer); sup:0 = fato. */
+window.MANU={
+cfg:{key:'policarpo_manuscrito_v1',caso:'Caso 13',titulo:'O Requerimento',volta:'../index.html',voltaT:'Arquivo de Mistérios',obra:'<i>Triste Fim de Policarpo Quaresma</i>, Lima Barreto',
+ abre:'Policarpo Quaresma quer consertar o Brasil. O Doutor Despacho, feito de papel e fita vermelha, tem outra ideia: <b>o que ele escreve em “burocratês” vira obstáculo</b>. Descubra as frases que falam bonito e não dizem nada.',
+ alvo:'enrolação',fato:'fato',pistas:'“providências serão tomadas”, “oportunamente”, “consta que”, “não é da nossa alçada”',medidor:'Papelada',txMax:'Você foi arquivado na letra Z. Releia: <b>a frase diz quem fez o quê, ou só enrola?</b>',txSombra:'A papelada passou por cima de você.',
+ vil:{nome:'Doutor Despacho',curto:'Despacho',spr:'despacho',gr:410},onda:'img/kit/onda.webp',sombra:['img/kit/vulto.webp',4,168],homem:['img/kit/continuo.webp',4,168],cai:['img/kit/carimbo.webp'],
+ nomes:{despacho:['Doutor Despacho','m'],policarpo:['Policarpo Quaresma','m'],ricardo:['Ricardo Coração dos Outros','m'],olga:['Olga','f'],albernaz:['General Albernaz','m'],anastacio:['Anastácio','m'],floriano:['Marechal Floriano','m'],continuo:['Contínuo','m','img/kit/continuo.webp']},
+ riso:['Isso aconteceu, meu caro! Em três vias!','Riscou um fato. Volte para o fim da fila.','Nem tudo o que eu carimbo é conversa!'],
+ queda:['Caiu no arquivo morto. Quase vivo.','O buraco está previsto no regulamento.','Levante. O expediente termina às quatro.'],
+ boa:['Sem firma reconhecida isso não vale!','Quem autorizou o senhor a entender?','Vou abrir um inquérito contra essa caneta!'],
+ fase:['Indeferido! Indeferido! Indeferido!','Volte amanhã. Ou nunca!'],
+ escrever:'Reescreva em linguagem clara este aviso do Doutor Despacho: “Cumpre informar que as providências cabíveis serão oportunamente adotadas pela autoridade competente”. Diga quem vai fazer, o que vai fazer e até quando. Depois, explique o que a frase original escondia.',
+ atos:[
+ {t:'A rua de São Januário',cap:'1ª parte, caps. I a III',bg:'img/bg-rua.webp',par:'ricardo',vigia:{spr:'continuo',h:168,flagra:'Contínuo: “Parado! Cadê a senha? E a senha da senha?”'},pede:'“Ricardo, toque uma modinha!”',pressa:'A repartição fecha às quatro. Hoje, às três!',
+  papo:[['c','Isso aí é um violão? Tem licença?'],['j','É cultura nacional, meu amigo.'],['c','Cultura é no segundo andar…'],['j','Então escute só esta modinha.']],
+  ini:[['narr','Rio de Janeiro, começo da República. Toda tarde, os vizinhos acertam o relógio pela volta do Major Quaresma.'],['vil','Um funcionário pontual! Que perigo. Daqui a pouco, ele resolve alguma coisa.'],['det','E o senhor é…?'],['vil','Doutor Despacho. Para saber mais, preencha o formulário azul.']],
+  enc:[['ricardo','Boa tarde! Ricardo Coração dos Outros, violonista e poeta.'],['det','O professor de violão do Major?'],['ricardo','Ele mesmo me chamou. A vizinhança cochicha: homem sério com violão, que horror!']],
+  esc:{q:'O que você responde a Ricardo?',o:[['“O que o Major vê no violão?”',2,[['ricardo','A alma do Brasil, ele diz. Ninguém nunca me perguntou isso. Vamos, eu ajudo!']]],['“Violão não é coisa de vadio?”',-1,[['ricardo','O senhor fala igualzinho aos vizinhos. O Major, pelo menos, veio escutar antes de julgar.']]],['“Toca alguma coisa para mim?”',1,[['ricardo','Com gosto! E, se aparecer um guarda, toco mais alto.']]]]}},
+ {t:'A repartição e a biblioteca',cap:'Lembranças das três partes do livro',bg:'img/bg-reparticao.webp',chao:505,abre:'O requerimento do Major virou piada na cidade. Entre na repartição, ouça quem comenta e descubra o que aconteceu de verdade.',ic:'📎',disf:'uma pilha de processos',parado:'Por que aquela pilha de processos parou? Processo parado é normal… mas esse espirrou!',flagra:'Contínuo: “Processo com pernas! Isso não está no regulamento!”',
+  elenco:[['albernaz',600],['floriano',690],['policarpo',1290],['anastacio',1400],['olga',2080]],
+  ini:[['vil','Aqui os papéis entram, dormem e envelhecem com dignidade.'],['det','Vou carregar uma pilha de processos. Ninguém olha para quem trabalha.'],['vil','Exato! Quer dizer… quem disse isso?']]},
+ {t:'O sítio Sossego',cap:'2ª parte',bg:'img/bg-sitio.webp',regra:'<p>Quaresma foi plantar para provar que a terra é boa. A safra está pronta, mas lá vem a onda de intimações, multas e guias de imposto. Corra com as laranjas até a estação.</p>',pego:'A papelada alcançou você',perto:'Mais papel atrás!',fuja:'Salve a safra:',mod:{cai:[3.6,5.4],caiu:'Carimbo! Olhe a sombra no chão.'},
+  ini:[['policarpo','A terra é boa. Já as saúvas não leram os meus livros.'],['anastacio','Formiga a gente enfrenta, seu Major. Papel é que não acaba.'],['det','Então eu levo a safra. Corram!']]},
+ {t:'A ilha à noite',cap:'3ª parte, cap. V',bg:'img/bg-ilha.webp',mod:{cai:[4.2,6],caiu:'Carimbo! Saia da sombra.'},nota:'As frases entre aspas são de Lima Barreto. No livro, Quaresma é preso depois de protestar por carta contra o que fizeram com os prisioneiros. Aqui, você discute quem o condenou.',
+  ini:[['policarpo','Escrevi ao presidente contando o que vi com os prisioneiros. A resposta foi esta cela.'],['vil','Consta que se decidiu. Quem decidiu? Ora, decidiu-se!'],['det','Toda frase tem sujeito, doutor. Vamos achar o seu.']]}
+ ]},
+aviso:'O Doutor Despacho e as frases que ele carimba são invenção do jogo, assim como as conversas. Só é de Lima Barreto o que aparece entre aspas com o capítulo. A corrida com a safra é adaptada: no livro, a papelada chega devagar, e é por isso que cansa.',
+FR:{
+ muro:[{t:'As *providências cabíveis* serão tomadas.',sup:1,e:'Quais providências? Quem toma? Quando? A frase não diz.'},{t:'O assunto será visto *oportunamente*.',sup:1,e:'“Oportunamente” é um nunca de gravata.'},{t:'Isso *não é da nossa alçada*.',sup:1,e:'Empurra o problema sem dizer de quem é.'}],
+ buracoS:[{t:'*Consta que* o chão se encontra em estudo.',sup:1,e:'“Consta” onde? Falta a fonte.'},{t:'*Decidiu-se* que não há buraco.',sup:1,e:'Quem decidiu? O sujeito foi escondido.'}],
+ buraco:[{t:'A chuva abriu um buraco na rua.',sup:0,e:'Fato claro: quem fez e o que fez. Pule.'},{t:'As saúvas cavaram o caminho.',sup:0,e:'Fato, e o livro confirma as saúvas. Pule.'}],
+ bau:[{t:'Um carregador deixou um caixote no caminho.',sup:0,e:'A frase diz quem e o quê. Pule.'},{t:'Há uma pilha de livros na calçada.',sup:0,e:'Só descreve. Pule.'}],
+ sombra:[{t:'*A quem de direito*, para os devidos fins.',sup:1,e:'Que direito? Que fins? Fórmula vazia.'},{t:'O interessado *deverá aguardar*.',sup:1,e:'Aguardar o quê, e até quando?'}],
+ homem:[{t:'O contínuo passou com os processos.',sup:0,e:'Fato. Use a esquiva.'},{t:'O carteiro traz uma intimação.',sup:0,e:'Fato. Saia da frente.'}],
+ ponte:[{t:'*Em caráter provisório*, instale-se uma tábua.',sup:1,boa:1,e:'Enrolação, sim, mas a tábua servia a você!'},{t:'*Fica o público autorizado* a não cair.',sup:1,boa:1,e:'Ninguém precisa de licença para isso. Mas a ponte era boa!'}]},
+PAG:[
+ {a:0,cap:'1ª parte, I',t:'“Como de hábito, Policarpo Quaresma, mais conhecido por Major Quaresma, bateu em casa às quatro e quinze da tarde.”',d:'O hábito e a hora exata já desenham o personagem: metódico.'},
+ {a:0,cap:'1ª parte, I',t:'“Quaresma era antes de tudo brasileiro.”',d:'O amor à pátria vem antes de tudo. É virtude ou exagero?'},
+ {a:0,cap:'1ª parte, IV',t:'“[...] certo de que a língua portuguesa é emprestada ao Brasil [...]”',d:'No requerimento, ele pede o tupi-guarani como língua oficial.'},
+ {a:1,cap:'1ª parte, IV',t:'“O diretor não reparou, assinou e o tupinambá foi dar ao ministério.”',d:'O chefe assina sem ler. De quem ri o narrador?'},
+ {a:1,cap:'1ª parte, IV',t:'“Considere-se suspenso, até segunda ordem.”',d:'Uma ordem curta. Repare no verbo, que não diz quem manda.'},
+ {a:1,cap:'1ª parte, IV',t:'“[...] a suspeita de que Quaresma estivesse doido foi tomando foros de certeza [...]”',d:'O boato repetido vira verdade.'},
+ {a:2,cap:'2ª parte, IV',t:'“Quase todas as laranjeiras estavam negras de imensas saúvas.”',d:'A terra real não é a dos livros ufanistas.'},
+ {a:2,cap:'2ª parte, IV',t:'“Como era possível fazer prosperar a agricultura, com tantas barreiras e impostos?”',d:'Quaresma começa a ver os problemas do país.'},
+ {a:2,cap:'3ª parte, V',t:'“A pátria que quisera ter era um mito; era um fantasma criado por ele no silêncio do seu gabinete.”',d:'A desilusão: ele amava um país de papel.'}],
+CONV:[
+ {q:['albernaz','floriano'],x:640,cap:'Conversa criada a partir do livro',f:[[0,'O Quaresma pediu ao Congresso o tupi como língua oficial!'],[1,'Hum. Ele me escreveu também. Rasguei um pedaço.'],[0,'E leu, marechal?'],[1,'Li o pedaço que sobrou.']],n:['O memorial','do senhor Quaresma','foi rasgado.','Consta que','será apreciado','no momento oportuno.'],c:[3,4,5],e:'O papel foi rasgado: isso é fato. O “será apreciado” esconde que ninguém vai ler.'},
+ {q:['policarpo','anastacio'],x:1330,cap:'Conversa criada a partir do livro',f:[[0,'Passei o ofício para o tupi sem perceber, Anastácio.'],[1,'E ninguém notou?'],[0,'O diretor assinou sem ler.']],n:['O diretor','assinou','sem ler.','Houve por bem','lamentar-se','o ocorrido.'],c:[3,4,5],e:'A primeira parte diz quem errou. O resto apaga o diretor da história.'},
+ {q:['olga','anastacio'],x:2060,cap:'Conversa criada a partir do livro',f:[[0,'Por que tanta terra parada, Anastácio?'],[1,'A terra tem dono, dona Olga. Quem trabalha é que não tem terra.'],[0,'Isso não estava nos livros do meu padrinho.']],n:['Há terra','sem uso','e gente sem terra.','O tema','encontra-se','em fase de estudos.'],c:[3,4,5],e:'Olga vê um problema concreto. “Em fase de estudos” é jeito de não responder.'},
+ {q:['olga','policarpo'],x:980,cap:'Conversa criada a partir do livro',f:[[0,'Padrinho, o senhor não teme que riam?'],[1,'Quem ama a pátria não teme o riso, minha filha.'],[0,'Eu temo. Não pelo riso, mas pelo que vem depois.']],n:['A cidade','riu de Quaresma.','Cumpre esclarecer que','os risos','seguiram','os trâmites legais.'],c:[2,4,5],e:'Riram dele: fato. As fórmulas só dão ar oficial à zombaria.'}],
+DUELO:[
+ {t:'As providências cabíveis serão oportunamente tomadas.',sup:1,e:'Não diz quem, nem o quê, nem quando.'},
+ {t:'Consta que o réu é culpado.',sup:1,e:'“Consta” onde? Acusação sem fonte.'},
+ {t:'Decidiu-se pela prisão.',sup:1,e:'O “se” esconde quem mandou prender.'},
+ {t:'O pedido encontra-se em fase de análise.',sup:1,e:'Uma maneira educada de dizer que está na gaveta.'},
+ {t:'Não compete a este setor informar.',sup:1,e:'Fecha a porta e não aponta outra.'},
+ {t:'Lamenta-se profundamente o eventual transtorno.',sup:1,e:'Quem lamenta? “Eventual” ainda duvida do que houve.'},
+ {t:'“O diretor não reparou, assinou e o tupinambá foi dar ao ministério.”',sup:0,e:'O narrador diz quem fez o quê. É fato do livro.'},
+ {t:'“Quase todas as laranjeiras estavam negras de imensas saúvas.”',sup:0,e:'Descrição concreta da praga.'},
+ {t:'Quaresma pediu o tupi-guarani como língua oficial.',sup:0,e:'Fato do livro: é o requerimento.'},
+ {t:'Floriano rasgou o escrito de Quaresma.',sup:0,e:'Fato do livro, contado pelo próprio marechal em um bilhete.'},
+ {t:'“Esperemos mais, pensou ela”',sup:0,e:'É o pensamento de Olga no último parágrafo.'}],
+CONTRA:[
+ {b:'Nesta repartição, tudo é lido com o máximo cuidado!',o:[0,3,6],c:1,e:'O diretor assinou o ofício em tupi sem reparar (1ª parte, IV).'},
+ {b:'O governo só facilita a vida de quem planta.',o:[7,1,4],c:0,e:'“Tantas barreiras e impostos”: Quaresma sentiu no sítio (2ª parte, IV).'},
+ {b:'Quaresma morreu sem entender nada do Brasil.',o:[2,5,8],c:2,e:'Ele entendeu, e tarde: a pátria que ele quis “era um mito” (3ª parte, V).'}],
+FINAIS:{q:'Quem causou o triste fim de Policarpo Quaresma?',o:[
+ {b:'<b>Ele mesmo,</b> que sonhou demais.',t:'O visionário',f:[['floriano','Eu avisei: “Você, Quaresma, é um visionário…”'],['ricardo','Sonhar não é crime, marechal.']],l:'Quaresma era ingênuo e conhecia o país mais pelos livros. Mas ele é preso quando enxerga a realidade e protesta, não quando sonha.'},
+ {b:'<b>Floriano,</b> que ele tanto admirava.',t:'O bilhete rasgado',f:[['policarpo','Lutei por ele. Escrevi a ele.'],['det','E ele nem leu até o fim.']],l:'O marechal tem culpa direta, e o livro é duro com ele. Mas havia muita gente em volta que riu, assinou e calou.'},
+ {b:'<b>Um sistema</b> em que ninguém assume a decisão.',t:'O nome no papel',f:[['vil','Protesto! Quem escreveu isso? Quem assinou?'],['olga','Eu assino. Com nome e sobrenome.'],['narr','O carimbo cai no chão e, pela primeira vez, faz silêncio.']],l:'É a leitura mais sustentada: repartição, política local e governo repetem o mesmo gesto. Riem, multam, prendem, e ninguém se diz responsável.'}],
+ secreto:[['ricardo','Bati em todas as portas pelo Major. Quase todas tinham medo.'],['olga','A minha abriu.'],['narr','No último parágrafo do livro, “Esperemos mais, pensou ela”. Olga caminha para encontrar Ricardo. Agora, quem leu caminha com eles.']]}
+};
