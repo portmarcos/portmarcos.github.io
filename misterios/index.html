@@ -173,6 +173,7 @@ footer a{color:var(--muted)}
         <p style="margin-top:10px"><a href="caso-periferia/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 9, A Voz de Quem Não Tinha Voz (Literatura contemporânea e periférica) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-poetas/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 10, A Pedra, a Rosa e o Retrato (Poesia modernista pós-30) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-prosa/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 11, A Língua que Mergulha (Prosa modernista pós-45) — BNCC, plano, gabarito e atividades ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-retirantes/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 12, A Estrada dos Retirantes (crossover de quatro obras) — BNCC, plano de 50 minutos, gabarito e teste das cenas ▸</a></p>
       </div>
       <div class="panel">
         <h3>Habilidades trabalhadas</h3>
@@ -252,7 +253,12 @@ const CASOS = [
     resumo: 'Brasil, de 1946 a 1977. Um jagunço que fala, uma dona de casa que vê um cego, uma datilógrafa que mal sabe quem é. Reúna as provas em três cenas e monte a primeira página: o que muda quando a prosa mergulha?',
     tags: ['Guimarães Rosa, Clarice Lispector', 'Prosa modernista pós-45', '2º/3º ano EM', '3 cenas + redação', '~45 min'],
     save: 'caso_prosa_v1', capitulos: 6 },
-  { num: 12, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
+  { num: 12, titulo: 'A Estrada dos Retirantes', url: 'caso-retirantes/',
+    capa: 'caso-retirantes/img/capa.webp',
+    resumo: 'Chico Bento, Fabiano, Severino e Macabéa saem de quatro livros e se encontram na mesma estrada. Caminhe com cada um, devolva as páginas rasgadas e responda: o que a estrada tira, e o que ninguém consegue tirar?',
+    tags: ['O Quinze, Vidas Secas', 'Morte e Vida Severina, A Hora da Estrela', 'Crossover', '2º/3º ano EM', '~15 min'],
+    save: 'caso_retirantes_v1', capitulos: 6 },
+  { num: 13, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
 ];
 
 function lerProgresso(c){
