@@ -1,0 +1,73 @@
+/* O Homem dos Rótulos — Caso 9 (Quarto de Despejo e Torto Arado). OBRAS COM DIREITOS AUTORAIS: só resumos, nenhuma citação.
+   sup:1 = rótulo/estereótipo; sup:0 = fato. */
+window.MANU={
+cfg:{key:'periferia_manuscrito_v1',caso:'Caso 9',titulo:'O Homem dos Rótulos',obra:'<i>Quarto de Despejo</i>, Carolina Maria de Jesus, e <i>Torto Arado</i>, Itamar Vieira Junior',
+ abre:'Ele anda com uma máquina de etiquetas e cola um rótulo em cada pessoa antes de perguntar o nome. <b>Cada rótulo vira uma barreira.</b> Arranque os rótulos e escute quem fala.',
+ alvo:'rótulo',fato:'fato',pistas:'“essa gente”, “favelado é…”, “gente da roça não…”, “coisa de…”',medidor:'Rótulo',txMax:'As etiquetas cobriram os rostos. Releia: <b>ele conta algo da pessoa ou cola uma etiqueta no grupo?</b>',txSombra:'Um rótulo colou em você.',
+ vil:{nome:'O Homem dos Rótulos',curto:'o Homem dos Rótulos',spr:'fiscalR'},onda:'../caso-regional/img/kit/agua.webp',sombra:['img/kit/vulto.webp',4,164],homem:['img/kit/fiscal.webp',4,170],cai:['img/kit/entulho.webp'],planta:'../caso-prosa/img/kit/esconderijo.webp',
+ nomes:{fiscalR:['O Homem dos Rótulos','v','img/kit/fiscal.webp'],bibiana:['Bibiana','f'],belonisia:['Belonísia','f'],catadora:['Carolina','f'],vizinha:['Vizinha','f'],zeca:['Zeca Chapéu Grande','v'],povo:['Morador','m'],gerente:['Gerente','m','img/kit/fiscal.webp']},
+ riso:['Isso é fato! Etiqueta de fato não descola.','Arrancou a informação e deixou o rótulo. Parabéns.','Leia antes de puxar!'],
+ queda:['Caiu! Vou etiquetar: “distraído”.','Buraco não tem rótulo. Olhe o chão.','Mais um na categoria “caídos”.'],
+ boa:['Ei! Essa etiqueta era nova!','Sem rótulo, como é que eu vou saber quem é?','Perguntar o nome dá muito trabalho.'],
+ fase:['Tenho um rolo inteiro de etiquetas!','Agora colo duas de cada vez!'],
+ escrever:'Que rótulo já colaram em você, na sua rua ou na sua cidade? Escreva a etiqueta e, embaixo, três fatos que ela esconde.',
+ atos:[
+ {t:'A terra de Água Negra',cap:'Torto Arado (resumo)',bg:'img/bg-fazenda.webp',par:'bibiana',vigia:{spr:'gerente',h:168,flagra:'Gerente: “Quem é esse? Aqui só fica quem tem ordem.”'},pede:'“Bibiana, fale com o gerente!”',pressa:'Faltam muitas etiquetas. Vou colar depressa!',
+  papo:[['c','Quando é que vão assinar os papéis da nossa morada?'],['j','Papel? Que papel?'],['c','O que diz quem trabalhou esta terra a vida inteira.'],['j','Deixe eu… ver isso no escritório.']],
+  ini:[['narr','Chapada Diamantina. Famílias trabalham numa terra que não podem chamar de sua. Um homem chega com uma máquina de etiquetas.'],['vil','Bom dia! O senhor é o quê? Preciso saber em que gaveta colocar.'],['det','Sou alguém que ainda não disse o nome.']],
+  enc:[['bibiana','Ele já colou em mim três etiquetas, e não me perguntou nada.'],['det','E qual seria a certa?'],['bibiana','Nenhuma. Gente não é pote.']],
+  esc:{q:'O que você diz a Bibiana?',o:[['“Qual é a sua história com esta terra?”',2,[['bibiana','Minha família planta, colhe e enterra os seus aqui. Isso não cabe em etiqueta. Vamos, eu seguro o gerente.']]],['“Coitada, deve ser muito triste viver aqui.”',-1,[['bibiana','Coitada também é rótulo. Aqui tem luta, festa e fé.']]],['“Preciso passar. Você conhece o caminho?”',1,[['bibiana','Conheço. Fui eu que abri, com o meu pai.']]]]}},
+ {t:'A roda das vozes',cap:'Os dois livros (resumos)',bg:'img/bg-luta.webp',chao:505,abre:'As pessoas se juntam para conversar. O Homem dos Rótulos anda em volta tentando etiquetar cada uma.',ic:'📦',disf:'a caixa de papelão',parado:'Essa caixa não tem etiqueta. O que há dentro?',flagra:'Rótulos: “Sem classificação! Vou colar “suspeito”!”',
+  elenco:[['catadora',600],['vizinha',690],['belonisia',1290],['zeca',1380],['povo',2080]],
+  ini:[['vil','Que reunião desorganizada! Ninguém está etiquetado.'],['det','Vou de carregador de caixa. Ele olha para a caixa e esquece a pessoa.']]},
+ {t:'A enchente no Canindé',cap:'Quarto de Despejo (contexto)',bg:'img/bg-caninde.webp',regra:'<p>A favela do Canindé ficava à beira do rio Tietê, e a água invadia os barracos. Carolina escreveu em cadernos achados no lixo. Corra para salvar os cadernos da água e dos rótulos.</p>',pego:'A água alcançou você',perto:'A água subiu!',fuja:'Salve os cadernos:',
+  ini:[['catadora','A água está subindo. Meus cadernos!'],['det','Quantos são?'],['catadora','São a minha vida inteira. Corra.']]},
+ {t:'O duelo das etiquetas',cap:'Diante da roda',bg:'img/bg-luta.webp',mod:{cai:[3.6,5.4],caiu:'Entulho! Olhe a sombra no chão.'},nota:'Estas obras têm direitos autorais. Por isso, aqui não há trechos: só resumos e frases criadas para o jogo.',
+  ini:[['vil','Última chance: diga em que categoria o senhor se encaixa!'],['det','Na dos que perguntam o nome primeiro.']]}
+ ]},
+aviso:'O Homem dos Rótulos e todas as falas são invenção do jogo. <i>Quarto de Despejo</i> e <i>Torto Arado</i> têm direitos autorais: aqui há só resumos, sem citação. Leia os livros para ouvir as vozes de verdade.',
+FR:{
+ muro:[{t:'*Favelado* não entra por esta porta.',sup:1,e:'O rótulo tranca a porta antes de a pessoa falar.'},{t:'*Gente da roça* não entende de lei.',sup:1,e:'Estereótipo. Em Torto Arado, o povo se organiza pelos seus direitos.'},{t:'Catadora escrevendo? *Coisa de quem não tem o que fazer.*',sup:1,e:'Desprezo com cara de opinião. Carolina publicou um livro lido no mundo todo.'}],
+ buracoS:[{t:'*Essa gente* cava o próprio buraco.',sup:1,e:'Culpa a vítima e esconde a falta de direitos.'},{t:'Pobre *sempre* cai porque não se esforça.',sup:1,e:'“Sempre” é cola de etiqueta.'}],
+ buraco:[{t:'A água levou um pedaço da rua.',sup:0,e:'Fato. Pule.'},{t:'Não havia calçamento naquele trecho.',sup:0,e:'Fato, e diz muito sobre a cidade. Pule.'}],
+ bau:[{t:'Uma pilha de papelão esperava o carrinho.',sup:0,e:'Fato: é trabalho. Pule.'},{t:'Deixaram caixotes na passagem.',sup:0,e:'Só descreve. Pule.'}],
+ sombra:[{t:'Andando à noite? *Tipo suspeito.*',sup:1,e:'“Tipo suspeito” é rótulo, não fato.'},{t:'*Esse pessoal* só dá trabalho.',sup:1,e:'“Esse pessoal” junta todo mundo e não diz nada de ninguém.'}],
+ homem:[{t:'Um fiscal passou de casa em casa.',sup:0,e:'Fato. Use a esquiva.'},{t:'Um homem atravessou com a lanterna acesa.',sup:0,e:'Fato. Desvie.'}],
+ ponte:[{t:'*Povo assim* se vira com qualquer tábua.',sup:1,boa:1,e:'Era rótulo, mas a tábua servia a você!'},{t:'Fizeram a passagem *no jeitinho deles*.',sup:1,boa:1,e:'O tom era de desprezo. A passagem era ótima.'}]},
+PAG:[
+ {a:0,cap:'Torto Arado · resumo',t:'A família mora na fazenda Água Negra e trabalha a terra do dono em troca do direito de viver ali.',d:'Morar vira favor, e favor pode ser retirado.'},
+ {a:0,cap:'Torto Arado · resumo',t:'Ainda crianças, as irmãs encontram uma faca da avó, e um acidente deixa uma delas sem a língua.',d:'Uma irmã passa a falar pela outra.'},
+ {a:0,cap:'Torto Arado · resumo',t:'Os moradores se organizam para reivindicar a terra onde vivem.',d:'O que era favor vira direito.'},
+ {a:1,cap:'Torto Arado · resumo',t:'A comunidade pratica o jarê, e o pai das irmãs é curador.',d:'A fé é cultura e também força do grupo.'},
+ {a:1,cap:'Torto Arado · resumo',t:'A história passa de uma irmã para a outra e termina com uma voz encantada.',d:'Não há um dono da narração.'},
+ {a:1,cap:'Quarto de Despejo · resumo',t:'Carolina sustenta os filhos catando papel e ferro pelas ruas.',d:'É trabalho sem direito nenhum.'},
+ {a:2,cap:'Quarto de Despejo · resumo',t:'Ela compara a cidade a uma sala de visita, e a favela, ao quarto de despejo.',d:'A metáfora do título: o lugar do que ninguém quer ver.'},
+ {a:2,cap:'Quarto de Despejo · resumo',t:'O diário volta sempre à pergunta do que os filhos vão comer.',d:'A fome é o centro do dia.'},
+ {a:2,cap:'Quarto de Despejo · resumo',t:'À noite, Carolina escreve em cadernos que encontra. O diário é publicado em 1960.',d:'Quem era só assunto vira autora.'}],
+CONV:[
+ {q:['catadora','vizinha'],x:640,cap:'Conversa criada para o jogo',f:[[0,'Achei um caderno quase novo no lixo.'],[1,'Vai vender?'],[0,'Vou escrever. Depois eu durmo.']],n:['A catadora','achou um caderno','e escreveu nele.','Mania','de quem','quer aparecer.'],c:[3,4,5],e:'Ela escreveu: fato. “Mania de quem quer aparecer” é a etiqueta.'},
+ {q:['belonisia','zeca'],x:1330,cap:'Conversa criada para o jogo',f:[[1,'Belonísia, a roça já está plantada?'],[0,'(Ela faz que sim e mostra as mãos cheias de terra.)'],[1,'Essa aí fala com a terra melhor do que muito doutor.']],n:['Belonísia','plantou a roça.','É muda,','logo','não entende nada.'],c:[3,4],e:'Ela não fala, mas entende, trabalha e narra parte do livro. A conclusão é preconceito.'},
+ {q:['povo','catadora'],x:2060,cap:'Conversa criada para o jogo',f:[[0,'Pediram o meu endereço na entrevista de emprego.'],[1,'E você deu?'],[0,'Dei. A conversa acabou ali.']],n:['O candidato','mora na favela.','Portanto,','não é','de confiança.'],c:[2,3,4],e:'O endereço é fato. Desconfiar por causa dele é estereótipo, e fecha portas.'},
+ {q:['zeca','vizinha'],x:980,cap:'Conversa criada para o jogo',f:[[0,'Hoje tem festa do jarê. Vem gente de longe.'],[1,'Vêm pedir o quê?'],[0,'Cura, conselho e companhia.']],n:['Haverá festa do jarê','na fazenda.','Superstição','de gente','atrasada.'],c:[2,3,4],e:'Jarê é uma religião da Chapada Diamantina. “Superstição de gente atrasada” é preconceito religioso.'}],
+DUELO:[
+ {t:'Quem mora na favela não gosta de ler.',sup:1,e:'Carolina escreveu um dos livros mais lidos do país.'},
+ {t:'Gente da roça é tudo igual.',sup:1,e:'As duas irmãs de Torto Arado já provam que não.'},
+ {t:'Muda não tem o que dizer.',sup:1,e:'Belonísia narra uma parte inteira do romance.'},
+ {t:'Pobre reclama de barriga cheia.',sup:1,e:'No diário, o assunto é a fome.'},
+ {t:'Isso não é literatura, é desabafo.',sup:1,e:'Rótulo que tentaram colar em Carolina para diminuir a obra.'},
+ {t:'Essa gente quer terra de graça.',sup:1,e:'Trabalharam ali por gerações. “De graça” apaga o trabalho.'},
+ {t:'Carolina catava papel para sustentar os filhos.',sup:0,e:'Fato da vida dela.'},
+ {t:'Quarto de Despejo foi publicado em 1960.',sup:0,e:'Fato.'},
+ {t:'Uma das irmãs perdeu a língua num acidente.',sup:0,e:'Fato do enredo de Torto Arado.'},
+ {t:'Os moradores não tinham a posse da terra.',sup:0,e:'Fato central do livro.'},
+ {t:'Torto Arado é de 2019.',sup:0,e:'Fato.'}],
+CONTRA:[
+ {b:'Catadora não escreve. No máximo, assina.',o:[3,8,0],c:1,e:'Carolina escrevia todas as noites, e o diário virou livro em 1960.'},
+ {b:'Eles moram de graça. Deviam agradecer!',o:[0,6,4],c:0,e:'Moravam em troca de trabalho, sem ter a terra.'},
+ {b:'Isso não tem jeito. Sempre foi assim.',o:[1,7,2],c:2,e:'Os moradores se organizam e transformam favor em direito.'}],
+FINAIS:{q:'O que muda quando quem vive a história também conta a história?',o:[
+ {b:'<b>Nada.</b> O assunto é o mesmo.',t:'A gaveta fechada',f:[['vil','Perfeito! Pode deixar que eu conto por eles.'],['catadora','Contaram por mim a vida toda. Por isso comprei a briga com o caderno.']],l:'Muda, sim: o ponto de vista. Carolina não é personagem de alguém, é autora.'},
+ {b:'<b>Fica mais triste.</b>',t:'A etiqueta de pena',f:[['vil','“Triste.” Anotado. Combina com quase tudo.'],['bibiana','Tem tristeza. E tem festa, amor, raiva e plano.']],l:'Reduzir essas obras à tristeza também é rótulo. Elas têm denúncia, beleza e humor.'},
+ {b:'<b>Muda quem tem o poder de dizer.</b>',t:'Sem etiqueta',f:[['vil','E como é que eu vou saber quem são vocês?'],['catadora','Pergunte. E depois escute.'],['narr','A máquina de etiquetas emperra. No rolo que sobrou, alguém escreve uma lista de compras, um verso e um endereço.']],l:'É a leitura mais sustentada: as duas obras tiram a voz do lugar de assunto e a colocam no lugar de quem narra.'}],
+ secreto:[['belonisia','(Ela pega a sua pena, escreve uma palavra e devolve.)'],['det','O que está escrito?'],['bibiana','O nome dela. Ela quis escrever sozinha.'],['narr','É a única palavra do jogo que nenhum vilão conseguiu etiquetar.']]}
+};

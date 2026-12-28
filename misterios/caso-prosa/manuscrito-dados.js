@@ -1,0 +1,73 @@
+/* O Editor com Pressa — Caso 11 (Guimarães Rosa e Clarice Lispector). OBRAS COM DIREITOS AUTORAIS: só resumos, nenhuma citação.
+   sup:1 = mundo de dentro (pensamento, sensação); sup:0 = mundo de fora (o que qualquer um veria). */
+window.MANU={
+cfg:{key:'prosa_manuscrito_v1',caso:'Caso 11',titulo:'O Editor com Pressa',obra:'João Guimarães Rosa e Clarice Lispector',
+ abre:'O Editor quer publicar só o que acontece por fora. <b>Todo pensamento que ele encontra, ele solta no caminho como obstáculo.</b> Separe o que se passa dentro da cabeça do que se passa na rua.',
+ alvo:'pensamento',fato:'ação de fora',pistas:'“sentiu”, “pensou”, “era como se por dentro”, “lembrou”',medidor:'Pressa',txMax:'O Editor cortou tudo o que se sentia. Releia: <b>alguém de fora veria isso, ou só quem está dentro?</b>',txSombra:'Um pensamento solto passou por dentro de você.',
+ vil:{nome:'O Editor da Gazeta',curto:'o Editor',spr:'editor'},onda:'img/kit/agua.webp',sombra:['img/kit/pensamento.webp',3,120,40],homem:['img/kit/jagunco.webp',4,166],
+ nomes:{editor:['O Editor da Gazeta','v','../caso-poetas/img/personagens/contador.webp'],jagunco:['Riobaldo','m'],veredeira:['Moradora das veredas','f'],pai:['O pai da canoa','m'],menina:['A menina do livro','f'],ana:['Ana','f'],datilografa:['Macabéa','f'],ronda:['Jagunço de ronda','m','img/kit/jagunco.webp']},
+ riso:['Isso aconteceu na rua! Todo mundo viu!','Cortou a notícia e deixou o suspiro.','Ação é o que eu quero! Devolva!'],
+ queda:['Caiu! Isso, sim, dá manchete.','“Detetive no buraco.” Três palavras. Perfeito!','Ação pura. Obrigado.'],
+ boa:['Quem quer saber o que ela sentiu?','Isso não cabe em três linhas!','Pensamento não vende jornal!'],
+ fase:['Corto pela metade! Metade da metade!','Edição extra! Só com os verbos!'],
+ escrever:'Conte em três linhas um fato banal do seu dia, só com o que se vê de fora. Depois, reescreva mostrando o que se passou por dentro. Qual versão diz mais?',
+ atos:[
+ {t:'As veredas',cap:'Guimarães Rosa (resumos)',bg:'img/bg-veredas.webp',par:'veredeira',vigia:{spr:'ronda',h:168,flagra:'Jagunço: “Quem vem lá? Fale, que o sertão escuta!”'},pede:'“Dona, puxe conversa com ele!”',pressa:'O jornal fecha em cinco minutos!',
+  papo:[['c','Moço, o senhor viu passar uma dúvida por aqui?'],['j','Dúvida? De que cor?'],['c','Da cor de quem não dormiu.'],['j','Hum… então fui eu que vi. No espelho.']],
+  ini:[['narr','Sertão das Gerais. Um editor da cidade chega com uma tesoura e muita pressa.'],['vil','Quero os fatos! Quem, onde e quando. Sentimento fica para o domingo.'],['det','E se o mais importante for o sentimento?']],
+  enc:[['veredeira','O senhor anda depressa. Aqui a conversa é que anda, e a gente vai atrás.'],['det','Tem um editor cortando frases no caminho.'],['veredeira','Cortou a minha. Eu dizia o que sentia, e ficou só “bom dia”.']],
+  esc:{q:'O que você diz à moradora?',o:[['“O que a senhora dizia antes do corte?”',2,[['veredeira','Que o rio me faz lembrar de quem foi e não voltou. Obrigada por perguntar. Deixe o jagunço comigo.']]],['“Resuma, por favor. Estou com pressa.”',-1,[['veredeira','Pressa é a doença daquele outro. Já pegou no senhor?']]],['“Posso andar com a senhora?”',1,[['veredeira','Pode. Andando se conversa melhor.']]]]}},
+ {t:'A cidade por dentro',cap:'Clarice Lispector (resumos)',bg:'img/bg-cidade.webp',chao:505,abre:'Na rua, nada demais acontece: um bonde, uma compra, um livro. Por dentro de cada pessoa, acontece tudo. O Editor só anota a rua.',ic:'📰',disf:'o jornal aberto',parado:'O senhor lê devagar demais. Está pensando?',flagra:'Editor: “Um leitor lento! Fora da minha página!”',
+  elenco:[['ana',600],['datilografa',690],['menina',1290],['pai',1380],['jagunco',2080]],
+  ini:[['vil','Que rua parada! Não aconteceu nada aqui.'],['det','Vou atrás de um jornal aberto. É o esconderijo mais antigo da profissão.']]},
+ {t:'O rio de dentro',cap:'“A terceira margem do rio” (resumo)',bg:'img/bg-rio.webp',regra:'<p>Num conto de Guimarães Rosa, um pai vai morar numa canoa no meio do rio, e o filho passa a vida tentando entender. O rio subiu com todos os pensamentos que o Editor jogou fora.</p>',pego:'O rio alcançou você',perto:'O rio subiu!',fuja:'Siga a canoa:',
+  ini:[['vil','“Homem entra em canoa.” Pronto, resumi o conto.'],['det','E o filho? E os anos? E o que ele sentiu na margem?'],['narr','O rio escuta e começa a subir.']]},
+ {t:'O fechamento da edição',cap:'Na redação',bg:'img/bg-cidade.webp',nota:'Estas obras têm direitos autorais. Por isso não há trechos aqui, só resumos e frases criadas para o jogo.',
+  ini:[['vil','Tenho uma página e nenhuma paciência!'],['det','Então vamos disputar linha por linha.']]}
+ ]},
+aviso:'O Editor, as frases e as falas são invenção do jogo. As obras de Guimarães Rosa e Clarice Lispector têm direitos autorais: aqui há só resumos, sem citação.',
+FR:{
+ muro:[{t:'*Sentiu* que o mundo inteiro lhe fechava a porta.',sup:1,e:'“Sentiu”: acontece por dentro. Ninguém na rua viu porta nenhuma.'},{t:'*Pensou* que nunca mais sairia dali.',sup:1,e:'É pensamento, não acontecimento.'},{t:'*Por dentro*, uma parede foi crescendo.',sup:1,e:'“Por dentro” já avisa.'}],
+ buracoS:[{t:'*Teve a impressão* de que o chão sumia.',sup:1,e:'Impressão é de dentro. O chão continua lá.'},{t:'*Imaginou-se* caindo sem parar.',sup:1,e:'Imaginar não derruba ninguém.'}],
+ buraco:[{t:'Um pedaço do barranco desabou.',sup:0,e:'Qualquer um veria. Pule.'},{t:'A rua estava em obras.',sup:0,e:'É de fora. Pule.'}],
+ bau:[{t:'Um pacote de compras caiu no chão.',sup:0,e:'Aconteceu na rua. Pule.'},{t:'Deixaram uma mala no ponto do bonde.',sup:0,e:'Dá para ver e para tropeçar. Pule.'}],
+ sombra:[{t:'*Lembrou-se* do que queria esquecer.',sup:1,e:'Lembrança: mundo de dentro.'},{t:'Uma ideia *não lhe saía da cabeça*.',sup:1,e:'Está na cabeça, e não na calçada.'}],
+ homem:[{t:'Um homem armado cruzou a vereda.',sup:0,e:'Ação visível. Use a esquiva.'},{t:'Alguém passou com uma lanterna.',sup:0,e:'De fora: todo mundo viu. Desvie.'}],
+ ponte:[{t:'*Teve a certeza* de que havia um caminho.',sup:1,boa:1,e:'Era só por dentro, e foi o que fez você passar!'},{t:'*Sonhou* com uma ponte e continuou andando.',sup:1,boa:1,e:'Às vezes o que se sente leva a gente adiante.'}]},
+PAG:[
+ {a:0,cap:'Grande Sertão: Veredas · resumo',t:'O ex-jagunço Riobaldo conta a própria vida a um ouvinte que quase não fala.',d:'O livro inteiro é uma conversa, cheia de dúvida.'},
+ {a:0,cap:'Grande Sertão: Veredas · resumo',t:'Riobaldo nunca tem certeza se fez ou não um pacto com o diabo.',d:'A dúvida é o motor da história.'},
+ {a:0,cap:'Guimarães Rosa · resumo',t:'Rosa mistura fala sertaneja, palavras antigas e palavras que ele inventou.',d:'A língua também é personagem.'},
+ {a:1,cap:'“Amor” · resumo',t:'Ana vê um cego mascando chiclete no bonde, e a vida organizada dela se abala.',d:'Por fora, quase nada. Por dentro, tudo: é a epifania.'},
+ {a:1,cap:'“Felicidade clandestina” · resumo',t:'Uma menina espera muito por um livro emprestado e, quando o recebe, saboreia a felicidade em segredo.',d:'A ação é pequena. O sentimento é enorme.'},
+ {a:1,cap:'A Hora da Estrela · resumo',t:'O narrador Rodrigo S.M. interrompe a história para duvidar do que escreve.',d:'O livro mostra a cabeça de quem conta.'},
+ {a:2,cap:'“A terceira margem do rio” · resumo',t:'Um pai passa a viver numa canoa, no meio do rio, e nunca explica por quê.',d:'O símbolo fica aberto de propósito.'},
+ {a:2,cap:'Grande Sertão: Veredas · resumo',t:'No fim, uma revelação sobre Diadorim muda o sentido de tudo o que foi contado.',d:'O leitor volta e relê por dentro.'},
+ {a:2,cap:'A Hora da Estrela · resumo',t:'Macabéa vive quase sem ser notada, datilografando no Rio de Janeiro.',d:'O que não se vê também é história.'}],
+CONV:[
+ {q:['ana','datilografa'],x:640,cap:'Sobre “Amor” (conversa criada)',f:[[0,'O bonde parou. Havia um cego mascando chiclete.'],[1,'E o que aconteceu?'],[0,'Nada. E depois disso eu não consegui mais voltar para casa do mesmo jeito.']],n:['Ana','viu um cego','no bonde.','Sentiu a vida','virar do avesso.'],c:[3,4],e:'Ver o cego é de fora. A vida virando do avesso acontece por dentro, e é o centro do conto.'},
+ {q:['menina','pai'],x:1330,cap:'Sobre “Felicidade clandestina” (conversa criada)',f:[[0,'Consegui o livro.'],[1,'E já leu?'],[0,'Ainda não. Finjo que não tenho, só para achar de novo.']],n:['A menina','ganhou um livro.','Guardou-o.','Era feliz','em segredo.'],c:[3,4],e:'Guardar o livro se vê. A felicidade em segredo só ela conhece.'},
+ {q:['jagunco','ana'],x:2060,cap:'Sobre Grande Sertão (conversa criada)',f:[[0,'Atravessei o sertão a cavalo.'],[1,'E chegou aonde queria?'],[0,'Cheguei. Mas até hoje pergunto se fui eu que cheguei.']],n:['O homem','atravessou o sertão','a cavalo.','Desconfiava','de si mesmo.'],c:[3,4],e:'A travessia se vê. Desconfiar de si mesmo é a travessia de dentro.'},
+ {q:['pai','datilografa'],x:980,cap:'Conversa criada para o jogo',f:[[0,'Mandei fazer uma canoa pequena.'],[1,'Para ir aonde?'],[0,'Para ficar.']],n:['O homem','mandou fazer','uma canoa.','Carregava no peito','uma decisão antiga.'],c:[3,4],e:'A canoa todo mundo viu. O que ele carregava no peito, ninguém soube.'}],
+DUELO:[
+ {t:'Ela sentiu que o dia tinha acabado antes da hora.',sup:1,e:'“Sentiu”: por dentro.'},
+ {t:'Pensou no que teria sido se tivesse ficado.',sup:1,e:'“Pensou”: só ele sabe.'},
+ {t:'Por dentro, continuava na margem.',sup:1,e:'“Por dentro” entrega.'},
+ {t:'Teve medo da própria alegria.',sup:1,e:'Medo e alegria são de dentro.'},
+ {t:'Lembrou o cheiro da casa antiga.',sup:1,e:'Lembrança não se vê na rua.'},
+ {t:'Duvidava até do que tinha vivido.',sup:1,e:'A dúvida mora na cabeça.'},
+ {t:'O bonde freou na esquina.',sup:0,e:'Qualquer um veria.'},
+ {t:'A menina correu com o livro na mão.',sup:0,e:'Ação de fora.'},
+ {t:'O homem empurrou a canoa para a água.',sup:0,e:'Ação visível.'},
+ {t:'A moça datilografou três páginas.',sup:0,e:'Dá para contar as páginas.'},
+ {t:'O cavalo atravessou o rio.',sup:0,e:'Ação de fora.'}],
+CONTRA:[
+ {b:'Num conto em que nada acontece, não há história!',o:[2,3,6],c:1,e:'Em “Amor”, quase nada acontece por fora, e a vida de Ana muda por dentro.'},
+ {b:'Narrador bom tem certeza de tudo!',o:[1,4,7],c:0,e:'Riobaldo duvida do começo ao fim, e é isso que faz o livro andar.'},
+ {b:'Todo mistério precisa de explicação na última linha.',o:[8,0,6],c:2,e:'Ninguém explica por que o pai foi para a canoa. O símbolo fica aberto.'}],
+FINAIS:{q:'O que a prosa de Rosa e Clarice trouxe de novo?',o:[
+ {b:'<b>Histórias sem acontecimento nenhum.</b>',t:'A página em branco',f:[['vil','Está vendo? Nada! Vou publicar os anúncios.'],['ana','Aconteceu tudo. O senhor é que estava olhando para fora.']],l:'Há acontecimento, sim. Ele mudou de lugar: foi para dentro das pessoas e da linguagem.'},
+ {b:'<b>Palavras difíceis para poucos.</b>',t:'O dicionário fechado',f:[['vil','Difícil não vende!'],['veredeira','Difícil? Ele escreve do jeito que a gente fala.']],l:'A leitura exige atenção, mas a língua de Rosa vem da fala do povo, e a de Clarice é feita de palavras simples.'},
+ {b:'<b>Um mergulho na consciência e na língua.</b>',t:'Edição sem corte',f:[['vil','E em quantas linhas isso cabe?'],['menina','Em quantas precisar.'],['narr','A tesoura fica em cima da mesa. Naquela noite, o Editor leu até de manhã e chegou atrasado pela primeira vez.']],l:'É a leitura mais sustentada: a novidade está em como se conta. O mundo de dentro e a própria linguagem viram o assunto.'}],
+ secreto:[['datilografa','O senhor pode me explicar uma palavra?'],['det','Qual?'],['datilografa','“Eu.” Bati tantas vezes à máquina e nunca soube se era comigo.'],['narr','O Editor não cortou essa linha. Nem conseguiu.']]}
+};

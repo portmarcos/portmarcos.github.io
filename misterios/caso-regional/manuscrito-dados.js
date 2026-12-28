@@ -1,0 +1,73 @@
+/* A Palavra do Pai — Caso 8 (Inocência, Visconde de Taunay, domínio público). Aspas = trechos conferidos em dados.js.
+   sup:1 = preconceito/opinião sobre mulheres, honra e forasteiros; sup:0 = fato. */
+window.MANU={
+cfg:{key:'regional_manuscrito_v1',caso:'Caso 8',titulo:'A Palavra do Pai',obra:'<i>Inocência</i>, Visconde de Taunay',
+ abre:'Na casa de Pereira, <b>o que o pai diz vira porteira</b>. Ele desconfia de todo mundo e acha que sabe o que a filha quer sem perguntar a ela. Abra caminho lendo.',
+ alvo:'preconceito',fato:'fato',pistas:'“mulher é assim”, “moça direita não…”, “homem de fora”, “nunca se sabe”',medidor:'Desconfiança',txMax:'Pereira trancou até as janelas. Releia: <b>ele conta o que houve ou julga sem saber?</b>',txSombra:'A desconfiança passou por você.',
+ vil:{nome:'Pereira',curto:'Pereira',spr:'pereira'},onda:'img/kit/agua.webp',sombra:['img/kit/vulto.webp',4,164],homem:['img/kit/camarada.webp',4,166],
+ nomes:{pereira:['Pereira','m'],inocencia:['Inocência','f'],cirino:['Cirino','m'],manecao:['Manecão','m'],meyer:['Meyer','m'],camarada:['Camarada','m','img/kit/camarada.webp']},
+ riso:['Isso eu vi, uai! O que é fato, é fato.','Riscou a verdade, moço. Leia com calma.','Nem tudo o que eu falo é cisma!'],
+ queda:['Caiu na grota. Sertão não avisa.','Quem não olha o chão não chega ao pouso.','Levante, que a noite vem vindo.'],
+ boa:['Quem mandou mexer na minha porteira?','Homem de fora é bicho atrevido…','Isso é assunto de família!'],
+ fase:['Minha palavra não volta atrás!','Prometi, está prometido!'],
+ escrever:'Pereira decide tudo por Inocência. Escreva um bilhete em que ela diz, com as próprias palavras, o que quer. Depois, explique por que no livro esse bilhete seria perigoso.',
+ atos:[
+ {t:'A estrada de Sant’Ana',cap:'Caps. I a VIII',bg:'img/bg-estrada.webp',par:'meyer',vigia:{spr:'camarada',h:166,flagra:'Camarada: “Alto lá! Seu Pereira quer saber quem é.”'},pede:'“Meyer, mostre a sua coleção!”',pressa:'Vem gente aí. Vou fechar tudo depressa!',
+  papo:[['c','O senhor já viu esta borboleta de perto?'],['j','Vi. No meu chapéu, hoje cedo.'],['c','No chapéu! Onde está o chapéu?'],['j','Calma, doutor, é só um chapéu…']],
+  ini:[['narr','Sertão de Mato Grosso, 1860. As casas ficam longe umas das outras, e as notícias chegam a cavalo.'],['vil','Pode se achegar. Mas aviso: nesta casa há assunto em que não se toca.'],['det','É justamente desse que eu queria falar.']],
+  enc:[['meyer','Cuidado! O senhor quase pisa numa borboleta raríssima!'],['det','E o senhor quase pisa num buraco comum.'],['meyer','Elogiei a filha do dono da casa, por educação. Desde então ele me vigia.']],
+  esc:{q:'O que você pergunta a Meyer?',o:[['“O senhor perguntou alguma coisa a ela?”',2,[['meyer','A ela? Ninguém pergunta nada a ela. Agora que o senhor falou, é muito estranho. Vamos, eu ajudo.']]],['“O senhor tem segundas intenções?”',-1,[['meyer','Tenho uma: chegar vivo com as borboletas. O senhor já está falando como o Pereira.']]],['“Posso ver a sua coleção?”',1,[['meyer','Que alegria! Ninguém pede! Conte comigo.']]]]}},
+ {t:'A casa vigiada',cap:'Caps. V a XVIII',bg:'img/bg-casa.webp',chao:505,abre:'Pereira recebe bem quem chega, e vigia todo mundo. A filha quase não aparece. Escute quem ele não escuta.',ic:'🦋',disf:'a caixa de borboletas de Meyer',parado:'Borboleta não pousa em gente parada. O que o senhor olha?',flagra:'Pereira: “Está rondando a minha filha! Fora!”',
+  elenco:[['cirino',600],['meyer',690],['inocencia',1290],['manecao',2080]],
+  ini:[['vil','A casa é sua. Menos os quartos, a cozinha e a conversa.'],['det','Vou de ajudante do naturalista. Quem carrega borboleta parece inofensivo.']]},
+ {t:'As águas da vazante',cap:'O caminho do sertão',bg:'img/bg-estrada.webp',regra:'<p>Choveu na cabeceira, e a água desce pela estrada. A palavra do pai desce junto. Corra para levar o recado de Inocência.</p>',pego:'A água alcançou você',perto:'A água subiu!',fuja:'Leve o recado:',
+  ini:[['inocencia','Leve isto ao meu padrinho. É a única pessoa que o meu pai ainda ouve.'],['det','Eu levo. E não abro.'],['inocencia','Pode abrir. Estou cansada de segredo.']]},
+ {t:'A noite do desenlace',cap:'Cap. XXX',bg:'img/bg-desenlace.webp',mod:{escuro:1},nota:'As frases entre aspas são de Taunay. No livro, a história termina em tragédia. Aqui você discute a palavra que levou a ela.',
+  ini:[['vil','Dei a minha palavra ao Manecão. Palavra de homem não se quebra.'],['det','E a palavra dela, alguém pediu?']]}
+ ]},
+aviso:'As frases que Pereira espalha e as falas são invenção do jogo. Só é de Taunay o que aparece entre aspas com o capítulo. O recado ao padrinho é adaptado: no livro, é Cirino quem o procura.',
+FR:{
+ muro:[{t:'*Moça direita não* passa desta porteira.',sup:1,e:'“Moça direita não…” é regra inventada para controlar.'},{t:'*Mulher é assim*: a gente tranca para o bem dela.',sup:1,e:'“Mulher é assim” julga todas de uma vez.'},{t:'*Homem de fora* só traz desgraça.',sup:1,e:'Julga pela origem, e não pelo que a pessoa fez.'}],
+ buracoS:[{t:'*Nunca se sabe* o que um estranho cava por aí.',sup:1,e:'“Nunca se sabe” é medo sem prova.'},{t:'Se ela aprender a ler, *a casa vem abaixo*.',sup:1,e:'Ler não derruba casa. É preconceito contra mulher que estuda.'}],
+ buraco:[{t:'A chuva abriu uma grota na estrada.',sup:0,e:'Fato. Pule.'},{t:'O gado afundou o caminho.',sup:0,e:'Fato do sertão. Pule.'}],
+ bau:[{t:'Caiu uma canastra da mula.',sup:0,e:'Fato: pule.'},{t:'Deixaram uma arca de viagem na estrada.',sup:0,e:'Só descreve. Pule.'}],
+ sombra:[{t:'Elogiou a menina? *Boa coisa não quer.*',sup:1,e:'Meyer só foi educado. É desconfiança sem fato.'},{t:'Aquele doutor *tem cara de* mal-intencionado.',sup:1,e:'“Tem cara de” não é prova.'}],
+ homem:[{t:'Um camarada passou com a lanterna.',sup:0,e:'Fato. Use a esquiva.'},{t:'O tropeiro vinha em sentido contrário.',sup:0,e:'Fato. Dê passagem.'}],
+ ponte:[{t:'*Homem que é homem* faz ponte sozinho.',sup:1,boa:1,e:'Preconceito, sim, mas a ponte servia a você!'},{t:'Pus um tronco ali *para mulher não molhar o pé*.',sup:1,boa:1,e:'A desculpa era ruim. O tronco era bom.'}]},
+PAG:[
+ {a:0,cap:'I',t:'“Corta extensa e quase despovoada zona da parte sul-oriental da vastíssima província de Mato Grosso [...]”',d:'O isolamento ajuda a explicar o poder do pai.'},
+ {a:0,cap:'III',t:'“[...] e, agarrando-se a um Chernoviz, já seboso [...]”',d:'Cirino cura com um manual. Não é médico formado.'},
+ {a:0,cap:'V',t:'“Homem nenhum, sem ser muito chegado a este seu criado, pisou nunca no quarto de minha filha”',d:'Pereira se orgulha de trancar a filha.'},
+ {a:1,cap:'VI',t:'“Apesar de bastante descorada e um tanto magra, era Inocência de beleza deslumbrante.”',d:'Sabemos como ela é vista. E o que ela pensa?'},
+ {a:1,cap:'VIII',t:'“[...] vem desde a cidade de São Sebastião do Rio de Janeiro caçando anicetos e picando borboletas [...]”',d:'Meyer só queria insetos.'},
+ {a:1,cap:'XVIII',t:'“A honra desta casa é também honra dele.”',d:'A honra é dos homens. A vida é dela.'},
+ {a:2,cap:'XIV',t:'“Por toda a parte chiavam as estrídulas cigarras, e ao longe se ouvia o metálico cacarejar das seriemas nos campos.”',d:'O sertão descrito pelos sons.'},
+ {a:2,cap:'XVIII',t:'“Eu morro por sua causa...”',d:'A fala apaixonada de Cirino, com exagero romântico.'},
+ {a:2,cap:'XXX',t:'“Varou a bala o corpo do infeliz e o fez baquear por terra.”',d:'A honra defendida com um tiro.'}],
+CONV:[
+ {q:['cirino','meyer'],x:640,cap:'Conversa criada a partir do livro',f:[[0,'Ela tinha febre. Dei quinino, e melhorou.'],[1,'E o pai, agradeceu?'],[0,'Agradeceu e ficou na porta o tempo todo.']],n:['O doutor','curou a febre','da minha filha.','Homem moço','perto de moça','não presta.'],c:[3,4,5],e:'Curar a febre é fato. O resto é suspeita só porque ele é jovem.'},
+ {q:['inocencia','meyer'],x:1330,cap:'Conversa criada a partir do livro',f:[[0,'O que o senhor faz com as borboletas?'],[1,'Estudo. Dei a uma delas o nome da senhorita.'],[0,'Então uma de nós duas vai conhecer o mundo.']],n:['O estrangeiro','deu o nome dela','a uma borboleta.','Atrevimento!','Quer desonrar','a minha casa.'],c:[3,4,5],e:'No livro, a borboleta ganha mesmo o nome de Inocência. É homenagem, não desonra.'},
+ {q:['manecao','cirino'],x:2060,cap:'Conversa criada a partir do livro',f:[[0,'O casamento está tratado.'],[1,'Tratado com quem?'],[0,'Com o pai dela, ora.']],n:['O casamento','foi tratado','comigo.','Ela está de acordo:','moça calada','é moça contente.'],c:[3,4,5],e:'Ninguém perguntou a ela. Silêncio não é acordo.'},
+ {q:['inocencia','cirino'],x:980,cap:'Conversa criada a partir do livro',f:[[0,'Eu queria aprender a ler.'],[1,'E o seu pai?'],[0,'Achou que era para escrever carta de amor.']],n:['Minha filha','pediu para aprender a ler.','Isso é coisa','de moça','que quer','enganar o pai.'],c:[2,3,5],e:'Ela pediu para ler: fato. Achar que é para enganar é preconceito.'}],
+DUELO:[
+ {t:'“A honra desta casa é também honra dele.”',sup:1,e:'A opinião de Pereira: a vida da filha vira honra dos homens.'},
+ {t:'Mulher que lê acaba perdida.',sup:1,e:'Preconceito contra a mulher que estuda.'},
+ {t:'Filha obediente não tem vontade.',sup:1,e:'Toda pessoa tem vontade. Ele só não quer ouvir.'},
+ {t:'Estrangeiro que elogia quer roubar.',sup:1,e:'Julga pela origem.'},
+ {t:'Pai sempre sabe o que é melhor.',sup:1,e:'“Sempre” é a palavra do autoritarismo.'},
+ {t:'Moça chora à toa.',sup:1,e:'Ela tem motivo, e ele finge não ver.'},
+ {t:'“Por toda a parte chiavam as estrídulas cigarras”',sup:0,e:'Descrição do sertão.'},
+ {t:'“era Inocência de beleza deslumbrante”',sup:0,e:'É a descrição do narrador, não um julgamento de Pereira.'},
+ {t:'Cirino não era médico formado.',sup:0,e:'Fato do livro.'},
+ {t:'Pereira prometeu a filha a Manecão.',sup:0,e:'Fato: é a promessa que move a tragédia.'},
+ {t:'“Varou a bala o corpo do infeliz”',sup:0,e:'Fato do desfecho.'}],
+CONTRA:[
+ {b:'Aquele alemão veio atrás da minha filha!',o:[0,4,6],c:1,e:'Ele veio “picando borboletas”, como conta o cap. VIII.'},
+ {b:'Minha filha é livre. Aqui ninguém prende ninguém.',o:[2,1,7],c:0,e:'Ele mesmo se gaba de que homem nenhum pisou no quarto dela.'},
+ {b:'Honra nunca machucou ninguém.',o:[6,3,8],c:2,e:'Em nome da honra, “varou a bala o corpo do infeliz” (cap. XXX).'}],
+FINAIS:{q:'De quem é a culpa da tragédia de Inocência?',o:[
+ {b:'<b>De Cirino,</b> que se apaixonou por moça prometida.',t:'A lei da porteira',f:[['vil','Isso! O de fora sempre tem culpa.'],['cirino','Eu amei. Quem atirou foi outro.']],l:'É a leitura de Pereira e Manecão. Ela trata Inocência como coisa já entregue.'},
+ {b:'<b>De Manecão,</b> que puxou o gatilho.',t:'O dedo e a mão',f:[['manecao','Fiz o que esperavam de mim.'],['det','E quem esperava?']],l:'Ele é responsável pelo tiro, mas agiu dentro de uma regra que muita gente aprovava.'},
+ {b:'<b>De uma ideia de honra</b> que não ouvia a mulher.',t:'A porteira aberta',f:[['vil','Eu só queria proteger…'],['inocencia','O senhor protegeu a sua palavra. A minha, nunca ouviu.'],['narr','A porteira range no vento, aberta. Do outro lado, uma borboleta azul.']],l:'É a leitura mais sustentada: o livro mostra um costume em que a palavra dada entre homens valia mais do que a vontade dela.'}],
+ secreto:[['meyer','Mostrei na Alemanha a borboleta com o nome dela.'],['inocencia','Então uma de nós duas conheceu o mundo.'],['narr','No livro, o nome de Inocência viaja mais longe do que ela. Agora, ele viaja com quem leu.']]}
+};
