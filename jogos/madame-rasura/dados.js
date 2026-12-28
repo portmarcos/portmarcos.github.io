@@ -68,7 +68,7 @@ bras:{n:'Chácara em Catumbi, Rio, 1869',o:'Memórias Póstumas de Brás Cubas, 
 itaguai:{n:'Itaguaí, tempo colonial',o:'O Alienista, de Machado de Assis',e:'Realismo',bg:'bg-itaguai',gente:[['medico','O doutor'],['boticario','O boticário']],
  pistas:['Procurava uma cidade em que quase todo mundo foi parar no hospício.','Queria saber quem decide o que é normal.','Falou de uma tal Casa Verde.','Perguntou por um médico chamado Simão Bacamarte.'],
  calmo:['O senhor pergunta demais. Interessante… posso anotar isso?','Fale baixo. Aqui, quem pergunta muito é internado.']},
-canudos:{n:'Canudos, Bahia, 1897',o:'Os Sertões, de Euclides da Cunha',e:'Pré-Modernismo',bg:'bg-canudos',gente:[['vaqueiro','O vaqueiro'],['jornalista','O repórter']],
+canudos:{n:'Canudos, Bahia, 1897',o:'Os Sertões, de Euclides da Cunha',e:'Pré-Modernismo',bg:'bg-canudos',jogo:'sertoes',gente:[['vaqueiro','O vaqueiro'],['jornalista','O repórter']],
  pistas:['Procurava um livro em três partes: a terra, o homem e a luta.','Falou de um repórter que chegou com uma certeza e voltou com uma denúncia.','Queria ver o arraial de Antônio Conselheiro.','Levou chapéu de couro e disse que o sertanejo é forte.'],
  calmo:['Rastro de gente de fora eu conheço. Hoje não tem.','Vim contar uma guerra. Roubo, ainda não anotei.']},
 quinze:{n:'Quixadá, Ceará, 1915',o:'O Quinze, de Rachel de Queiroz',e:'Modernismo, 2ª fase',bg:'bg-quinze',gente:[['sertaneja','A sertaneja'],['retirante','O retirante']],
@@ -88,7 +88,91 @@ caninde:{n:'Canindé, São Paulo, anos 1950',o:'Quarto de Despejo, de Carolina M
  calmo:['Eu anoto tudo. Hoje não anotei ladrão.','Se ele roubou livro, aqui a gente devolve lendo.']},
 torto:{n:'Fazenda Água Negra, Bahia',o:'Torto Arado, de Itamar Vieira Junior',e:'Literatura contemporânea',bg:'bg-torto',gente:[['bibiana','Bibiana'],['belonisia','Belonísia']],
  pistas:['Procurava um romance deste século sobre quem planta numa terra que não é sua.','Falou de duas irmãs e de uma faca guardada numa mala.','Queria um livro em que uma irmã empresta a voz à outra.','Perguntou por Bibiana e Belonísia, na Chapada Diamantina.'],
- calmo:['Eu falo pelas duas: não passou ninguém.','(Ela faz que não com a cabeça e volta para a roça.)']}
+ calmo:['Eu falo pelas duas: não passou ninguém.','(Ela faz que não com a cabeça e volta para a roça.)']},
+compadecida:{n:'Taperoá, sertão da Paraíba',o:'Auto da Compadecida, de Ariano Suassuna',e:'Teatro moderno',bg:'bg-tribunal',jogo:'tribunal',gente:[['fazendeiro','O Coronel'],['sertaneja','A lavadeira']],
+ pistas:['Procurava uma peça em que o juízo final acaba em gargalhada.','Queria aprender a mentir com graça, por precisão e não por maldade.','Falou de um enterro de cachorro feito em latim.','Perguntou por João Grilo e Chicó.'],
+ calmo:['Se alguém roubou, foi pobre. É sempre pobre. Aliás, prove o contrário!','Não sei. Só sei que não foi hoje.']},
+cordel:{n:'Uma feira do Nordeste, 1910',o:'Folhetos de Leandro Gomes de Barros',e:'Literatura de cordel',bg:'bg-feira',jogo:'repente',gente:[['cordelista','O vendedor de folhetos'],['gravadora','A gravadora']],
+ pistas:['Procurava livros pendurados num barbante.','Queria versos de sete sílabas, para cantar na praça.','Falou de um cavalo que soltava dinheiro.','Perguntou pelo pioneiro dos folhetos, um tal Leandro.'],
+ calmo:['Folheto tem para todo gosto. Ladrão, não tenho.','Eu talho na madeira tudo o que vejo. Hoje não vi nada.']},
+simbolos:{n:'Uma torre à beira-mar, fim do século XIX',o:'Poemas de Cruz e Sousa e Alphonsus de Guimaraens',e:'Simbolismo',bg:'bg-torre',jogo:'simbolos',gente:[['boemio','O rapaz da capa'],['senhora','A senhora de véu']],
+ pistas:['Procurava versos que se ouvem antes de se entender.','Queria um som azul e um perfume dourado.','Falou de névoas, brancuras e violões que choram.','Perguntou por uma moça que viu duas luas, uma no céu e outra no mar.'],
+ calmo:['Ouvi um sussurro. Era o vento, ou era um verso.','Passou uma sombra. Mas aqui tudo é sombra.']},
+caminha:{n:'Porto Seguro, 1500',o:'Carta de Pero Vaz de Caminha',e:'Quinhentismo',bg:'bg-caminha',gente:[['escrivao','O escrivão'],['marinheiro','O marinheiro']],
+ pistas:['Procurava um texto que não nasceu para ser literatura: era um relatório.','Queria a primeira notícia escrita sobre esta terra, do ponto de vista de quem chegou.','Falou de uma carta mandada a um rei chamado Manuel.','Embarcou numa caravela da frota de Cabral.'],
+ calmo:['Anotei árvores, águas e gentes. Ladrão, nenhum.','Quem já estava aqui viu tudo. Pergunte a eles.']},
+uraguai:{n:'Sete Povos das Missões, 1756',o:'O Uraguai, de Basílio da Gama',e:'Arcadismo',bg:'bg-missao',gente:[['missionario','O missionário'],['guarani','A moça guarani']],
+ pistas:['Procurava um poema épico sem rima, sobre uma guerra no Sul.','Queria saber o que um tratado entre reis fez com quem morava na terra.','Falou de Cacambo e de Lindóia.','Ia às Missões, onde portugueses e espanhóis lutaram contra os guaranis.'],
+ calmo:['O sino tocou, e ninguém faltou à chamada.','Assinaram um papel longe daqui. Ladrão maior do que esse eu não vi.']},
+claudio:{n:'Vila Rica, 1768',o:'Obras, de Cláudio Manuel da Costa',e:'Arcadismo',bg:'bg-vilarica',gente:[['garimpeiro','O garimpeiro'],['estudante','O amigo do poeta']],
+ pistas:['Procurava um árcade que, em vez de campinas, só via pedras.','Queria sonetos do poeta que se assinava Glauceste Satúrnio.','Falou do livro que costuma marcar o começo do Arcadismo no Brasil.','Perguntou por um dos poetas presos na Inconfidência, autor de sonetos sobre penhascos.'],
+ calmo:['Pedra eu vejo muita. Ladrão, não.','Ele estuda a paisagem e reclama que ela é dura demais.']},
+taverna:{n:'Uma taverna, noite alta, 1855',o:'Noite na Taverna, de Álvares de Azevedo',e:'Romantismo, 2ª geração',bg:'bg-taverna',gente:[['boemio','O rapaz da capa'],['taverneira','A taverneira']],
+ pistas:['Procurava histórias de arrepiar, contadas à luz de vela.','Queria o Romantismo mais sombrio, o do mal do século.','Falou de rapazes que contam, um por um, o seu caso mais terrível.','Perguntou por um poeta que morreu aos vinte anos e gostava de Byron.'],
+ calmo:['Já ouviu a minha história? Ninguém dorme depois.','Aqui todos inventam. Eu só lavo os copos.']},
+quincas:{n:'De Barbacena ao Rio, 1867',o:'Quincas Borba, de Machado de Assis',e:'Realismo',bg:'bg-senhora',gente:[['herdeiro','O herdeiro'],['seixas','O amigo interesseiro']],
+ pistas:['Procurava um homem e um cachorro com o mesmo nome.','Queria entender a filosofia que dá ao vencedor as batatas.','Falou de um professor de Minas que herdou uma fortuna.','Perguntou por Rubião e pelo Humanitismo.'],
+ calmo:['Somos todos amigos aqui! Desde que recebi a herança, então…','Que ladrão? Eu só peço emprestado.']},
+ateneu:{n:'Colégio interno no Rio, Segundo Reinado',o:'O Ateneu, de Raul Pompeia',e:'Realismo com traços impressionistas',bg:'bg-colegio',gente:[['aluno','O aluno interno'],['diretor','O diretor']],
+ pistas:['Procurava um romance chamado pelo autor de “crônica de saudades”, com pouca saudade dentro.','Queria ver uma escola que parece uma pequena sociedade, com seus fortes e fracos.','Falou de um diretor muito vaidoso chamado Aristarco.','Perguntou por um menino, Sérgio, deixado pelo pai na porta do colégio.'],
+ calmo:['Não posso contar nada. O senhor não sabe como é aqui.','No meu colégio não há ladrões! Há um retrato meu em cada sala.']},
+canaa:{n:'Vale no Espírito Santo, fim do século XIX',o:'Canaã, de Graça Aranha',e:'Pré-Modernismo',bg:'bg-canaa',gente:[['imigrante','O imigrante'],['lavradora','A lavradora']],
+ pistas:['Procurava um romance em que as personagens debatem o futuro do Brasil.','Queria ouvir dois imigrantes alemães que discordam em tudo.','Falou de uma terra prometida nas montanhas capixabas.','Perguntou por Milkau e Lentz.'],
+ calmo:['Cheguei com uma mala e uma esperança. Ambas estão aqui.','Quem planta vê quem passa. Hoje, ninguém.']},
+joaodorio:{n:'Ruas do Rio de Janeiro, 1908',o:'A Alma Encantadora das Ruas, de João do Rio',e:'Pré-Modernismo, crônica',bg:'bg-rua1908',gente:[['cronista','O cronista'],['ambulante','O vendedor de doces']],
+ pistas:['Procurava um livro em que a rua é a personagem principal.','Queria aprender a flanar: andar sem pressa, reparando em tudo.','Falou de um repórter que misturou jornal e literatura.','Perguntou por crônicas sobre tatuadores, músicos de calçada e vendedores.'],
+ calmo:['Vi quarenta tipos hoje, e todos dariam crônica. Ladrão, nenhum.','Quem passa compra cocada. Ele não comprou.']},
+clara:{n:'Subúrbio do Rio, anos 1900',o:'Clara dos Anjos, de Lima Barreto',e:'Pré-Modernismo',bg:'bg-suburbio',gente:[['moca','A moça do subúrbio'],['carteiro','O carteiro']],
+ pistas:['Procurava um romance sobre racismo e abandono, passado longe dos cartões-postais.','Queria ver um conquistador de violão que nunca responde pelo que faz.','Falou da filha de um carteiro que gosta de modinhas.','Perguntou por um tal Cassi Jones.'],
+ calmo:['Da janela eu vejo a rua toda. Hoje, só o trem.','Entreguei as cartas todas. Nenhuma era dele.']},
+simoes:{n:'Campos do Rio Grande do Sul',o:'Contos Gauchescos, de Simões Lopes Neto',e:'Pré-Modernismo, regionalismo',bg:'bg-pampa',gente:[['tropeiro','O velho vaqueano'],['gaucho','O gaúcho']],
+ pistas:['Procurava contos ditos em voz alta por um velho que conhece cada coxilha.','Queria palavras como guasca, tchê e tapera.','Falou de um saco de moedas perdido na estrada e devolvido.','Perguntou pelo narrador Blau Nunes.'],
+ calmo:['Rastro de forasteiro? Não vi, e olhe que eu leio até capim.','Sente, tome um mate. Ladrão aqui não passou.']},
+cobranorato:{n:'Mata amazônica, 1931',o:'Cobra Norato, de Raul Bopp',e:'Modernismo, 1ª fase',bg:'bg-mata',gente:[['canoeiro','O canoeiro'],['meninoind','O menino do rio']],
+ pistas:['Procurava um poema em que alguém veste a pele de uma cobra para viajar.','Queria uma viagem de lama, raízes e assombrações, ligada à Antropofagia.','Falou de um poeta gaúcho que escreveu sobre a Amazônia.','Perguntou pela filha da rainha Luzia.'],
+ calmo:['O rio leva e traz. Hoje não trouxe ninguém.','Vi uma cobra bem grande. Ladrão, não.']},
+saobernardo:{n:'Fazenda em Alagoas, anos 1930',o:'São Bernardo, de Graciliano Ramos',e:'Modernismo, 2ª fase',bg:'bg-isaura',gente:[['fazendeiro','O fazendeiro'],['professora30','A professora']],
+ pistas:['Procurava um narrador que quer escrever um livro como quem administra uma propriedade.','Queria ver um homem que trata gente como coisa e fica sozinho.','Falou de uma professora chamada Madalena.','Perguntou por Paulo Honório.'],
+ calmo:['Não perco tempo com perguntas. Tempo é dinheiro.','Ele não escuta ninguém. Eu escutei: não veio ladrão.']},
+engenho:{n:'Engenhos da Paraíba',o:'Menino de Engenho e Fogo Morto, de José Lins do Rego',e:'Modernismo, 2ª fase',bg:'bg-engenho',gente:[['meninoeng','O menino do engenho'],['seleiro','O mestre seleiro']],
+ pistas:['Procurava as lembranças de um neto criado na casa-grande.','Queria ver um mundo de açúcar que está se apagando.','Falou de um seleiro orgulhoso, de um senhor falido e de um capitão sonhador.','Perguntou por Carlinhos e por Vitorino Papa-Rabo.'],
+ calmo:['Eu estava no rio! Não conte para o meu avô.','Trabalho para quem respeita o meu ofício. Ele nem parou.']},
+capitaes:{n:'Trapiche em Salvador, 1937',o:'Capitães da Areia, de Jorge Amado',e:'Modernismo, 2ª fase',bg:'bg-capitaes',gente:[['garoto','O garoto do cais'],['estivador','O estivador']],
+ pistas:['Procurava um romance queimado em praça pública no ano em que saiu.','Queria ver meninos sem casa que cuidam uns dos outros.','Falou de um trapiche abandonado e de um carrossel.','Perguntou por Pedro Bala e Dora.'],
+ calmo:['Aqui a gente divide tudo, moço. Até o silêncio.','Carreguei sessenta sacos. Em nenhum tinha ladrão.']},
+tempo:{n:'Santa Fé, Rio Grande do Sul',o:'O Tempo e o Vento, de Erico Verissimo',e:'Modernismo, 2ª fase',bg:'bg-pampa',gente:[['estancieira','A mulher da estância'],['gaucho','O capitão de poncho']],
+ pistas:['Procurava uma história de família que dura cerca de duzentos anos.','Queria saber por que, em noite de vento, uma mulher se lembra dos seus.','Falou de uma tesoura e de uma roca passadas de geração em geração.','Perguntou por Ana Terra e pelo capitão Rodrigo.'],
+ calmo:['Só o vento passou. Ele sempre passa.','Cheguei agora, e a cidade já sabe. Dele ninguém falou.']},
+sagarana:{n:'Interior de Minas Gerais, 1946',o:'Sagarana, de João Guimarães Rosa',e:'Modernismo, 3ª fase',bg:'bg-torto',gente:[['vaqueiro','O vaqueiro'],['veredeira','A sertaneja']],
+ pistas:['Procurava um livro cujo nome mistura uma palavra nórdica e um sufixo tupi.','Queria ouvir um burrinho velho mais sábio do que os vaqueiros.','Falou de um valentão que apanha, muda de vida e espera a sua hora e vez.','Perguntou por Augusto Matraga.'],
+ calmo:['Boi eu conto de longe. Ladrão, nem de perto vi.','O burrinho parou na beira do rio. Só ele sabe por quê.']},
+pagador:{n:'Escadaria de uma igreja em Salvador',o:'O Pagador de Promessas, de Dias Gomes',e:'Teatro moderno',bg:'bg-escadaria',gente:[['devoto','O homem da cruz'],['quituteira','A quituteira']],
+ pistas:['Procurava uma peça em que a porta que devia abrir fica fechada.','Queria ver a fé de um homem simples virar notícia de jornal.','Falou de uma promessa feita por causa de um burro.','Perguntou por Zé-do-Burro, que carregou uma cruz por léguas.'],
+ calmo:['Eu só quero entrar e cumprir o que prometi.','Hoje a escada está cheia de curioso. Ladrão, não vi.']},
+braga:{n:'Copacabana, 1960',o:'Crônicas de Rubem Braga',e:'Crônica moderna',bg:'bg-clarice',gente:[['ana','A vizinha'],['cronista','O leitor de jornal']],
+ pistas:['Procurava um texto curto, de jornal, que transforma um nada em poesia.','Queria o escritor que fez da crônica a sua obra inteira.','Falou de passarinhos, pés de milho e janelas de apartamento.','Perguntou pelo autor de “Ai de ti, Copacabana”.'],
+ calmo:['Aconteceu tão pouca coisa hoje que daria uma crônica.','Li o jornal todo. Nem uma linha sobre ladrão.']},
+solano:{n:'Trem da Leopoldina, Rio, anos 1940',o:'Poemas de Solano Trindade',e:'Poesia negra, Modernismo',bg:'bg-suburbio',gente:[['poetatrem','O poeta do trem'],['operaria','A operária']],
+ pistas:['Procurava um poema com o ritmo das rodas nos trilhos.','Queria versos que denunciam a fome dentro de um vagão.','Falou de um poeta pernambucano que também fez teatro popular negro.','Perguntou por “Tem gente com fome”.'],
+ calmo:['O trem fala. É só prestar atenção no barulho.','Viajo em pé todo dia. Vejo todo mundo, e ele não estava.']},
+meninas:{n:'Pensionato em São Paulo, 1973',o:'As Meninas, de Lygia Fagundes Telles',e:'Literatura contemporânea',bg:'bg-pensionato',gente:[['universitaria','A estudante'],['freira','A freira']],
+ pistas:['Procurava um romance que falou da ditadura durante a ditadura.','Queria ouvir três amigas pensarem, cada uma com a sua voz.','Falou de um pensionato de freiras.','Perguntou por Lorena, Lia e Ana Clara.'],
+ calmo:['Fale baixo. Hoje em dia, até parede escuta.','As meninas saíram cedo. Rezo por todas.']},
+adelia:{n:'Divinópolis, Minas Gerais, 1976',o:'Poemas de Adélia Prado',e:'Poesia contemporânea',bg:'bg-cozinha',gente:[['donadecasa','A dona de casa'],['menina','A neta']],
+ pistas:['Procurava poesia feita de cozinha, reza e trem de ferro.','Queria ver o sagrado aparecer no meio da louça.','Falou de uma professora mineira que estreou aos quarenta anos, elogiada por Drummond.','Perguntou pelo livro Bagagem.'],
+ calmo:['Limpei peixe, passei café, pensei em Deus. Ladrão, não vi.','Minha avó escreve no caderno das receitas!']},
+hilda:{n:'Casa do Sol, Campinas',o:'Poemas de Hilda Hilst',e:'Poesia contemporânea',bg:'bg-figueira',gente:[['escritora','A escritora'],['jornalista','O visitante']],
+ pistas:['Procurava uma casa construída só para escrever.','Queria versos que perguntam pelo amor, pela morte e por Deus.','Falou de uma figueira enorme e de dezenas de cachorros.','Perguntou pela poeta que deixou a vida da cidade e foi morar na Casa do Sol.'],
+ calmo:['Os cachorros não latiram. Portanto, não veio ninguém.','Vim para uma entrevista. Quem fez as perguntas foi ela.']},
+evaristo:{n:'Um morro em Belo Horizonte',o:'Olhos d’água, de Conceição Evaristo',e:'Literatura contemporânea',bg:'bg-morro',gente:[['avo','A mais velha'],['meninacad','A menina do caderno']],
+ pistas:['Procurava contos em que a memória de mulheres negras vira literatura.','Queria entender a palavra escrevivência.','Falou de uma filha que tenta se lembrar da cor dos olhos da mãe.','Perguntou por uma escritora mineira que conta de dentro, e não de fora.'],
+ calmo:['Eu guardo as histórias da família toda. Essa eu não tenho.','Escrevi tudo o que vi hoje. Ladrão, não.']},
+munduruku:{n:'Aldeia munduruku, Pará',o:'Meu vô Apolinário, de Daniel Munduruku',e:'Literatura indígena contemporânea',bg:'bg-aldeia',gente:[['avoind','O avô'],['meninoind','O neto']],
+ pistas:['Procurava um livro em que um menino aprende a ter orgulho do próprio povo.','Queria ouvir uma lição ensinada pelo rio.','Falou de literatura indígena escrita por um autor indígena.','Perguntou por um avô chamado Apolinário.'],
+ calmo:['Sente perto do rio e escute. Ele não tem pressa.','Meu avô já sabia que você vinha!']},
+patativa:{n:'Assaré, Ceará',o:'Poemas de Patativa do Assaré',e:'Poesia popular',bg:'bg-roca',gente:[['poetaroca','O poeta da roça'],['meninaflor','A menina da flor']],
+ pistas:['Procurava um poeta que compunha de cabeça, com a enxada na mão.','Queria versos na fala do sertão, sem pedir licença à gramática.','Falou de um agricultor com nome de passarinho.','Perguntou por “A triste partida”, que Luiz Gonzaga cantou.'],
+ calmo:['O verso me chega na roça. Ladrão, nunca chegou.','Ele diz poesia, e o milho escuta.']}
 };
 window.OBJ={
 muiraquita:{n:'a muiraquitã',img:'obj-muiraquita',v:'“Ai! que preguiça!…”',certo:'Macunaíma, de Mário de Andrade',ano:'1928',errados:['Iracema, de José de Alencar','O Guarani, de José de Alencar'],dica:'A frase é o bordão de um herói modernista, nada idealizado.',porque:'Iracema e Peri são heróis perfeitos do Romantismo. O modernista Mário de Andrade criou o oposto: um “herói sem nenhum caráter”, cheio de defeitos e de graça.'},
@@ -131,3 +215,45 @@ window.GIGANTE=[
 /* Bilac: só palavras que começam por consoante, para nenhuma vogal se juntar com a seguinte (elisão) */
 window.SILABAS=['luz','sol','céu','voz','paz','mel','cruz','lu-a','ro-sa','ver-so','pra-ta','tem-plo','mu-sa','li-ra','bron-ze','gre-go','ru-bi','cris-tal','nu-vem','sel-va','már-mo-re','pé-ro-la','sa-fi-ra','co-lu-na','se-re-no','per-fu-me','di-vi-no','ce-les-te','re-lu-zen-te','di-a-man-te','bor-bo-le-ta','de-li-ca-da','pri-ma-ve-ra'];
 window.RIMAS={A:['mar','lu-ar','bri-lhar','so-nhar','can-tar','bu-ri-lar','la-pi-dar'],B:['flor','cor','ful-gor','lou-vor','vi-gor','tre-mor','bei-ja-flor']};
+
+/* Tribunal da lábia. furo = índice da frase falsa; prova = a que a desmente. Tudo invenção do jogo. */
+window.TRIB={
+provas:{foto:['Retrato da festa','Sábado, 8 da noite, no relógio da igreja. Tião toca triângulo no meio da praça.'],rotulo:['Rótulo do vidro','“Água com rapadura. Não cura nada, mas é uma delícia.”'],caderno:['Caderno do Coronel','Na letra dele: “Salário de Tião: devo quatro meses.”'],bilhete:['Bilhete do comprador','“Quero justamente o papagaio boca-suja. Pago o dobro.”'],chave:['Chave da igreja','Pendurada no pescoço do sacristão. Só existe uma.']},
+causas:[
+{t:'O réu roubou a galinha do Coronel!',f:['A galinha sumiu no sábado, às oito da noite.','Nessa mesma hora, o réu estava sozinho no galinheiro.','Era uma galinha gorda e de muita estima.'],furo:1,prova:'foto',lab:'“Só se eu tocasse triângulo com o cotovelo, doutor!”',e:'O retrato põe Tião na praça na hora do sumiço.'},
+{t:'O réu enganou o povo com um tônico!',f:['O réu vendeu dez vidros de tônico na feira.','O povo comprou o tônico e pediu mais.','O réu escondeu de todos o que havia no vidro.'],furo:2,prova:'rotulo',lab:'“Estava escrito! Culpado é quem não ensinou o povo a ler.”',e:'O rótulo dizia tudo. A última frase caiu.'},
+{t:'O réu é um caloteiro, senhor juiz!',f:['O réu comeu fiado na venda do Coronel.','O Coronel sempre pagou em dia o salário do réu.','O réu prometeu pagar a conta com trabalho.'],furo:1,prova:'caderno',lab:'“Eu devo um almoço. Ele me deve quatro meses deles.”',e:'O próprio Coronel anotou a dívida que tinha com Tião.'},
+{t:'O réu vendeu um papagaio com defeito!',f:['O papagaio fala palavrão em três sotaques.','O réu cobrou o dobro do preço da feira.','O comprador não sabia dos modos do papagaio.'],furo:2,prova:'bilhete',lab:'“Ele não comprou papagaio, doutor. Comprou companhia.”',e:'O bilhete prova que o comprador queria aquele papagaio mesmo.'},
+{t:'O réu tocou o sino da igreja à meia-noite!',f:['O sino acordou a cidade inteira.','O réu abriu a porta da igreja com a chave dele.','Naquela noite ventava muito.'],furo:1,prova:'chave',lab:'“Chave? Eu não tenho nem porta!”',e:'Só o sacristão tem a chave. E, com aquele vento, o sino tocou sozinho.'}],
+falacias:[
+{n:'Ataque à pessoa',d:'Ofende quem fala, em vez de responder ao que foi dito.',t:'Vão acreditar num sujeito de camisa remendada?',e:'O remendo não prova nada sobre o crime.',r:'“A camisa é velha. O argumento do doutor também.”'},
+{n:'Generalização',d:'Pega um ou poucos casos e conclui sobre todos.',t:'Um pobre me roubou uma vez. Logo, todo pobre rouba!',e:'Um caso não vale por todos. Aqui, a falácia ainda carrega preconceito.',r:'“Um promotor perdeu uma vez. Será que todos perdem?”'},
+{n:'Apelo à maioria',d:'Diz que é verdade porque muita gente repete.',t:'A feira inteira diz que foi ele. Então, foi ele!',e:'Repetir não é provar. Muita gente pode errar junta.',r:'“A feira também diz que o doutor usa peruca.”'},
+{n:'Falsa causa',d:'Acha que uma coisa causou a outra só porque veio antes.',t:'Ele chegou à cidade, e parou de chover. A seca é culpa dele!',e:'Vir antes não é ser a causa.',r:'“Se eu mandasse na chuva, já tinha vendido umas nuvens.”'}],
+final:[
+{ok:1,t:'“Menti, sim, para comer. Mas quem me negou o salário também mentiu, e com a barriga cheia.”'},
+{t:'“Nunca menti em toda a minha vida, nem por brincadeira!”',e:'Ninguém acreditou: as provas mostram as espertezas de Tião.'},
+{t:'“Pergunte ao promotor, que é mais feio do que eu.”',e:'Isso é ataque à pessoa. Você acabou de derrubar esse truque!'}]};
+/* Repente: t = verso sem a palavra da rima; s = sílabas cantadas antes dela; r = [certa, erradas]; p = pontuação. Sete sílabas poéticas. */
+window.SEXTILHAS=[
+[{t:'Eu canto desde menino',s:['Eu','can','to','des','de','me','ni(no)'],p:''},{t:'na feira da minha ',s:['na','fei','ra','da','mi','nha'],r:['terra','gente','casa'],p:','},{t:'meu verso não tem preguiça',s:['meu','ver','so','não','tem','pre','gui(ça)'],p:','},{t:'não se esconde nem se ',s:['não','sees','con','de','nem'],r:['se encerra','se cala','se apaga'],p:':'},{t:'quando eu puxo da viola',s:['quan','doeu','pu','xo','da','vi','o(la)'],p:','},{t:'acorda até pé de ',s:['a','cor','daa','té','pé','de'],r:['serra','morro','monte'],p:'.'}],
+[{t:'O folheto no barbante',s:['O','fo','lhe','to','no','bar','ban(te)'],p:''},{t:'balança com todo ',s:['ba','lan','ça','com','to','do'],r:['vento','sopro','canto'],p:','},{t:'custa pouco, vale muito',s:['cus','ta','pou','co','va','le','mui(to)'],p:','},{t:'é jornal e é ',s:['é','jor','nal','eé'],r:['sentimento','novidade','cantoria'],p:','},{t:'e até quem não sabe ler',s:['ea','té','quem','não','sa','be','ler'],p:''},{t:'guarda o verso em ',s:['guar','dao','ver','soem'],r:['pensamento','lembrança','memória'],p:'.'}],
+[{t:'Leandro Gomes de Barros',s:['Le','an','dro','Go','mes','de','Bar(ros)'],p:''},{t:'fez do verso ',s:['fez','do','ver','so'],r:['profissão','trabalho','carreira'],p:':'},{t:'imprimia e já vendia',s:['im','pri','mi','ae','já','ven','di(a)'],p:''},{t:'folhetos de mão em ',s:['fo','lhe','tos','de','mão','em'],r:['mão','porta','feira'],p:','},{t:'e a história que ele contava',s:['eahis','tó','ria','quee','le','con','ta(va)'],p:''},{t:'corre ainda no ',s:['cor','rea','in','da','no'],r:['sertão','agreste','Nordeste'],p:'.'}],
+[{t:'Quem perde no desafio',s:['Quem','per','de','no','de','sa','fi(o)'],p:''},{t:'aprende e volta a ',s:['a','pren','dee','vol','taa'],r:['cantar','sorrir','viver'],p:','},{t:'que verso bom é semente',s:['que','ver','so','bom','é','se','men(te)'],p:':'},{t:'morre um para outro ',s:['mor','reum','pa','raou','tro'],r:['brotar','nascer','florir'],p:','},{t:'e a viola, sendo nossa',s:['ea','vi','o','la','sen','do','nos(sa)'],p:','},{t:'nunca acaba de ',s:['nun','caa','ca','ba','de'],r:['tocar','gemer','dormir'],p:'.'}]];
+['-erra','-ento','-ão','-ar'].forEach((f,i)=>window.SEXTILHAS[i].fim=f);
+window.PROVOCA=['“Menina, guarde a viola,\nque aqui só canta doutor.\nEu já venci tanto mestre\nque até perdi o pudor!”','“Isso foi sorte de estreia,\nqualquer um rima uma vez.\nQuero ver falar de livro\nsem tropeçar no freguês!”','“Me diga quem foi o homem\nque fez o cordel andar.\nSe não souber, minha amiga,\npode a viola guardar!”','“Estou ficando sem verso,\nmas não vou me declarar.\nCante a última, menina,\nque eu já começo a chorar!”'];
+/* Simbolismo: a primeira opção é a certa */
+window.SIMB=[
+{h:'A música das consoantes',v:'“Vozes veladas, veludosas vozes,\nVolúpias dos violões, vozes veladas,\nVagam nos velhos vórtices velozes\nDos ventos, vivas, vãs, vulcanizadas.”',a:'Cruz e Sousa, Violões que choram..., em Faróis, 1900',q:'Que som o poeta repete, e para quê?',o:['O som de “v”, que imita o vento e o sussurro dos violões','O som de “s”, para lembrar uma cobra','Nenhum: é coincidência'],e:'Repetir uma consoante é <b>aliteração</b>. No Simbolismo, a música da frase importa tanto quanto o sentido.'},
+{h:'Um som que tem cor',v:'Som azul. Perfume dourado. Silêncio branco.',a:'Exemplos do jogo, à maneira simbolista',q:'O que essas expressões misturam?',o:['Sentidos diferentes: audição, olfato e visão','Tempos verbais diferentes','Pessoas do discurso'],e:'É a <b>sinestesia</b>, que você acabou de jogar: ler um som e responder com uma cor.'},
+{h:'Duas luas',v:'“Quando Ismália enlouqueceu,\nPôs-se na torre a sonhar...\nViu uma lua no céu,\nViu outra lua no mar.”',a:'Alphonsus de Guimaraens, Ismália, em Pastoral aos crentes do amor e da morte, 1923',q:'Que oposição sustenta o poema?',o:['Céu e mar: o alto e o fundo, o sonho e o reflexo','Dia e noite','Cidade e campo'],e:'A <b>antítese</b> céu/mar percorre o poema. Por isso, nesta sala, tudo voltou refletido.'}];
+
+/* Os Sertões: mapas com saída conferida por programa. p = patrulhas [x1,y1,x2,y2,começo]; a = água */
+window.MAPAS=[
+{n:'Trilha 1: a terra',d:'Leve a família até a porteira, à direita. A caatinga esconde.',g:[".ccc#hf..cc.","S...........","....cc......",".....#cc...E","...uc..#....","........h.#.","...h....###."],p:[[3,5,7,5,3],[8,0,8,3,7]],a:26},
+{n:'Trilha 2: o homem',d:'Duas famílias e três patrulhas. A água não dá: passe por um umbuzeiro.',g:["....h..ccccE","S.f...##....",".cc.f..#.cc.",".#....##....","......uh.cc.",".#...#cc....",".....uh.cc.."],p:[[8,1,8,5,2],[3,1,3,4,3],[5,0,5,4,6]],a:26},
+{n:'Trilha 3: a luta',d:'Três famílias. A fila é longa: pense no último antes de dar o passo.',g:["..#..#......",".#f..c......","..c.........","......f..u..","S.#..h.f.#..","..h..hcc.cc.","....#uucc#.E"],p:[[6,1,10,1,2],[3,0,3,4,0],[4,1,4,5,6],[5,2,10,2,2]],a:26}];
+window.EUCLIDES=[
+{h:'A terra',v:'“É a árvore sagrada do sertão.”',q:'Euclides fala do umbuzeiro. Por que começar um livro de guerra pela terra?',o:['Porque, para ele, a seca e a caatinga ajudam a explicar o povo e a guerra','Porque o livro é um manual de jardinagem','Porque a editora pediu mais páginas'],e:'O livro tem três partes: A terra, O homem e A luta. A linguagem mistura ciência e literatura.'},
+{h:'O homem',v:'“O sertanejo é, antes de tudo, um forte.”',q:'O que essa frase contraria?',o:['A ideia, comum no litoral, de que o sertanejo era fraco e atrasado','A ideia de que o sertão é seco','A opinião do próprio Antônio Conselheiro'],e:'Euclides admirou a resistência do sertanejo, mas também repetiu teorias racistas do seu tempo, hoje rejeitadas. Vale ler com os dois olhos abertos.'},
+{h:'A luta',v:'“Aquela campanha lembra um refluxo para o passado.\nE foi, na significação integral da palavra, um crime. Denunciemo-lo.”',q:'O que Euclides faz nessa nota de abertura?',o:['Acusa de crime o ataque a Canudos','Comemora a vitória do Exército','Diz que a guerra nunca aconteceu'],e:'Ele chegou como repórter, certo de que Canudos ameaçava a República. Saiu para denunciar. Por isso o chamam de “livro vingador”.'}];
