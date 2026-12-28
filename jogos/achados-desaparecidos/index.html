@@ -39,23 +39,27 @@ const KEY='achados_menino_fogo_v1';
 let SAVE={freed:{},sparks:0,started:false};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o&&typeof o==='object')SAVE=Object.assign(SAVE,o)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}}
-const nFreed=()=>Object.keys(SAVE.freed).filter(k=>SAVE.freed[k]).length;
+const nFreed=()=>MUNDOS.filter(m=>SAVE.freed[m.id]).length;
 
 /* ---------- mundos ---------- */
 const MUNDOS=[
- {id:'iris',art:'japao',bg:'japao',fid:'iris',nome:'Japão elétrico',amigo:'Íris',elem:'Eletricidade',desc:'a menina da nuvem',sumiu:'A energia sumiu: letreiros, trens e videogames apagaram de uma vez.',boss:'Maimã',bossT:'maima',seed:71,dif:1,mx:884,my:322,
+ {id:'iris',art:'japao',bg:'japao',fid:'iris',nome:'Japão',amigo:'Íris',elem:'Eletricidade',desc:'a menina da nuvem',sumiu:'A energia sumiu: letreiros, trens e videogames apagaram de uma vez.',boss:'Maimã',bossT:'maima',seed:71,dif:1,mx:828,my:167,
   pal:{sky:['#f9d3c0','#eb9a7a'],far:'#a85d7a',mid:'#7e4560',gnd:'#8a6648',top:'#d2a97c',acc:'#b06ae0',en:'#44302e'},
   curio:'O trem-bala do Japão, o Shinkansen, anda desde 1964 e passa dos 300 quilômetros por hora.',
   volta:'A nuvem da Íris soltou um raio, e todas as luzes do Japão acenderam!'},
- {id:'theoco',art:'eua',bg:'floresta',fid:'theoco',nome:'Floresta sumida (EUA)',amigo:'Theoco',elem:'Floresta',desc:'o menino da floresta',sumiu:'As florestas do mundo sumiram. Só sobraram tocos e uma mudinha.',boss:'Luyesus',bossT:'luyesus',seed:83,dif:2,mx:112,my:262,
+ {id:'theoco',art:'eua',bg:'floresta',fid:'theoco',nome:'Estados Unidos',amigo:'Theoco',elem:'Floresta',desc:'o menino da floresta',sumiu:'As florestas do mundo sumiram. Só sobraram tocos e uma mudinha.',boss:'Luyesus',bossT:'luyesus',seed:83,dif:2,mx:228,my:262,
   pal:{sky:['#f0b080','#c0603a'],far:'#8a4a34',mid:'#6a3626',gnd:'#6a6258',top:'#a89c88',acc:'#5cc24a',en:'#262a38'},
   curio:'As sequoias da Califórnia, nos Estados Unidos, são as árvores mais altas do mundo: algumas passam de 100 metros.',
   volta:'A mudinha cresceu, cresceu, e as florestas do mundo voltaram!'},
- {id:'japao',nome:'Japão',amigo:'Mizu',elem:'Água',desc:'o menino de água',sumiu:'Toda a água sumiu: rios, lagos, chuva e até as gotas de orvalho.',boss:'Gênio de Água',bossT:'genio',seed:11,dif:1,mx:828,my:167,
+ {id:'canada',art:'nordeste',bg:'canada',fid:'lagua',nome:'Canadá',amigo:'Lágúa',elem:'Água',desc:'o menino da chuva',sumiu:'A água sumiu: lagos, rios e cachoeiras secaram.',boss:'Divanilrra',bossT:'divanilrra',seed:97,dif:3,mx:228,my:126,
+  pal:{sky:['#ffd9a0','#e8a060'],far:'#8a7a6a',mid:'#6a5a4a',gnd:'#a8683a',top:'#e0a868',acc:'#4aa8ff',en:'#3a2418'},
+  curio:'O Canadá é o país com mais lagos do mundo.',
+  volta:'A nuvem do Lágúa choveu, choveu, e os lagos do Canadá encheram de novo!'},
+ {id:'japao',fora:1,nome:'Japão',amigo:'Mizu',elem:'Água',desc:'o menino de água',sumiu:'Toda a água sumiu: rios, lagos, chuva e até as gotas de orvalho.',boss:'Gênio de Água',bossT:'genio',seed:11,dif:1,mx:828,my:167,
   pal:{sky:['#f9d3c0','#eb9a7a'],far:'#a85d7a',mid:'#7e4560',gnd:'#8a6648',top:'#d2a97c',acc:'#4aa8ff',en:'#44302e'},
   curio:'O Japão é um arquipélago: um país formado por milhares de ilhas, cercado de mar por todos os lados.',
   volta:'A água voltou! Rios, lagos e a chuva voltaram a correr pelo Japão.'},
- {id:'nordeste',nome:'Nordeste do Brasil',amigo:'Lenho',elem:'Madeira',desc:'o menino de madeira',sumiu:'Todos os troncos e tudo o que era de madeira sumiu.',boss:'Menina de Grama',bossT:'grama',seed:23,dif:2,mx:336,my:308,
+ {id:'nordeste',fora:1,nome:'Nordeste do Brasil',amigo:'Lenho',elem:'Madeira',desc:'o menino de madeira',sumiu:'Todos os troncos e tudo o que era de madeira sumiu.',boss:'Menina de Grama',bossT:'grama',seed:23,dif:2,mx:336,my:308,
   pal:{sky:['#ffe0a0','#f0a050'],far:'#c0703a',mid:'#9a5028',gnd:'#a8683a',top:'#e0a868',acc:'#56b04a',en:'#3a2418'},
   curio:'O Nordeste tem nove estados e a Caatinga, um bioma que só existe no Brasil.',
   volta:'As árvores e os troncos voltaram a crescer no sertão!'},
@@ -67,11 +71,11 @@ const MUNDOS=[
   pal:{sky:['#cfdcf2','#f2d0d8'],far:'#8a96b8',mid:'#68739a',gnd:'#7c7468',top:'#bdb4a0',acc:'#f0d890',en:'#33304a'},
   curio:'A Torre Eiffel fica em Paris, capital da França, e é visitada por milhões de pessoas todo ano.',
   volta:'A areia voltou! As praias e os castelos de areia estão de volta.'},
- {id:'eua',nome:'Estados Unidos',amigo:'Fulgora',elem:'Raio',desc:'a menina de raio',sumiu:'Os trovões e relâmpagos sumiram do céu.',boss:'Menina de Ímã',bossT:'ima',seed:53,dif:5,mx:235,my:156,
+ {id:'eua',fora:1,nome:'Estados Unidos',amigo:'Fulgora',elem:'Raio',desc:'a menina de raio',sumiu:'Os trovões e relâmpagos sumiram do céu.',boss:'Menina de Ímã',bossT:'ima',seed:53,dif:5,mx:235,my:156,
   pal:{sky:['#c4ccd8','#8a94a8'],far:'#586278',mid:'#3c4660',gnd:'#6a6258',top:'#a89c88',acc:'#ffe44a',en:'#262a38'},
   curio:'Os Estados Unidos são formados por 50 estados e têm desertos, florestas, cidades enormes e montanhas.',
   volta:'Os trovões voltaram a ribombar no céu!'}
-];
+].filter(m=>!m.fora); /* fora:1 = fase antiga guardada, fora do mapa (ficava repetida com as novas) */
 const byId=id=>MUNDOS.find(m=>m.id===id);
 
 /* ---------- entrada ---------- */
@@ -123,7 +127,7 @@ function gen(m){
       x+=gap;
     }
   }
-  L.pads=[];L.ice=[];
+  L.pads=[];L.ice=[];if(m.id==='canada')L.plats.forEach(q=>{if(q.t==='s')q.cai=1});
   L.segs.forEach((q,i)=>{if(i<1||i===n-1)return;const a=q[0],b=q[1];
     if(m.id==='iris'&&i%2===1){const px=a+60;L.pads.push({x:px,w:70,t:0});for(let k=0;k<3;k++)L.gems.push({x:px+35,y:G-190-k*52,got:0});L.spikes=L.spikes.filter(z=>z.x<a||z.x>b);L.plats=L.plats.filter(z=>z.x+z.w<a+20||z.x>b-20)}
     if(m.id==='theoco'&&i%2===1)L.ice.push({x:a+40,w:b-a-80})});
@@ -166,7 +170,7 @@ function hurt(dmg=1,kx=0){
 
 /* ---------- atualização ---------- */
 function update(dt){
-  S.t+=dt;
+  S.t+=dt;if(S.scene==='map'){if(!S.noMapa){S.noMapa=1;S.mapT=S.t}}else S.noMapa=0;
   if(S.shake>0)S.shake=Math.max(0,S.shake-dt);
   if(S.msg){S.msg.tm-=dt;if(S.msg.tm<=0)S.msg=null}
   if(S.scene==='play')updPlay(dt);
@@ -202,7 +206,9 @@ function updPlay(dt){
   for(const s of sol)if(ov(P,s)){if(P.vx>0||P.x<s.x+s.w/2)P.x=s.x-P.w/2;else P.x=s.x+s.w+P.w/2;P.vx=0}
   const py=P.y;P.y+=P.vy*dt;P.on=false;P.plat=null;
   for(const s of sol)if(ov(P,s)){if(P.vy>0){P.y=s.y;P.on=true}else P.y=s.y+s.h+P.h;P.vy=0}
-  if(P.vy>=0){for(const pl of L.plats){if(P.x+P.w/2>pl.x&&P.x-P.w/2<pl.x+pl.w&&py<=pl.y+2&&P.y>=pl.y){P.y=pl.y;P.vy=0;P.on=true;P.plat=pl}}}
+  for(const pl of L.plats)if(pl.cai){if(pl.off>0){pl.off-=dt;pl.q=0}else if(P.plat0===pl){pl.q=(pl.q||0)+dt;if(pl.q>.75){pl.off=2.2;tone(110,.25,'square',.07,-50);for(let i=0;i<10;i++)S.parts.push({x:pl.x+Math.random()*pl.w,y:pl.y+8,vx:(Math.random()-.5)*80,vy:30,life:.7,col:'#a8683a',r:3})}}else pl.q=0}
+  if(P.vy>=0){for(const pl of L.plats){if(!(pl.off>0)&&P.x+P.w/2>pl.x&&P.x-P.w/2<pl.x+pl.w&&py<=pl.y+2&&P.y>=pl.y){P.y=pl.y;P.vy=0;P.on=true;P.plat=pl}}}
+  P.plat0=P.plat;
   if(P.on&&Math.abs(P.vx)>60){P.run+=Math.abs(P.vx)*dt/22}else if(!P.on)P.run+=dt*3;else P.run=0;
   if(P.inv>0)P.inv-=dt;
   if(P.y>H+80){P.hp-=1;if(P.hp<=0){S.over=true;S.overT=1.0;S.msg={t:'O fogo do Kelvin apagou!',s:'Calma, o fogo volta a acender no último ponto salvo.',tm:2.2}}else{respawn(false);S.msg={t:'Cuidado com os buracos!',s:'',tm:1.4}}return}
@@ -252,11 +258,11 @@ function killEn(e){e.dead=1;e.td=S.t;SFX.burn();S.lvlSparks++;for(let i=0;i<10;i
 function burnTuft(t){const B=S.B;B.tufts=B.tufts.filter(x=>x!==t);SFX.burn();for(let i=0;i<16;i++)S.parts.push({x:t.x+(Math.random()-.5)*t.w,y:t.y-Math.random()*t.h,vx:(Math.random()-.5)*160,vy:-Math.random()*200,life:.7,col:Math.random()<.5?'#ff7a2a':'#ffd24a',r:3.5,g:-40})}
 
 /* ---------- chefes ---------- */
-const BSZ={genio:[96,128],metal:[58,76],ima:[64,92],grama:[64,92],lua:[70,96],maima:[84,150],luyesus:[62,118]};
+const BSZ={genio:[96,128],metal:[58,76],ima:[64,92],grama:[64,92],lua:[70,96],maima:[84,150],luyesus:[62,118],divanilrra:[104,150]};
 function startBoss(){
   const L=S.L,m=L.m,t=m.bossT,sz=BSZ[t];
-  S.B={type:t,x:L.bossX+W*.75,y:t==='genio'?G-180:(t==='ima'||t==='lua')?G-150:G,w:sz[0],h:sz[1],hp:t==='maima'?6:8,max:t==='maima'?6:8,st:'intro',tm:0,fl:0,inv:0,face:-1,proj:[],tufts:[],cnt:0,cd:1,pull:0,sub:'tele',lock:true,dir:-1,pt:0,name:m.boss};
-  S.msg={t:m.boss,s:t==='maima'?'Pule a linha verde e fuja da sombra do ímã. Tonteou? Fogo!':t==='luyesus'?'A bola fria congela! Fuja dos espinhos. Tonteou? Fogo!':'Derrote-o com suas bolas de fogo quando ele estiver tonto!',tm:3};
+  S.B={type:t,x:L.bossX+W*.75,y:t==='genio'?G-180:(t==='ima'||t==='lua')?G-150:G,w:sz[0],h:sz[1],hp:t==='maima'||t==='divanilrra'?6:8,max:t==='maima'||t==='divanilrra'?6:8,st:'intro',tm:0,fl:0,inv:0,face:-1,proj:[],tufts:[],cnt:0,cd:1,pull:0,sub:'tele',lock:true,dir:-1,pt:0,name:m.boss};
+  S.msg={t:m.boss,s:t==='maima'?'Pule a linha verde e fuja da sombra do ímã. Tonteou? Fogo!':t==='divanilrra'?'Pule a onda de terra e saia de cima do buraco. Tonteou? Fogo!':t==='luyesus'?'A bola fria congela! Fuja dos espinhos. Tonteou? Fogo!':'Derrote-o com suas bolas de fogo quando ele estiver tonto!',tm:3};
   tone(110,.6,'sawtooth',.12,-40);
 }
 function bossHit(x,y,r){const B=S.B;return x>B.x-B.w/2-r&&x<B.x+B.w/2+r&&y>B.y-B.h-r&&y<B.y+r}
@@ -337,6 +343,13 @@ function updBoss(dt){
       if(B.cnt>=(ph2?6:4))B.fimA=1}
       if(B.fimA&&B.cd<.7){B.fimA=0;B.pose=0;bossVuln(3.6)}}
     else if(B.tm>B.vt)bossAtk()}
+  if(B.type==='divanilrra'){B.y=G;B.x=X0+W-130;
+    if(B.st==='atk'){B.cd-=dt;B.pt=Math.max(0,B.pt-dt);if(B.pt<=0)B.pose=0;if(B.cd<=0){B.cnt++;
+      if(B.cnt%2===1){B.pose=1;B.pt=.9;S.shake=.35;tone(75,.4,'square',.14,-25);const q=ph2?2:1;for(let i=0;i<q;i++)B.proj.push({t:'onda',x:B.x-90+i*250,x0:B.x-70,vx:-(ph2?330:290),w:74,h:44,life:6});B.cd=ph2?2.6:2.2}
+      else{B.pose=2;B.pt=1.3;tone(130,.5,'sawtooth',.08,-60);const q=ph2?3:2,lug=[];for(let i=0;i<q;i++){let x,j=0;do x=i?X0+80+Math.random()*(W-400):clamp(tx,X0+80,X0+W-320);while(lug.some(z=>Math.abs(z-x)<190)&&j++<30);lug.push(x);B.proj.push({t:'buraco',x,w:104,warn:1.15,on:1.5,life:5})}B.cd=3}
+      if(B.cnt>=(ph2?6:4))B.fimA=1}
+      if(B.fimA&&B.cd<.5){B.fimA=0;B.pose=0;bossVuln(3.6)}}
+    else if(B.tm>B.vt)bossAtk()}
   if(B.type==='luyesus'){B.y=G;const alvo=X0+W*.74+Math.sin(S.t*.8)*90;if(B.st==='atk'&&B.pt<=0)B.x=lerp(B.x,alvo,Math.min(1,dt*2));
     if(B.st==='atk'){B.cd-=dt;B.pt=Math.max(0,B.pt-dt);if(B.pt<=0)B.pose=0;if(B.cd<=0){B.cnt++;
       if(B.cnt%3!==0){B.pose=1;B.pt=.6;const dx=tx-B.x,dy=(P.y-30)-(B.y-46),d=Math.hypot(dx,dy)||1;B.proj.push({t:'frio',x:B.x-46,y:B.y-46,vx:dx/d*300,vy:dy/d*300,r:15,life:4});B.cd=ph2?1.1:1.45;tone(620,.25,'sine',.07,-380)}
@@ -348,6 +361,8 @@ function updBoss(dt){
   for(const p of B.proj){
     p.life-=dt;
     if(p.t==='linha'){if(p.warn>0){p.warn-=dt;if(p.warn<=0)tone(500,.4,'sawtooth',.07,300)}else{p.on-=dt;if(p.on<=0)p.life=0;else if(rectHit(X0,p.y-20,B.x-X0-40,40)&&P.inv<=0){hurt(1,-1);P.vy=-980;P.up=.7;P.on=false}}continue}
+    if(p.t==='onda'){p.x+=p.vx*dt;if(p.x<X0-60)p.life=0;if(p.x<p.x0&&rectHit(p.x-p.w/2+12,G-p.h+8,p.w-24,p.h))hurt(1,-1);continue}
+    if(p.t==='buraco'){if(p.warn>0){p.warn-=dt;if(p.warn<=0)tone(90,.3,'square',.1,-40)}else{p.on-=dt;p.ab=Math.min(1,(p.ab||0)+dt*6);if(p.on<=0)p.life=0;else if(P.y>=G-2&&Math.abs(P.x-p.x)<p.w/2-14&&P.inv<=0){hurt(1);P.vy=-860;P.up=.6;P.on=false}}continue}
     if(p.t==='mag'){if(p.warn>0){p.warn-=dt;continue}if(!p.st){p.y+=900*dt;if(rectHit(p.x-34,p.y-86,68,86))hurt(1,P.x<p.x?-1:1);if(p.y>=G){p.y=G;p.st=1;p.life=2.4;S.shake=.2;tone(100,.2,'square',.1,-40)}}continue}
     if(p.t==='frio'){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>G+6||p.x<X0||p.x>X0+W)p.life=0;if(hitC(p)&&!(P.frz>0)){P.frz=1;P.vx=0;p.life=0;tone(1200,.3,'triangle',.08,-600)}continue}
     if(p.t==='gelo'){if(p.warn>0){p.warn-=dt;if(p.warn<=0)tone(1000,.15,'square',.05,400)}else{p.on-=dt;p.grow=Math.min(1,(p.grow||0)+dt*8);if(p.on<=0)p.life=0;else if(rectHit(p.x-p.w/2+8,G-p.h*p.grow,p.w-16,p.h*p.grow))hurt(1)}continue}
@@ -380,6 +395,7 @@ function finishLevel(){
 
 /* ---------- diálogos ---------- */
 const AMIGO_FALAS={
+ canada:[['Lágúa','Kelvin Fogo! O Divanilrra é todo de terra. Ele bebeu os lagos e quase bebeu a minha nuvem!'],['Kelvin Fogo','A montanha da cabeça dele quebrou. Pode chover à vontade!'],['Lágúa','Então abra o guarda-chuva… Ops, você é de fogo! Fique um pouquinho longe!']],
  iris:[['Íris','Kelvin Fogo! Você veio! A Maimã me prendeu com a linha verde. Ela puxa qualquer coisa: metal, papel, até papelão!'],['Kelvin Fogo','O ímã da cabeça dela quebrou. Agora ela não puxa mais nada!'],['Íris','Sou a Íris Eletrinique. Olha a minha nuvem: ela está tão feliz que vai soltar um raio!']],
  theoco:[['Theoco','Kelvin Fogo! O Luyesus congelou as florestas do mundo inteiro. Com estes pés de raiz, eu não pulo alto e não consegui fugir!'],['Kelvin Fogo','Então deixa que eu pulo por nós dois! A lua dele já quebrou.'],['Theoco','Olha a mudinha! Ela está crescendo. A floresta está voltando!']],
  japao:[['Mizu','Kelvin Fogo! Você me achou! Aquele gênio me prendeu numa lâmpada e secou toda a água do Japão!'],['Kelvin Fogo','Agora ele não vai mais te prender. Vamos juntos achar os outros!'],['Mizu','Cuidado: meu poder é a água, mas a sua chama é mais forte do que ele imaginava!']],
@@ -388,8 +404,8 @@ const AMIGO_FALAS={
  franca:[['Duna','Kelvin Fogo! O menino da Lua puxou toda a areia da França para o céu! Não sobrou nem um castelinho!'],['Kelvin Fogo','Ele se cansou de tanta lua e eu te achei!'],['Duna','Agora vou fazer o maior castelo de areia da história!']],
  eua:[['Fulgora','Kelvin Fogo! A menina de ímã prendeu todos os raios e trovões. O céu ficou em silêncio!'],['Kelvin Fogo','O ímã dela não segurou o meu fogo! Agora o céu vai voltar a trovejar!'],['Fulgora','Ouça só… o trovão está voltando! E é tudo por sua causa!']]
 };
-const INTRO=[['Narrador','Kelvin Fogo, o menino de fogo, acordou e achou a casa vazia. Os sete amigos elementais tinham desaparecido.'],['Narrador','E não sumiram sozinhos: com cada um deles, sumiu tudo o que era do seu elemento, pelos cantos do mundo.'],['Kelvin Fogo','Eletricidade, floresta, água, madeira, prata, areia e raio… Eu vou achar todos vocês! Mesmo que eu precise dar a volta ao mundo!'],['Narrador','Escolha um país no mapa para começar. A ordem é sua!']];
-const FINAL=[['Íris','As luzes acenderam no mundo inteiro!'],['Theoco','E as florestas cresceram de novo!'],['Mizu','Conseguimos! A água voltou a correr!'],['Lenho','E as árvores estão crescendo de novo!'],['Prata','Tudo o que é prateado voltou a brilhar!'],['Duna','E a areia está de volta nas praias!'],['Fulgora','E os trovões ficaram mais fortes do que nunca!'],['Kelvin Fogo','Eu sabia que juntos a gente conseguia. Os sete elementos e o fogo: ninguém separa a gente! Fim… por enquanto!']];
+const INTRO=[['Narrador','Kelvin Fogo, o menino de fogo, acordou e achou a casa vazia. Os cinco amigos elementais tinham desaparecido.'],['Narrador','E não sumiram sozinhos: com cada um deles, sumiu tudo o que era do seu elemento, pelos cantos do mundo.'],['Kelvin Fogo','Eletricidade, floresta, água, prata e areia… Eu vou achar todos vocês! Mesmo que eu precise dar a volta ao mundo!'],['Narrador','Escolha um país no mapa para começar. A ordem é sua!']];
+const FINAL=[['Íris','As luzes acenderam no mundo inteiro!'],['Theoco','E as florestas cresceram de novo!'],['Lágúa','A água voltou a correr!'],['Prata','Tudo o que é prateado voltou a brilhar!'],['Duna','E a areia está de volta nas praias!'],['Kelvin Fogo','Eu sabia que juntos a gente conseguia. Os cinco elementos e o fogo: ninguém separa a gente! Fim… por enquanto!']];
 function startDialog(lines,after){S.dlg={i:0,ch:0,lines,after,cur:null};S.scene='dialog'}
 function updDialog(dt){
   const d=S.dlg;if(!d)return;const full=d.lines[d.i][1];
@@ -404,8 +420,9 @@ function onKey(code){
   if(S.scene==='map'){
     if(code==='ArrowLeft'||code==='KeyA'||code==='ArrowUp'||code==='KeyW')S.sel=(S.sel+MUNDOS.length-1)%MUNDOS.length;
     if(code==='ArrowRight'||code==='KeyD'||code==='ArrowDown'||code==='KeyS')S.sel=(S.sel+1)%MUNDOS.length;
-    if(code==='Enter'||code==='Space')startLevel(MUNDOS[S.sel]);
+    if((code==='Enter'||code==='Space')&&S.t-(S.mapT||0)>1.1)startLevel(MUNDOS[S.sel]);
     if(code==='KeyN')MUTE=!MUTE;return}
+  if(S.scene==='play'&&code==='Enter'){S.msg={t:'Você está na fase!',s:'Ande com as setas. Para sair, aperte M ou clique em Voltar ao mapa.',tm:2.4};return}
   if(S.scene==='play'){if(code==='KeyM'||code==='Escape'){S.scene='map';S.B=null;S.lowg=false}if(code==='KeyN')MUTE=!MUTE;return}
   if(S.scene==='card'){if(code==='Enter'||code==='Space')afterCard();return}
   if(S.scene==='end'){if(code==='Enter'||code==='Space'){S.scene='map'}return}
@@ -423,7 +440,7 @@ function titleGo(mode){
   if(nFreed()===0)startDialog(INTRO,()=>{S.scene='map'});else S.scene='map';
 }
 function afterCard(){
-  S.card=null;
+  S.card=null;{const q=MUNDOS.findIndex(m=>!SAVE.freed[m.id]);if(q>=0)S.sel=q}
   if(nFreed()>=MUNDOS.length){startDialog(FINAL,()=>{S.scene='end'})}else S.scene='map';
 }
 
@@ -483,7 +500,7 @@ const CHM={"japao": {"w": 392, "h": 212, "top": 16}, "nordeste": {"w": 392, "h":
 const PLM={"japao": {"cl": 105, "cr": 105, "m0": 420, "m1": 560, "top": 5, "w": 964, "h": 141}, "nordeste": {"cl": 70, "cr": 70, "m0": 400, "m1": 580, "top": 18, "w": 965, "h": 137}, "china": {"cl": 100, "cr": 95, "m0": 388, "m1": 578, "top": 4, "w": 964, "h": 143}, "franca": {"cl": 100, "cr": 95, "m0": 390, "m1": 490, "top": 62, "w": 966, "h": 165}, "eua": {"cl": 105, "cr": 105, "m0": 200, "m1": 354, "top": 4, "w": 963, "h": 146}};
 const KIT={dir:'img/kit/',im:{},
   meta:{fogo:[8,158,223],'fogo-bola':[3,234,109],mizu:[4,154,266],lenho:[4,160,276],prata:[4,162,286],duna:[4,151,299],fulgora:[4,151,299],
-    'inimigo-japao':[4,153,126],'inimigo-nordeste':[4,138,119],'inimigo-china':[4,148,167],'inimigo-franca':[4,156,134],'inimigo-eua':[4,139,129],'inimigo-voador':[4,144,115],'chefe-genio':[5,200,300],'chefe-grama':[5,200,300],'chefe-metal':[5,200,300],'chefe-lua':[5,200,300],'chefe-ima':[5,200,300],'chefe-maima':[5,207,302],'chefe-luyesus':[5,298,300],iris:[4,138,272],theoco:[4,155,277],
+    'inimigo-japao':[4,153,126],'inimigo-nordeste':[4,138,119],'inimigo-china':[4,148,167],'inimigo-franca':[4,156,134],'inimigo-eua':[4,139,129],'inimigo-voador':[4,144,115],'chefe-genio':[5,200,300],'chefe-grama':[5,200,300],'chefe-metal':[5,200,300],'chefe-lua':[5,200,300],'chefe-ima':[5,200,300],'chefe-maima':[5,207,302],'chefe-luyesus':[5,298,300],'chefe-divanilrra':[5,310,350],lagua:[4,136,272],iris:[4,138,272],theoco:[4,155,277],
     faisca:[4,113,147],vida:[2,64,64],espinhos:[1,480,238],checkpoint:[2,85,245]},
   get(k){let r=this.im[k];if(!r){r=this.im[k]={i:new Image(),ok:false};r.i.onload=()=>{r.ok=true;const m=this.meta[k];if(m&&m[0]>0&&r.i.naturalWidth)m[1]=r.i.naturalWidth/m[0],m[2]=r.i.naturalHeight};r.i.src=this.dir+k+'.webp'}return r.ok?r:null},
   /* desenha quadro f de k com os pés em (x,y), altura h; face=-1 espelha */
@@ -531,7 +548,7 @@ function drawPlats(L,cam){
   for(const z of L.ice){const x=z.x-cam;if(x>W||x+z.w<0)continue;const g=ctx.createLinearGradient(0,G-3,0,G+20);g.addColorStop(0,'rgba(225,250,255,.95)');g.addColorStop(1,'rgba(120,200,235,.12)');ctx.fillStyle=g;ctx.fillRect(x,G-3,z.w,23);ctx.fillStyle='rgba(255,255,255,.75)';for(let k=20;k<z.w-30;k+=74)ctx.fillRect(x+k,G+3,28,2)}
   for(const pd of L.pads){const x=pd.x-cam;if(x>W+20||x<-100)continue;const r=KIT.get('linha-verde');ctx.save();ctx.globalAlpha=.75+.25*Math.sin(S.t*12);if(r)ctx.drawImage(r.i,x-12,G-22,pd.w+24,30);else{ctx.fillStyle='#4cff6a';ctx.fillRect(x,G-8,pd.w,8)}ctx.globalAlpha=.9;ctx.fillStyle='#8cff9a';for(let k=0;k<2;k++){const y=G-40-((S.t*60+k*26)%52);ctx.beginPath();ctx.moveTo(x+pd.w/2-10,y+8);ctx.lineTo(x+pd.w/2,y-3);ctx.lineTo(x+pd.w/2+10,y+8);ctx.lineTo(x+pd.w/2,y+3);ctx.fill()}ctx.restore()}
   for(const pl of L.plats){
-    const x=pl.x-cam;if(x<-150||x>W+50)continue;
+    const x=pl.x-cam+(pl.q>.1?Math.sin(S.t*60)*2:0);if(x<-150||x>W+50||pl.off>0)continue;
     if(KIT.plat(L.m.art||L.m.id,x,pl.w,pl.y))continue;
     ctx.fillStyle=p.gnd;ctx.fillRect(x,pl.y,pl.w,16);ctx.fillStyle=p.top;ctx.fillRect(x,pl.y,pl.w,6);
     ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(x+4,pl.y+16,pl.w-8,4);
@@ -611,8 +628,8 @@ function drawBoss(){
   const B=S.B;if(!B)return;const cam=S.cam,x=B.x-cam,y=B.y,T=S.t;
   const C=c=>B.fl>0?'#fff':c;
   /* arte final: folha de 5 quadros (0 parado, 1 atacando, 2 tonto, 3 levando dano, 4 sumindo), ~2,5x a altura do Fogo; a arte olha para a direita */
-  const nv=B.type==='maima'||B.type==='luyesus';
-  const kb=nv?KIT.spr('chefe-'+B.type,B.st==='dead'?4:(B.fl>0||B.st==='vuln')?3:B.pose||0,x+(B.fl>0?Math.sin(T*70)*4:0),y+4,B.type==='maima'?196:172,1,B.st==='dead'?Math.max(0,1-Math.max(0,B.tm-1.2)/1.1):1):KIT.spr('chefe-'+B.type,B.st==='dead'?4:B.fl>0?3:B.st==='vuln'?2:B.st==='atk'?1:0,x,y,175,B.type==='metal'?(B.dir||-1):-1,B.st==='dead'?Math.max(0,1-B.tm/1.6):1);
+  const nv=B.type==='maima'||B.type==='luyesus'||B.type==='divanilrra';
+  const kb=nv?KIT.spr('chefe-'+B.type,B.st==='dead'?4:(B.fl>0||B.st==='vuln')?3:B.pose||0,x+(B.fl>0?Math.sin(T*70)*4:0),y+(B.type==='divanilrra'?16:4),B.type==='maima'?196:B.type==='divanilrra'?214:172,1,B.st==='dead'?Math.max(0,1-Math.max(0,B.tm-1.2)/1.1):1):KIT.spr('chefe-'+B.type,B.st==='dead'?4:B.fl>0?3:B.st==='vuln'?2:B.st==='atk'?1:0,x,y,175,B.type==='metal'?(B.dir||-1):-1,B.st==='dead'?Math.max(0,1-B.tm/1.6):1);
   ctx.save();ctx.translate(x,y);ctx.scale(B.type==='metal'?(B.dir||-1):1,1);
   if(B.st==='dead'){ctx.globalAlpha=Math.max(0,1-B.tm/1.6)}
   const vul=B.st==='vuln'&&Math.floor(T*10)%2===0;
@@ -658,11 +675,13 @@ function drawBoss(){
     break}
   }
   ctx.restore();ctx.shadowBlur=0;
-  if(nv&&B.st==='vuln'){ctx.textAlign='center';ctx.font='bold 34px Georgia';ctx.fillStyle='#ffd24a';ctx.fillText('▼',x,y-(B.type==='maima'?206:182)-Math.abs(Math.sin(T*6))*10);ctx.textAlign='left'}
-  if(nv&&B.st==='dead'&&B.tm<1.6){const r=KIT.get(B.type==='maima'?'ima-quebrado':'lua-quebrada');if(r){const z=70+B.tm*110;ctx.save();ctx.globalAlpha=Math.max(0,1-B.tm/1.6);ctx.translate(x,y-150-B.tm*30);ctx.rotate(B.tm*.5);ctx.drawImage(r.i,-z/2,-z/2,z,z);ctx.restore()}}
+  if(nv&&B.st==='vuln'){ctx.textAlign='center';ctx.font='bold 34px Georgia';ctx.fillStyle='#ffd24a';ctx.fillText('▼',x,y-(B.type==='luyesus'?182:206)-Math.abs(Math.sin(T*6))*10);ctx.textAlign='left'}
+  if(nv&&B.type!=='divanilrra'&&B.st==='dead'&&B.tm<1.6){const r=KIT.get(B.type==='maima'?'ima-quebrado':'lua-quebrada');if(r){const z=70+B.tm*110;ctx.save();ctx.globalAlpha=Math.max(0,1-B.tm/1.6);ctx.translate(x,y-150-B.tm*30);ctx.rotate(B.tm*.5);ctx.drawImage(r.i,-z/2,-z/2,z,z);ctx.restore()}}
   /* projéteis */
   for(const p of B.proj){
     if(p.t==='linha'){const a=S.L.bossX-cam,b=x-50;ctx.save();if(p.warn>0){ctx.setLineDash([14,10]);ctx.lineDashOffset=-T*120;ctx.strokeStyle='rgba(110,255,130,'+(.5+.4*Math.sin(T*22))+')';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(a,p.y);ctx.lineTo(b,p.y);ctx.stroke()}else{const r=KIT.get('linha-verde');ctx.globalAlpha=Math.min(1,p.on*4);if(r)for(let q=a;q<b;q+=118)ctx.drawImage(r.i,0,0,r.i.naturalWidth*Math.min(1,(b-q)/122),r.i.naturalHeight,q,p.y-35,Math.min(122,b-q),70);else{ctx.fillStyle='#4cff6a';ctx.fillRect(a,p.y-18,b-a,36)}}ctx.restore();continue}
+    if(p.t==='onda'){if(p.x>p.x0)continue;const mx=p.x-cam;ctx.fillStyle='#7a4a28';ctx.beginPath();ctx.moveTo(mx-p.w/2-16,G+3);ctx.quadraticCurveTo(mx-p.w/2,G-p.h*1.25,mx+4,G-p.h);ctx.quadraticCurveTo(mx+p.w/2,G-p.h*.7,mx+p.w/2+16,G+3);ctx.fill();ctx.strokeStyle='#3a2010';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#6fae3c';ctx.beginPath();ctx.moveTo(mx-p.w/2-6,G-p.h*.55);ctx.quadraticCurveTo(mx-p.w/2+6,G-p.h*1.3,mx+8,G-p.h-3);ctx.lineTo(mx+4,G-p.h+7);ctx.quadraticCurveTo(mx-p.w/2+10,G-p.h*.95,mx-p.w/2+2,G-p.h*.5);ctx.fill();if(Math.random()<.5)S.parts.push({x:p.x+(Math.random()-.5)*50,y:G-30,vx:60,vy:-140-Math.random()*90,life:.45,col:'#a8683a',r:3});continue}
+    if(p.t==='buraco'){const mx=p.x-cam;if(p.warn>0){ctx.strokeStyle='#2a140a';ctx.lineWidth=3;const j=Math.sin(T*50)*1.5;for(let k=-2;k<3;k++){ctx.beginPath();ctx.moveTo(mx+k*18+j,G+2);ctx.lineTo(mx+k*24+6,G+16);ctx.lineTo(mx+k*26-4,G+32);ctx.stroke()}ctx.fillStyle='#fff';ctx.font='bold 30px Georgia';ctx.textAlign='center';ctx.fillText('!',mx,G-14);ctx.textAlign='left'}else{const w=p.w/2*(p.on<.25?Math.max(0,p.on*4):p.ab||0);const g=ctx.createLinearGradient(0,G,0,H);g.addColorStop(0,'#2a140a');g.addColorStop(1,'#050201');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(mx-w,G-6);ctx.lineTo(mx+w,G-6);ctx.lineTo(mx+w*.72,G+34);ctx.lineTo(mx+w*.8,H);ctx.lineTo(mx-w*.78,H);ctx.lineTo(mx-w*.66,G+30);ctx.fill()}continue}
     if(p.t==='mag'){const mx=p.x-cam;if(p.warn>0){ctx.fillStyle='rgba(200,20,30,'+(.35+.25*Math.sin(T*20))+')';ctx.beginPath();ctx.ellipse(mx,G+4,44,10,0,0,TAU);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 30px Georgia';ctx.textAlign='center';ctx.fillText('!',mx,G-14);ctx.textAlign='left'}else{const r=KIT.get(p.st?'ima-fincado':'ima-caindo');if(r){const w=p.st?122:88,h=w*r.i.naturalHeight/r.i.naturalWidth;ctx.globalAlpha=p.st?Math.min(1,p.life*2):1;ctx.drawImage(r.i,mx-w/2,p.y-h+(p.st?12:4),w,h);ctx.globalAlpha=1}}continue}
     if(p.t==='frio'){const r=KIT.get('projetil-frio');if(r)ctx.drawImage(r.i,p.x-cam-27,p.y-44,54,70);continue}
     if(p.t==='gelo'){const mx=p.x-cam;if(p.warn>0){ctx.fillStyle='rgba(120,220,255,'+(.35+.3*Math.sin(T*20))+')';ctx.beginPath();ctx.ellipse(mx,G+4,44,10,0,0,TAU);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 30px Georgia';ctx.textAlign='center';ctx.fillText('!',mx,G-14);ctx.textAlign='left'}else{const r=KIT.get('espinhos-gelo'),h=98*(p.grow||0);if(r&&h>2)ctx.drawImage(r.i,mx-52,G+6-h,104,h)}continue}
@@ -756,10 +775,10 @@ function drawCard(){
 function drawEnd(){
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a1040');g.addColorStop(1,'#a8501a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#2a1a10';ctx.fillRect(0,G,W,H-G);
-  ['iris','mizu','lenho','prata','duna','fulgora','theoco'].forEach((id,i)=>{drawFriend(id,i<3?90+i*120:W-90-(6-i)*105,G-Math.abs(Math.sin(S.t*3+i))*26,S.t+i,i<3?1:-1,1.5)});
+  ['iris','lagua','prata','duna','theoco'].forEach((id,i)=>{drawFriend(id,i<2?130+i*160:W-130-(4-i)*140,G-Math.abs(Math.sin(S.t*3+i))*26,S.t+i,i<2?1:-1,1.6)});
   drawFogo(W/2-36,G,1,0,S.t,false,2);
   ctx.textAlign='center';ctx.fillStyle='#ffd24a';ctx.font='bold 54px Georgia';ctx.shadowColor='#ff6a1a';ctx.shadowBlur=24;ctx.fillText('Todos foram achados!',W/2,120);ctx.shadowBlur=0;
-  ctx.fillStyle='#fff';ctx.font='20px Georgia';ctx.fillText('Kelvin Fogo salvou os sete amigos. ◆ '+SAVE.sparks+' faíscas coletadas.',W/2,164);
+  ctx.fillStyle='#fff';ctx.font='20px Georgia';ctx.fillText('Kelvin Fogo salvou os cinco amigos. ◆ '+SAVE.sparks+' faíscas coletadas.',W/2,164);
   ctx.fillStyle='rgba(255,210,74,'+(.5+.5*Math.sin(S.t*6))+')';ctx.font='bold 22px Georgia';ctx.fillText('Enter: voltar ao mapa (você pode rejogar os países)',W/2,H-34);ctx.textAlign='left';
 }
 
@@ -779,6 +798,7 @@ function render(){
     drawHUD();
     if(S.over){ctx.fillStyle='rgba(0,0,0,'+clamp(1-S.overT/1.2,0,.6)+')';ctx.fillRect(0,0,W,H)}
   }
+  if(!document.hasFocus()&&!document.body.classList.contains('touch')){ctx.fillStyle='rgba(10,5,2,.86)';ctx.fillRect(W/2-250,8,500,34);ctx.fillStyle='#ffd24a';ctx.textAlign='center';ctx.font='bold 17px Georgia';ctx.fillText('Clique no jogo para o teclado funcionar',W/2,31);ctx.textAlign='left'}
   for(const p of S.parts){const x=S.scene==='play'?p.x-S.cam:p.x;ctx.globalAlpha=clamp(p.life*2,0,1);ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(x,p.y,p.r,0,TAU);ctx.fill()}ctx.globalAlpha=1;
   ctx.restore();
 }
