@@ -1,0 +1,73 @@
+/* O Contador de Pedras — Caso 10 (Drummond, Cecília Meireles, João Cabral). OBRAS COM DIREITOS AUTORAIS: só resumos, nenhum verso.
+   sup:1 = sentido figurado (o Contador leva ao pé da letra, e a imagem vira obstáculo); sup:0 = sentido literal. */
+window.MANU={
+cfg:{key:'poetas_manuscrito_v1',caso:'Caso 10',titulo:'O Contador de Pedras',obra:'Drummond, Cecília Meireles e João Cabral',
+ abre:'O Contador leva tudo ao pé da letra. Quando alguém diz que “o tempo ergueu um muro”, <b>ele manda construir o muro</b>. Risque o que é figurado e a imagem volta a ser poesia.',
+ alvo:'sentido figurado',fato:'sentido literal',pistas:'coisas que não podem acontecer de verdade: o tempo que constrói, a saudade que pesa, a noite que engole',medidor:'Pé da letra',txMax:'Tudo virou objeto, até a saudade. Releia: <b>isso pode acontecer de verdade ou é imagem?</b>',txSombra:'Uma imagem levada a sério passou por cima de você.',
+ vil:{nome:'O Contador',curto:'o Contador',spr:'contador'},onda:'img/kit/mare.webp',sombra:['img/kit/lembranca.webp',3,130,20],homem:['../caso-regional/img/kit/camarada.webp',4,166],cai:['img/kit/pedra.webp'],planta:'../caso-prosa/img/kit/esconderijo.webp',
+ nomes:{contador:['O Contador','v'],menino:['Menino','m'],galista:['O homem dos galos','m'],operaria:['Operária','f'],retirante:['Retirante','m'],senhora:['Senhora do retrato','f'],guarda10:['Guarda','m','../caso-periferia/img/kit/fiscal.webp']},
+ riso:['Essa existe mesmo! Está no inventário.','Riscou uma coisa de verdade. Vou ter de comprar outra.','Literal, meu caro. Pode medir.'],
+ queda:['Queda registrada: um metro e meio.','Item 14: detetive no buraco.','Caiu literalmente. Finalmente alguém literal!'],
+ boa:['Mas estava escrito! Eu só obedeci!','Então o tempo não constrói muros? Já paguei o pedreiro!','Poesia dá muito prejuízo.'],
+ fase:['Vou pesar cada verso na balança!','Tragam a fita métrica grande!'],
+ escrever:'Crie uma frase figurada sobre a sua cidade ou a sua rotina. Depois, escreva o que aconteceria se o Contador a levasse ao pé da letra.',
+ atos:[
+ {t:'A pedra e o inventário',cap:'Drummond (resumos)',bg:'img/bg-caminho.webp',par:'menino',parH:128,vigia:{spr:'guarda10',h:168,flagra:'Guarda: “Alto! O senhor não consta no inventário!”'},pede:'“Menino, faça uma pergunta ao guarda!”',pressa:'Faltam mil itens! Vou contar mais rápido!',
+  papo:[['c','Moço, quanto pesa uma saudade?'],['j','Pesa… depende. De quem?'],['c','Da minha avó.'],['j','Essa… essa pesa bastante, menino.']],
+  ini:[['narr','Uma rua, uma pedra e um homem com um caderno de inventário.'],['vil','Uma pedra. Anotado. Agora me disseram que a vida dela é uma estrada. Quantos quilômetros?'],['det','Isso vai demorar.']],
+  enc:[['menino','Ele quis medir a minha sombra com régua.'],['det','E mediu?'],['menino','Mediu. Aí o sol andou e ele ficou bravo.']],
+  esc:{q:'O que você diz ao menino?',o:[['“O que você vê naquela pedra?”',2,[['menino','De manhã é um navio. De tarde é só pedra. Quer que eu enrole o guarda?']]],['“É só uma pedra, menino.”',-1,[['menino','O senhor está falando igual ao Contador.']]],['“Vem comigo?”',1,[['menino','Vou! Mas eu ando pulando.']]]]}},
+ {t:'O salão do retrato',cap:'Cecília Meireles (resumos)',bg:'img/bg-retrato.webp',chao:508,abre:'No salão, uma senhora olha o próprio retrato e conversa sobre o tempo. O Contador quer pôr número em cada frase.',ic:'📋',disf:'a prancheta de auxiliar',parado:'Auxiliar parado não conta nada! Continue!',flagra:'Contador: “Um item a mais na sala! Retirem!”',
+  elenco:[['senhora',600],['operaria',690],['galista',1290],['retirante',1380],['menino',2080]],alt:{menino:128},
+  ini:[['vil','Silêncio, estou contando os instantes. Um, dois… passou outro!'],['det','Vou de prancheta. Quem carrega prancheta parece que sabe o que faz.']]},
+ {t:'A maré do rio',cap:'João Cabral (resumos)',bg:'img/bg-rio.webp',regra:'<p>O retirante segue o rio até o mar, e as imagens do poema vêm na correnteza. O Contador mandou engarrafar o rio, e o rio não gostou.</p>',pego:'O rio alcançou você',perto:'O rio subiu!',fuja:'Siga até o mar:',
+  ini:[['retirante','Eu sigo o rio. Ele sabe chegar, e eu não.'],['vil','O rio “sabe”? Tragam o diploma dele!'],['det','Corra, homem. Ele se ofendeu.']]},
+ {t:'O duelo ao pé da letra',cap:'No meio do caminho',bg:'img/bg-caminho.webp',mod:{cai:[3.2,4.8],caiu:'Pedra! E esta é literal.'},nota:'Estes poemas têm direitos autorais. Por isso não há versos aqui, só resumos e frases criadas para o jogo.',
+  ini:[['vil','Defenda-se com números!'],['det','Só trouxe palavras. Mas algumas valem por duas.']]}
+ ]},
+aviso:'O Contador, as frases e as falas são invenção do jogo. Os poemas citados têm direitos autorais: aqui há só resumos, sem versos. Leia os poemas em voz alta com a turma.',
+FR:{
+ muro:[{t:'*O tempo ergueu um muro* entre mim e o espelho.',sup:1,e:'O tempo não é pedreiro: é metáfora.'},{t:'*O silêncio dela era uma parede*.',sup:1,e:'Silêncio não tem tijolo. Metáfora!'},{t:'*A cidade fechou a cara* para mim.',sup:1,e:'Cidade não tem rosto: é personificação.'}],
+ buracoS:[{t:'*A tristeza abriu um abismo* na rua.',sup:1,e:'Tristeza não cava. É imagem.'},{t:'*A noite engoliu* o chão.',sup:1,e:'Noite não tem boca: personificação.'}],
+ buraco:[{t:'A prefeitura abriu um buraco na rua.',sup:0,e:'Isso acontece de verdade. Pule.'},{t:'A chuva levou o calçamento.',sup:0,e:'Literal: a água arrasta mesmo. Pule.'}],
+ bau:[{t:'Havia um caixote na calçada.',sup:0,e:'Literal: dá para tropeçar. Pule.'},{t:'Deixaram uma mala no meio da rua.',sup:0,e:'É uma mala de verdade. Pule.'}],
+ sombra:[{t:'*A saudade caminhava* na minha direção.',sup:1,e:'Saudade não anda: personificação.'},{t:'*Uma lembrança me perseguia* pela rua.',sup:1,e:'É figurado: a lembrança está na cabeça.'}],
+ homem:[{t:'Um homem de chapéu vinha pela rua.',sup:0,e:'Literal. Use a esquiva.'},{t:'O vizinho voltava do trabalho.',sup:0,e:'Literal. Dê passagem.'}],
+ ponte:[{t:'*A esperança estendeu uma ponte*.',sup:1,boa:1,e:'Era metáfora, mas que bela ponte! Você precisava dela.'},{t:'*Um verso atravessava* de um lado ao outro.',sup:1,boa:1,e:'Figurado e útil. Às vezes a imagem carrega a gente.'}]},
+PAG:[
+ {a:0,cap:'Drummond · resumo',t:'“No meio do caminho” (1928) gira em torno de uma pedra que o eu lírico jamais esquece.',d:'A pedra é pedra e é também qualquer obstáculo.'},
+ {a:0,cap:'Drummond · resumo',t:'Em “A flor e a náusea” (1945), uma flor nasce no meio do asfalto.',d:'A flor frágil vira imagem de esperança.'},
+ {a:0,cap:'Drummond · resumo',t:'Em Sentimento do Mundo (1940), o eu lírico se vê pequeno diante de um mundo em guerra, mas solidário.',d:'Do “eu” para o “nós”.'},
+ {a:1,cap:'Cecília Meireles · resumo',t:'Em “Retrato”, o eu lírico estranha o próprio rosto, mudado pelo tempo.',d:'O espelho mostra o tempo, que ninguém vê.'},
+ {a:1,cap:'Cecília Meireles · resumo',t:'Em “Motivo”, quem canta explica que canta porque o instante existe.',d:'Não há outra razão, e isso basta.'},
+ {a:1,cap:'Cecília Meireles · resumo',t:'O Romanceiro da Inconfidência (1953) conta a Inconfidência Mineira com muitas vozes.',d:'Poesia também conta História.'},
+ {a:2,cap:'João Cabral · resumo',t:'Severino desce o rio Capibaribe do sertão ao Recife e encontra enterros e um nascimento.',d:'O rio é caminho e é também a vida.'},
+ {a:2,cap:'João Cabral · resumo',t:'Em “Tecendo a manhã”, os cantos de muitos galos constroem o dia.',d:'Tecer a manhã é imagem de trabalho coletivo.'},
+ {a:2,cap:'João Cabral · resumo',t:'Em A Educação pela Pedra (1966), a pedra ensina uma poesia dura e precisa.',d:'A mesma pedra, outra lição.'}],
+CONV:[
+ {q:['senhora','operaria'],x:640,cap:'Sobre “Retrato” (conversa criada)',f:[[0,'Olhei este retrato e não me reconheci.'],[1,'A senhora mudou muito?'],[0,'O tempo mudou. Eu fui junto.']],n:['A senhora','olhou o retrato.','O tempo','roubou o rosto dela.','Chamem','a polícia.'],c:[3,4,5],e:'O tempo não rouba de verdade: é metáfora. O Contador quase prendeu o relógio.'},
+ {q:['galista','retirante'],x:1330,cap:'Sobre “Tecendo a manhã” (conversa criada)',f:[[0,'Um galo canta, outro responde, e o dia vem.'],[1,'Um só não bastava?'],[0,'Sozinho, ele só acorda. Juntos, amanhece.']],n:['Os galos','cantaram','um depois do outro.','Teceram a manhã.','Falta conferir','a linha.'],c:[3,4,5],e:'Galos cantam: literal. Tecer a manhã é figurado, e não gasta linha.'},
+ {q:['menino','senhora'],x:2060,cap:'Conversa criada para o jogo',f:[[0,'Achei uma flor no asfalto.'],[1,'Uma flor de verdade?'],[0,'De verdade. E parecia que a rua estava pedindo desculpa.']],n:['O menino','achou','uma flor no asfalto.','A rua','pediu desculpa.'],c:[4],e:'A flor era literal. A rua pedindo desculpa é personificação.'},
+ {q:['operaria','galista'],x:980,cap:'Conversa criada para o jogo',f:[[0,'Trabalho desde as cinco. O cansaço pesa.'],[1,'E mesmo assim a senhora canta.'],[0,'Canto para o dia ficar do meu tamanho.']],n:['A operária','trabalha desde as cinco.','O cansaço dela pesa','oitenta quilos','e o canto encolhe o dia.'],c:[3,4],e:'Cansaço “pesa” em sentido figurado. Não dá para pôr na balança.'}],
+DUELO:[
+ {t:'A saudade pesa mais do que uma pedra.',sup:1,e:'Saudade não vai à balança: é comparação figurada.'},
+ {t:'O rio carregava os sonhos da cidade.',sup:1,e:'Sonho não boia. Metáfora.'},
+ {t:'O asfalto prendia a respiração.',sup:1,e:'Asfalto não respira: personificação.'},
+ {t:'As mãos dela contavam a história inteira.',sup:1,e:'Mãos não falam: é figurado.'},
+ {t:'O relógio mastigava as horas.',sup:1,e:'Relógio não tem dentes (só na engrenagem!). Personificação.'},
+ {t:'A manhã foi costurada pelos galos.',sup:1,e:'Imagem do trabalho coletivo.'},
+ {t:'O poema “No meio do caminho” é de 1928.',sup:0,e:'Informação literal.'},
+ {t:'O rio Capibaribe passa pelo Recife.',sup:0,e:'Literal: está no mapa.'},
+ {t:'O relógio parou às seis horas.',sup:0,e:'Literal: a pilha acabou.'},
+ {t:'O menino guardou a pedra no bolso.',sup:0,e:'Literal: cabe no bolso.'},
+ {t:'Cecília Meireles foi também professora.',sup:0,e:'Fato literal.'}],
+CONTRA:[
+ {b:'Uma pedra é uma pedra. Um quilo e duzentos. Fim do poema!',o:[4,0,5],c:1,e:'No poema de Drummond, a pedra é inesquecível porque é também qualquer obstáculo da vida.'},
+ {b:'Ninguém fabrica uma manhã. Quero ver a nota fiscal!',o:[7,2,3],c:0,e:'Em “Tecendo a manhã”, os galos constroem o dia juntos: imagem de cooperação.'},
+ {b:'Todo canto precisa de um motivo registrado em cartório.',o:[6,8,4],c:2,e:'Em “Motivo”, basta o instante existir.'}],
+FINAIS:{q:'Para que serve a linguagem figurada?',o:[
+ {b:'<b>Para enfeitar.</b>',t:'A flor de plástico',f:[['vil','Enfeite! Item 302, decoração.'],['senhora','Se fosse enfeite, não me doía.']],l:'Imagem bonita enfeita, mas a poesia desses autores usa a imagem para pensar, não para decorar.'},
+ {b:'<b>Para esconder o que o autor quis dizer.</b>',t:'O cofre vazio',f:[['vil','Eu sabia! Onde está a chave?'],['menino','Não tem chave. É só olhar duas vezes.']],l:'A metáfora não esconde: ela mostra de outro jeito. Não existe uma resposta secreta única.'},
+ {b:'<b>Para dizer o que o literal não alcança.</b>',t:'A pedra que virou navio',f:[['vil','E como é que eu registro isso?'],['menino','Não registra. Olha.'],['narr','O Contador se senta na calçada. Pela primeira vez, a pedra é um navio, e ele se esquece de anotar.']],l:'É a leitura mais sustentada: tempo, saudade e esperança não têm medida. A imagem dá forma ao que se sente.'}],
+ secreto:[['vil','Detetive… quanto pesa uma saudade?'],['menino','Depende de quem.'],['vil','Da minha mãe.'],['narr','Ele fecha o inventário. Na última linha, em vez de um número, escreveu um nome.']]}
+};

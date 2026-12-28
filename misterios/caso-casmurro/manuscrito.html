@@ -5,49 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Caso 3 · Dentro do Manuscrito</title>
 <meta name="description" content="Dom Casmurro é o vilão: ele escreve a fase enquanto você joga. Risque as suposições, enfrente os fatos.">
-<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#efe3cf;--amber:#e3a84a;--amber2:#ffd98a;--ok:#8fd07a;--bad:#e0785c;--muted:#cbb996;--line:#7a5a30}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#120b07;color:var(--paper);font-family:Lora,Georgia,serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
-button{font:inherit;color:inherit;cursor:pointer}.hidden{display:none!important}
-#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#game{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:#1a100a;overflow:hidden;font-size:clamp(12px,1.7vw,17px)}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#hud{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;gap:.5em;padding:.5em .7em;pointer-events:none;z-index:5}
-.hs,#hud button{font-family:'Special Elite',monospace;background:rgba(24,14,7,.86);border:1px solid var(--line);border-radius:.6em;padding:.25em .6em;white-space:nowrap;line-height:1.5}
-.sp{flex:1}#hud button{pointer-events:auto;flex:none;min-width:2.4em;min-height:2.2em}#hT{color:var(--amber2);letter-spacing:.12em}
-#ciu{display:inline-block;width:6em;height:.6em;background:#0d0704;border-radius:1em;overflow:hidden;vertical-align:middle;margin-left:.4em}#ciu i{display:block;height:100%;width:0;background:#7fae4a;transition:width .3s}
-#toast{position:absolute;left:50%;top:27%;transform:translateX(-50%);z-index:8;background:rgba(24,14,7,.95);border:1px solid #9a7545;border-radius:.7em;padding:.5em 1em;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:78%;text-align:center;line-height:1.4}[data-ato="1"] #toast,[data-ato="3"] #toast{top:11%}#toast.on{opacity:1}#toast.ok{border-color:var(--ok)}#toast.no{border-color:var(--bad)}
-#dlg{position:absolute;left:2.5%;right:2.5%;top:10%;z-index:9;background:rgba(22,13,6,.96);border:2px solid #9a7545;border-radius:1em;padding:.7em 1em 1.4em 7.6em;min-height:6.8em;cursor:pointer}
-#dlg canvas{position:absolute;left:.4em;bottom:0;width:6.6em;height:6.6em}#dlg .nm{font-family:'Special Elite',monospace;color:var(--amber2)}#dlg p{font-size:1.15em;line-height:1.45}#dlg.narr{padding-left:1.2em}#dlg.narr p{font-style:italic}#dlg.casm{border-color:#7fae4a;background:rgba(14,18,8,.96)}#dlg .mais{position:absolute;right:.9em;bottom:.3em;color:var(--amber);font-family:'Special Elite',monospace;font-size:.9em}
-#ov{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:rgba(10,6,3,.66);padding:2%}
-.bx{background:rgba(26,16,8,.97);border:2px solid #9a7545;border-radius:1em;width:56em;max-width:100%;max-height:100%;overflow:auto;padding:1em 1.2em;touch-action:pan-y}
-h1,h2,h3{font-family:'Playfair Display',serif;color:var(--amber2);line-height:1.15}h1{font-size:2.2em}h2{font-size:1.5em}h3{font-size:1.15em;margin-top:.7em}.bx p{line-height:1.5;margin:.45em 0}.mut{color:var(--muted);font-size:.94em}
-.btn{background:linear-gradient(#e3a84a,#b87a25);color:#1a0f06;border:1px solid #ffd98a;border-radius:.7em;padding:.55em 1.1em;font-weight:600;min-height:2.6em;text-decoration:none;display:inline-flex;align-items:center}.btn.sec{background:rgba(60,38,18,.9);color:var(--paper);border-color:var(--line)}.btn:disabled{opacity:.45}
-.row{display:flex;gap:.6em;flex-wrap:wrap;align-items:center;margin-top:.7em}
-.op{display:block;width:100%;text-align:left;background:rgba(60,38,18,.75);border:1px solid var(--line);border-radius:.6em;padding:.55em .8em;margin-top:.45em;line-height:1.4;min-height:2.6em}.op.ok{background:#2f5a27;border-color:var(--ok)}.op.no{background:#5e2417;border-color:var(--bad)}
-button:focus-visible{outline:3px solid var(--amber2);outline-offset:2px}
-.papel{background:#efdfb9;color:#2c1a0c;border-radius:.4em;padding:.8em 1em;line-height:1.6;font-style:italic;font-size:1.1em}.exp{border-left:4px solid var(--amber);padding:.3em .8em;margin-top:.6em;background:rgba(0,0,0,.25);line-height:1.45}
-.tk{display:inline;background:none;border:0;border-bottom:2px dotted #a8834a;font-style:italic;color:#2c1a0c;padding:.15em .1em;margin:0 .12em;line-height:2.1}.tk.x{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#a02818;color:#a02818;border-color:transparent}.tk.e{background:#e9b59f}
-.barra{height:.6em;background:#120b06;border:1px solid var(--line);border-radius:1em;overflow:hidden;margin:.5em 0}.barra i{display:block;height:100%;width:100%;background:var(--amber)}
-table{width:100%;border-collapse:collapse;margin-top:.5em}td,th{border-bottom:1px solid var(--line);padding:.35em .5em;text-align:left}td b{font-family:'Playfair Display',serif;font-size:1.3em;color:var(--amber2)}
-#tc{position:absolute;inset:auto 0 0 0;z-index:6;display:none;justify-content:space-between;align-items:flex-end;padding:0 1em .9em;pointer-events:none}#tc div{display:flex;gap:.6em;align-items:flex-end}
-#tc button{pointer-events:auto;touch-action:none;width:4.4em;height:4.4em;border-radius:50%;background:rgba(24,14,7,.62);border:2px solid rgba(255,217,138,.6);font-family:'Special Elite',monospace;line-height:1.05}#tc button.p{background:rgba(227,168,74,.8);color:#1a0f06}#tc .g{font-size:1.45em;width:2.9em;height:2.9em}.touch #tc{display:flex}.touch .nc,.touch #hP{display:none}
-#vire{display:none;position:fixed;inset:0;z-index:50;background:#1a100a;align-items:center;justify-content:center;text-align:center;padding:2em;font-size:1.2em}
-@media (orientation:portrait) and (max-width:700px){#vire{display:flex}}@media (max-height:420px){#ov{padding:1%}.bx{padding:.7em .9em}h1{font-size:1.7em}}@media (prefers-reduced-motion:reduce){#toast,#ciu i{transition:none}}
-</style>
+<link rel="stylesheet" href="../manuscrito/estilo.css">
 </head>
 <body>
 <div id="wrap"><div id="game"><canvas id="cv" width="960" height="540" aria-label="Cena do jogo"></canvas>
-<div id="hud" class="hidden"><span class="hs" id="hA"></span><span class="hs">Pena <span id="hT"></span></span><span class="hs">Ciúme<span id="ciu"><i></i></span></span><span class="hs" id="hX"></span><span class="sp"></span><span class="hs" id="hP"></span><button id="bM">Menu</button><button id="bV">Voz</button><button id="bS" aria-label="Som">♪</button></div>
+<div id="hud" class="hidden"><span class="hs" id="hA"></span><span class="hs">Pena <span id="hT"></span></span><span class="hs"><span id="ciuN"></span><span id="ciu"><i></i></span></span><span class="hs" id="hX"></span><span class="sp"></span><span class="hs" id="hP"></span><button id="bM">Menu</button><button id="bV">Voz</button><button id="bS" aria-label="Som">♪</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tc"><div><button class="g" data-k="l" aria-label="Esquerda">◀</button><button class="g" data-k="r" aria-label="Direita">▶</button><button data-k="d" id="tD">BAIXAR</button></div><div><button data-k="e" id="tE">AÇÃO</button><button data-k="q">ESQUIVA</button><button data-k="f" id="tF">RISCAR</button><button class="g" data-k="u" aria-label="Pular">▲</button></div></div>
 <div id="dlg" class="hidden"></div><div id="ov"></div></div></div>
 <div id="vire"><p>Vire o celular de lado para jogar.</p></div>
-<script src="manuscrito-dados.js"></script><script src="../voz.js"></script><script src="manuscrito.js"></script>
+<script src="/assets/js/config-sheets.js"></script><script src="manuscrito-dados.js"></script><script src="../voz.js"></script><script src="../manuscrito/motor.js"></script>
 </body></html>

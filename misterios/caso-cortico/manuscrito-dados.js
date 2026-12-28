@@ -1,0 +1,73 @@
+/* O Caderno do Vendeiro — Caso 4 (O Cortiço, Aluísio Azevedo, domínio público). `cita`/aspas = trechos já conferidos em dados.js; o resto é invenção do jogo.
+   sup:1 = generalização/determinismo (“gente assim nasce para…”); sup:0 = fato. */
+window.MANU={
+cfg:{key:'cortico_manuscrito_v1',caso:'Caso 4',titulo:'O Caderno do Vendeiro',obra:'<i>O Cortiço</i>, Aluísio Azevedo',
+ abre:'João Romão anota tudo num caderno. E, quando escreve que “gente assim é assim mesmo”, <b>a frase vira parede</b>. Quem ganha com essa explicação? Leia, desconfie e risque.',
+ alvo:'generalização',fato:'fato',pistas:'“gente assim”, “nasceu para”, “sempre”, “é da natureza”',medidor:'Ganância',txMax:'O caderno fechou a conta e pôs a culpa em quem trabalha. Releia: <b>ele conta um fato ou julga um grupo inteiro?</b>',txSombra:'O preconceito passou por você.',
+ vil:{nome:'João Romão',curto:'Romão',spr:'joao-romao'},onda:'img/kit/fogo.webp',sombra:['../caso-casmurro/img/kit/fantasma.webp',3,162],homem:['img/kit/lavadeira.webp',4,176],cai:['img/kit/pedra.webp'],
+ nomes:{'joao-romao':['João Romão','v'],machona:['Machona','f'],miranda:['Miranda','m'],bertoleza:['Bertoleza','f'],jeronimo:['Jerônimo','m'],'rita-baiana':['Rita Baiana','f'],firmo:['Firmo','m'],pombinha:['Pombinha','f']},
+ riso:['Isso aconteceu, e está anotado. Fato não se risca!','Riscou a conta certa. Vou cobrar a tinta.','Fato custa caro, detetive. Leia antes de gastar.'],
+ queda:['Caiu. O buraco também é alugado.','Mais um na conta do cortiço.','Cuidado! Conserto de chão não está incluído.'],
+ boa:['Ei! Essa frase me dava lucro!','Quem foi que lhe ensinou a conferir caderno?','Assim o senhor me dá prejuízo.'],
+ fase:['Escrevo outra! Papel eu compro barato.','Agora vai a prestação inteira, com juros!'],
+ escrever:'Escolha uma frase de João Romão que julga um grupo inteiro. Explique quem ganha quando a pobreza é explicada pela “natureza” das pessoas, e não pelo aluguel, pelo salário e pela lei.',
+ atos:[
+ {t:'O pátio das lavadeiras',cap:'Caps. I a III',bg:'img/bg-patio.webp',par:'machona',vigia:{spr:'miranda',h:166,flagra:'Miranda: “Mais um estranho junto do meu sobrado! Chamem alguém!”'},pede:'“Machona, segure o Miranda!”',pressa:'Agora eu escrevo com pressa. Tempo é dinheiro!',
+  papo:[['c','Seu Miranda! Seu lençol está mais sujo que a minha rua!'],['j','Senhora, isto é linho de Lisboa.'],['c','Pois Lisboa mandou com mancha!'],['j','Fale baixo… os vizinhos…']],
+  ini:[['narr','Rio de Janeiro, fim do século XIX. O cortiço acorda antes do sol, e um caderno de contas acorda junto.'],['vil','Pode entrar. Olhar é de graça. Encostar, eu cobro.'],['det','Já paguei aluguel por menos do que isso. E com menos vista.']],
+  enc:[['machona','Está perdido? Aqui ninguém fica parado: ou lava, ou carrega.'],['det','Estou lendo o caderno do João Romão. As frases dele aparecem na minha frente.'],['machona','Na sua frente? Há anos que aparecem na nossa.']],
+  esc:{q:'O que você pergunta à Machona?',o:[['“Quem trabalha aqui, e quem fica com o dinheiro?”',2,[['machona','Essa é a pergunta que o caderno não responde. Venha, eu dou um jeito no Miranda.']]],['“É verdade que aqui só tem gente brigona?”',-1,[['machona','Brigo porque a água é pouca e o aluguel é muito. Escreva isso aí.'],['machona','Se precisar de ajuda, peça direito.']]],['“Posso ajudar com a roupa?”',1,[['machona','Com essa bota? Deixe a roupa comigo e cuide das frases. O Miranda eu distraio.']]]]}},
+ {t:'A noite do cortiço',cap:'Caps. VII a XII',bg:'img/bg-noite.webp',chao:500,abre:'Fim do dia. Tem viola, conversa e gente cansada. João Romão ronda o pátio para saber o que falam dele.',ic:'🧺',disf:'a trouxa de roupa',parado:'Essa roupa não anda? Quem é o senhor?',flagra:'Romão: “Espião no meu pátio! Ponham na conta!”',
+  elenco:[['bertoleza',600],['pombinha',690],['jeronimo',1290],['rita-baiana',1380],['firmo',2080]],
+  ini:[['vil','De noite eu ando pelo pátio. Parede de cortiço tem ouvido, e o ouvido é meu.'],['det','Vou de trouxa de roupa. Ninguém repara em quem está trabalhando.']]},
+ {t:'O fogo no telhado',cap:'Incêndio do cortiço',bg:'img/bg-fogo.webp',regra:'<p>O cortiço pega fogo, e o caderno de João Romão continua escrevendo. O fogo vem atrás de você. No livro, depois do incêndio, o cortiço renasce maior e mais caro.</p>',pego:'O fogo alcançou você',perto:'O fogo chegou mais perto!',fuja:'Fuja do fogo:',
+  ini:[['narr','Alguém grita. As telhas estalam. Todo mundo corre para salvar o que tem.'],['vil','Salvem as minhas garrafas!'],['det','Tem gente lá dentro, homem! Primeiro as pessoas, depois as garrafas.']]},
+ {t:'O acerto de contas',cap:'Na pedreira',bg:'img/bg-pedreira.webp',mod:{cai:[3.2,5],caiu:'Pedra da pedreira! Olhe a sombra no chão.'},nota:'As frases entre aspas são de Aluísio Azevedo. Algumas repetem a “ciência” racista do século XIX, hoje desmentida: risque sem medo.',
+  ini:[['vil','Quer discutir? Suba na pedreira. Tudo isto fui eu que fiz.'],['det','Fez com as mãos de quem? Trouxe o caderno para a gente conferir.']]}
+ ]},
+aviso:'As frases do caderno e as falas dos personagens são invenção do jogo. Só é de Aluísio Azevedo o que aparece entre aspas com o capítulo. O livro repete ideias racistas do século XIX; aqui elas aparecem para ser contestadas.',
+FR:{
+ muro:[{t:'*Gente assim* não passa do portão.',sup:1,e:'“Gente assim” junta todo mundo num saco só. É generalização.'},{t:'Quem nasce em cortiço *nasceu para* ficar no cortiço.',sup:1,e:'“Nasceu para” finge que pobreza é destino.'},{t:'Essa gente *sempre* foi preguiçosa.',sup:1,e:'“Sempre” e “essa gente”: duas pistas de generalização.'},{t:'*É da natureza deles* viver amontoados.',sup:1,e:'Não é natureza: é aluguel caro e falta de casa.'}],
+ buracoS:[{t:'O meio *sempre* puxa o pobre para baixo.',sup:1,e:'O Naturalismo dizia isso como lei. É generalização.'},{t:'*Todo mundo sabe* que ali ninguém presta.',sup:1,e:'“Todo mundo sabe” não prova nada.'}],
+ buraco:[{t:'Tiraram pedra do chão para vender.',sup:0,e:'É fato narrado. Pule.'},{t:'Abriram uma vala para a água suja.',sup:0,e:'Fato. Pule.'},{t:'Faltavam tábuas no piso do pátio.',sup:0,e:'Descrição, sem julgamento.'}],
+ bau:[{t:'Deixaram uma tina de roupa no caminho.',sup:0,e:'Fato: pule por cima.'},{t:'Havia um caixote de garrafas no pátio.',sup:0,e:'Só descreve. Pule.'}],
+ sombra:[{t:'*Esse tipo de gente* anda escondendo coisa.',sup:1,e:'“Esse tipo de gente” é preconceito puro.'},{t:'Pobre de noite na rua? *Só pode ser* malandro.',sup:1,e:'Julga pela condição, e não pelo que a pessoa fez.'}],
+ homem:[{t:'Uma lavadeira atravessou o pátio.',sup:0,e:'Fato: ela está trabalhando. Desvie com a esquiva.'},{t:'Passou uma mulher com um cesto na cabeça.',sup:0,e:'Fato. Dê passagem!'}],
+ ponte:[{t:'*Gente assim* sempre arranja uma tábua para passar.',sup:1,boa:1,e:'Era generalização, mas a tábua servia a você! Pense antes de riscar.'},{t:'*Essa gente* se ajuda até para atravessar.',sup:1,boa:1,e:'Você precisava da passagem.'}]},
+PAG:[
+ {a:0,cap:'I',t:'“João Romão comprou então, com as economias da amiga, alguns palmos de terreno ao lado esquerdo da venda”',d:'O cortiço começa com o dinheiro de Bertoleza.'},
+ {a:0,cap:'I',t:'“[...] não perdendo nunca a ocasião de assenhorear-se do alheio [...]”',d:'O método de João Romão: ficar com o que é dos outros.'},
+ {a:0,cap:'III',t:'“Eram cinco horas da manhã e o cortiço acordava, abrindo, não os olhos, mas a sua infinidade de portas e janelas alinhadas.”',d:'O prédio parece gente. É a personificação do cortiço.'},
+ {a:1,cap:'IX',t:'“E assim, pouco a pouco, se foram reformando todos os seus hábitos singelos de aldeão português: e Jerônimo abrasileirou-se.”',d:'Para o Naturalismo, o lugar transforma a pessoa.'},
+ {a:1,cap:'X',t:'“[...] aquele desgraçado, que nunca jamais amara senão o dinheiro [...]”',d:'O narrador resume João Romão.'},
+ {a:1,cap:'X',t:'“A polícia era o grande terror daquela gente, porque, sempre que penetrava em qualquer estalagem, havia grande estropício”',d:'A lei chega ao cortiço como ameaça, não como proteção.'},
+ {a:2,cap:'XII',t:'“E no seu sorriso já havia garras.”',d:'Pombinha comparada a um bicho: zoomorfização.'},
+ {a:2,cap:'II',t:'“[...] aterrado defronte daquela floresta implacável que lhe crescia junto da casa [...]”',d:'É o medo do Miranda que transforma o cortiço em floresta.'},
+ {a:2,cap:'XXIII',t:'“[...] adivinhou que tinha sido enganada; que a sua carta de alforria era uma mentira [...]”',d:'João Romão nunca libertou Bertoleza.'}],
+CONV:[
+ {q:['bertoleza','pombinha'],x:640,cap:'Cap. I',f:[[0,'Trabalho de dia na quitanda e de noite na venda.'],[1,'E o dinheiro, dona Bertoleza?'],[0,'Está com João Romão. Ele guarda para a minha alforria.']],n:['Bertoleza','trabalha dia e noite,','como é próprio da raça dela,','e me entrega o dinheiro','porque','gente assim não sabe guardar.'],c:[2,5],e:'Trabalhar e entregar o dinheiro são fatos. O resto é racismo e desculpa para ficar com o que é dela.'},
+ {q:['jeronimo','rita-baiana'],x:1330,cap:'Caps. VII a IX',f:[[0,'Eu só tomava chá. Agora só quero café.'],[1,'E a guitarra, trocou pela viola?'],[0,'Troquei. Gosto de morar aqui.']],n:['Jerônimo','trocou o chá pelo café','e a guitarra pela viola.','É o clima,','que estraga','qualquer trabalhador.'],c:[3,4,5],e:'Mudar de gosto é fato. Dizer que o clima “estraga” as pessoas é a tese do Naturalismo, e é generalização.'},
+ {q:['pombinha','firmo'],x:2060,cap:'Cap. XII',f:[[0,'Escrevo as cartas de quem não sabe escrever.'],[1,'E cobra quanto?'],[0,'Nada. Assim eu sei de tudo o que acontece aqui.']],n:['Pombinha','escreve cartas de graça.','No fundo,','toda moça de cortiço','acaba','do mesmo jeito.'],c:[3,5],e:'“Toda moça de cortiço” acaba “do mesmo jeito” é generalização. Ela escreve cartas: isso é fato.'},
+ {q:['firmo','rita-baiana'],x:980,cap:'Cap. X',f:[[0,'A polícia vem aí de novo.'],[1,'Da outra vez quebraram tudo e não prenderam ninguém.'],[0,'Então hoje a gente segura o portão.']],n:['A polícia','quer entrar no cortiço.','Povo desse tipo','fecha o portão','porque é','desordeiro de nascença.'],c:[2,5],e:'Eles fecham o portão porque a polícia quebra tudo. “De nascença” é preconceito.'}],
+DUELO:[
+ {t:'“[...] como larvas no esterco.”',sup:1,e:'Compara pessoas com larvas. É zoomorfização, e reduz a gente a bicho.'},
+ {t:'“Rita preferiu no europeu o macho de raça superior”',sup:1,e:'É a falsa ciência racista do século XIX. Não existe raça superior.'},
+ {t:'Pobre é pobre porque quer.',sup:1,e:'Julga um grupo inteiro e esconde aluguel, salário e escravidão.'},
+ {t:'Quem mora mal vive mal: é a lei do meio.',sup:1,e:'Determinismo: finge que o lugar decide tudo.'},
+ {t:'Trabalhador do cortiço nunca guarda dinheiro.',sup:1,e:'“Nunca” e “trabalhador do cortiço”: generalização. Bertoleza guardava!'},
+ {t:'Brasileiro é preguiçoso por causa do calor.',sup:1,e:'Clima não define caráter. É preconceito com cara de ciência.'},
+ {t:'“João Romão foi, dos treze aos vinte e cinco anos, empregado de um vendeiro”',sup:0,e:'Fato: conta de onde ele veio.'},
+ {t:'“a sua quitanda era a mais bem afreguesada do bairro”',sup:0,e:'Fato do enredo: Bertoleza vendia muito.'},
+ {t:'Bertoleza trabalhava de graça para João Romão.',sup:0,e:'Fato. E pesa contra ele!'},
+ {t:'O cortiço pegou fogo e foi reconstruído.',sup:0,e:'Fato do enredo.'},
+ {t:'João Romão falsificou a carta de alforria.',sup:0,e:'Fato do livro. Não se risca o que ele fez.'}],
+CONTRA:[
+ {b:'Tudo o que tenho veio só do meu suor!',o:[2,0,6],c:1,e:'O primeiro terreno foi comprado com as economias de Bertoleza (cap. I).'},
+ {b:'Eu amo o progresso. Dinheiro nunca me interessou.',o:[4,3,7],c:0,e:'O narrador diz que ele nunca amou “senão o dinheiro” (cap. X).'},
+ {b:'Bertoleza é livre. Eu mesmo cuidei da carta dela.',o:[5,2,8],c:2,e:'A carta de alforria “era uma mentira” (cap. XXIII).'}],
+FINAIS:{q:'Por que, no romance, quem mais trabalha termina pior?',o:[
+ {b:'<b>Por causa do meio.</b> O lugar decide quem a pessoa vai ser.',t:'A tese do narrador',f:[['vil','Isso! Culpe o lugar. O lugar não processa ninguém.'],['det','Curioso. O dono do lugar gostou muito da explicação.']],l:'É a tese do Naturalismo, e o livro a defende. Hoje sabemos que ela esconde o principal: o meio tinha dono.'},
+ {b:'<b>Por causa das escolhas de cada um.</b>',t:'A conta individual',f:[['vil','Cada um que cuide de si. Escreva isso na parede.'],['bertoleza','Eu escolhi trabalhar. Quem escolheu ficar com o meu dinheiro foi ele.']],l:'As escolhas importam, mas Bertoleza escolheu certo e foi enganada. A explicação não fecha.'},
+ {b:'<b>Porque alguém lucra com isso.</b>',t:'O caderno aberto',f:[['vil','Feche esse caderno!'],['machona','Deixe aberto. Todo mundo aqui aprendeu a somar.'],['narr','No pátio, as frases riscadas viram papel de embrulho. As contas continuam na parede.']],l:'É a leitura que mais se sustenta com as provas: João Romão enriquece com o trabalho e o dinheiro dos outros.'}],
+ secreto:[['bertoleza','O senhor leu o caderno inteiro e não me chamou de “gente assim” nenhuma vez.'],['bertoleza','Meu nome é Bertoleza. A quitanda era minha. Escreva.'],['narr','A última página do caderno agora tem o nome dela em primeiro lugar.']]}
+};

@@ -1,7 +1,31 @@
-/* Dentro do Manuscrito — piloto da nova jogabilidade do Caso 3 (Dom Casmurro, Machado de Assis, domínio público).
+/* Dentro do Manuscrito — Caso 3 (Dom Casmurro, Machado de Assis, domínio público).
    `cita` = trecho de Machado, o mesmo já conferido em dados.js. Todo o resto (narração das fases, conversas, falas) é INVENÇÃO DO JOGO, e a tela avisa.
    sup:1 = suposição/julgamento do narrador (dá para riscar); sup:0 = fato narrado (não dá). *asteriscos* marcam a pista na frase. */
 window.MANU={
+cfg:{key:'casmurro_manuscrito_v1',caso:'Caso 3',titulo:'Dentro do Manuscrito',obra:'<i>Dom Casmurro</i>, Machado de Assis',
+ abre:'Dom Casmurro não é só quem conta a história: <b>é o vilão da fase</b>. O que ele escreve aparece no seu caminho. Leia, desconfie e risque.',
+ alvo:'suposição',fato:'fato',pistas:'“como se”, “talvez”, “decerto”, “parecia-me”',medidor:'Ciúme',txMax:'Tudo virou prova contra Capitu, até o silêncio. Respire e releia: <b>quem afirma e quem supõe?</b>',txSombra:'A sombra passou por você. O ciúme cresceu.',
+ vil:{nome:'Dom Casmurro',curto:'Casmurro',spr:'bentinho-velho'},busto:'img/bentinho-tribunal.webp',olhos:'img/olhos-capitu.webp',onda:'img/kit/onda.webp',sombra:['img/kit/fantasma.webp',3,162],homem:['img/kit/caminhante.webp',4,162],
+ nomes:{'bentinho-velho':['Dom Casmurro','v'],'capitu-menina':['Capitu','f'],'capitu-adulta':['Capitu','f'],'jose-dias':['José Dias','m'],escobar:['Escobar','m'],sancha:['Sancha','f'],ezequiel:['Ezequiel','f']},
+ riso:['Isso é fato, leitor. Fato não se risca.','A pena entortou. Quer ler de novo?','Você riscou o que eu vi. Risque o que eu acho!'],
+ queda:['E então o leitor caiu. Eu avisei no capítulo anterior.','Caiu. Nem precisei escrever.','O leitor prefere os buracos às entrelinhas.'],
+ boa:['Quem lhe ensinou a ler assim?','Era só um modo de dizer…','Devolva a minha frase!','O senhor lê devagar demais para o meu gosto.'],
+ fase:['Uma página não derruba um livro inteiro!','Pois agora escrevo sem ponto final!'],
+ escrever:'Escolha uma frase do narrador que parece fato, mas é suposição. Explique qual palavra entrega isso e como a frase mudaria sem ela.',
+ atos:[
+ {t:'O quintal de Matacavalos',cap:'Caps. II a XLVIII',bg:'img/bg-matacavalos.webp',par:'capitu-menina',parH:140,vigia:{spr:'jose-dias',h:166,flagra:'José Dias: “Denúncia gravíssima! Há gente no quintal!”'},pede:'“Capitu, distraia o José Dias!”',pressa:'Chega de quintal. Agora escrevo depressa!',
+  papo:[['c','Senhor José Dias, que gravata!'],['j','Bondade sua! É simplíssima. Finíssima, porém.'],['c','E o latim, o senhor me ensina?'],['j','Dever amaríssimo… digo, agradabilíssimo!']],
+  ini:[['narr','Engenho Novo, 1899. Um velho escreve de noite. O livro é a versão dele, e você acaba de cair lá dentro.'],['vil','Leitor! Que bom que veio. Sente-se, acredite em mim e será tudo muito rápido.'],['det','Eu costumo desconfiar de quem pede para eu acreditar rápido.']],
+  enc:[['capitu-menina','Você não é do capítulo. Quem é?'],['det','Leitor. Entrei por um muro que não existia.'],['capitu-menina','Então cuidado com o José Dias. Ele vigia o quintal e conta tudo a Dona Glória.']],
+  esc:{q:'O que você diz a Capitu?',o:[['“O que <b>você</b> quer que aconteça?”',2,[['capitu-menina','Ninguém me pergunta isso. Quero escolher a minha vida. Venha, eu distraio o homem.']]],['“Dizem que você é dissimulada. É verdade?”',0,[['capitu-menina','Quem diz? O José Dias? Bentinho repetiu a palavra antes de saber o que era.'],['capitu-menina','Mesmo assim eu ajudo. Repare em quem ajuda quem.']]],['“Fique aí. Eu resolvo sozinho.”',-1,[['capitu-menina','Como todo mundo neste livro: resolvem por mim e depois escrevem que a culpa é minha.'],['capitu-menina','Se mudar de ideia, chame.']]]]}},
+ {t:'A sala do Flamengo',cap:'Caps. CVI a CXXXIX',bg:'img/bg-flamengo.webp',chao:512,abre:'O casal recebe visitas, e o velho Casmurro anda pela sala vigiando a própria lembrança.',ic:'🎩',disf:'a cartola de garçom',parado:'Garçom! O senhor está escutando a conversa?',flagra:'Casmurro: “Mais um vulto! Era Escobar, sem dúvida.”',
+  elenco:[['sancha',600],['capitu-adulta',690],['ezequiel',1290],['jose-dias',1380],['escobar',2080]],alt:{ezequiel:112},troca:['ezequiel','escobar'],
+  ini:[['vil','Eis a minha sala. Repare em como eles se olham.'],['det','Vim de garçom. É o melhor jeito de ouvir uma conversa sem ser convidado.']]},
+ {t:'Olhos de ressaca',cap:'Caps. XXXII, CXXI e CXXIII',bg:'img/bg-praia.webp',regra:'<p>Bentinho disse que os olhos de Capitu puxavam “como a vaga que se retira da praia, nos dias de ressaca”. A comparação ganhou vida e vem atrás de você.</p>',pego:'A ressaca alcançou você',perto:'A onda chegou mais perto!',fuja:'Fuja da ressaca:',
+  ini:[['vil','Você riscou a minha sala. Vamos ver se risca o mar.'],['det','Bota nova, areia molhada e uma metáfora correndo atrás de mim. Que carreira.']]},
+ {t:'O duelo das frases',cap:'Tribunal da Leitura (invenção do jogo)',bg:'img/bg-tribunal.webp',nota:'As frases entre aspas são de Machado de Assis. Cuidado: ele sabe disfarçar opinião de certeza.',
+  ini:[['vil','Basta de fugir pelas margens. Venha discutir comigo.'],['det','Trouxe as suas próprias páginas. O senhor escreve bem demais para o seu próprio bem.']]}
+ ]},
 aviso:'As frases que o narrador escreve nas fases e as falas dos personagens são invenção do jogo. Só é de Machado de Assis o que aparece entre aspas com o número do capítulo.',
 /* banco de frases por tipo de obstáculo */
 FR:{
@@ -26,9 +50,6 @@ FR:{
  ponte:[{t:'*Talvez* houvesse ali uma ponte.',sup:1,boa:1,e:'Era suposição, mas ela servia a você! Nem toda suposição precisa ser riscada.'},
   {t:'*Devia existir* uma passagem naquele ponto.',sup:1,boa:1,e:'Era suposição, mas você precisava dela para passar.'}]
 },
-RISO:['Isso é fato, leitor. Fato não se risca.','A pena entortou. Quer ler de novo?','Você riscou o que eu vi. Risque o que eu acho!'],
-QUEDA:['E então o leitor caiu. Eu avisei no capítulo anterior.','Caiu. Nem precisei escrever.','O leitor prefere os buracos às entrelinhas.'],
-BOA:['Quem lhe ensinou a ler assim?','Era só um modo de dizer…','Devolva a minha frase!','O senhor lê devagar demais para o meu gosto.'],
 /* páginas soltas: trechos reais */
 PAG:[
  {a:0,cap:'II',t:'“[...] mas falto eu mesmo, e esta lacuna é tudo.”',d:'O narrador admite que a memória dele tem um buraco.'},
@@ -74,13 +95,9 @@ CONTRA:[
  {b:'Fui eu, e ninguém mais, quem viu que ela era dissimulada.',o:[2,1,8],c:1,e:'As palavras são de José Dias. Bentinho só foi conferir se serviam.'},
  {b:'Meu ciúme sempre teve provas. Sempre!',o:[6,2,4],c:2,e:'Ele se compara a Otelo, a quem um lenço bastou. Ciúme não precisa de prova.'}
 ],
-FINAIS:{
- culpada:{t:'O livro que ele queria',f:[['casm','Então o leitor concorda. Culpada. Obrigado.'],['narr','O manuscrito se fecha satisfeito. Na última página, uma frase nova: “O leitor é dos meus.”'],['det','Estranho. Ganhei a discussão e quem está sorrindo é ele.']],
-  l:'Condenar é possível, e muita gente leu assim. Mas repare: todas as provas que você usou passaram pela voz de quem acusa.'},
- inocente:{t:'A absolvição sem testemunha',f:[['casm','Inocente? E onde está a prova, leitor?'],['narr','Você folheia o livro inteiro procurando a voz dela. Encontra só o que ele contou.'],['det','Defendi Capitu com as palavras do homem que a acusa. Não sobraram outras.']],
-  l:'A acusação é fraca, mas o livro também não prova a inocência. Capitu nunca fala sem passar pela pena de Bentinho.'},
- duvida:{t:'A lacuna é tudo',f:[['casm','Dúvida? Escrevi um livro inteiro para acabar com ela!'],['det','E conseguiu o contrário. Isso é que é escritor.'],['narr','A pena cai da mão do velho. A dúvida fica onde Machado a deixou: com quem lê.']],
-  l:'É a leitura que o texto mais sustenta: a acusação vem de uma voz só, parte interessada e cheia de suposições.'},
- secreto:[['capitu','Leitor. Você riscou as frases dele, uma por uma.'],['capitu','Só não perguntou por que quis tanto me julgar.'],['narr','Ela fecha o manuscrito por dentro. Desta vez, a última palavra não foi dele.']]
-}
+FINAIS:{q:'O manuscrito espera a sua última palavra sobre Capitu.',o:[
+ {b:'<b>Culpada.</b> O narrador me convenceu.',t:'O livro que ele queria',f:[['vil','Então o leitor concorda. Culpada. Obrigado.'],['narr','O manuscrito se fecha satisfeito. Na última página, uma frase nova: “O leitor é dos meus.”'],['det','Estranho. Ganhei a discussão e quem está sorrindo é ele.']],l:'Condenar é possível, e muita gente leu assim. Mas repare: todas as provas que você usou passaram pela voz de quem acusa.'},
+ {b:'<b>Inocente.</b> A acusação caiu.',t:'A absolvição sem testemunha',f:[['vil','Inocente? E onde está a prova, leitor?'],['narr','Você folheia o livro inteiro procurando a voz dela. Encontra só o que ele contou.'],['det','Defendi Capitu com as palavras do homem que a acusa. Não sobraram outras.']],l:'A acusação é fraca, mas o livro também não prova a inocência. Capitu nunca fala sem passar pela pena de Bentinho.'},
+ {b:'<b>Não dá para saber.</b> E o livro foi escrito para isso.',t:'A lacuna é tudo',f:[['vil','Dúvida? Escrevi um livro inteiro para acabar com ela!'],['det','E conseguiu o contrário. Isso é que é escritor.'],['narr','A pena cai da mão do velho. A dúvida fica onde Machado a deixou: com quem lê.']],l:'É a leitura que o texto mais sustenta: a acusação vem de uma voz só, parte interessada e cheia de suposições.'}],
+ secreto:[['capitu-adulta','Leitor. Você riscou as frases dele, uma por uma.'],['capitu-adulta','Só não perguntou por que quis tanto me julgar.'],['narr','Ela fecha o manuscrito por dentro. Desta vez, a última palavra não foi dele.']]}
 };

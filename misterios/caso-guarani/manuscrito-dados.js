@@ -1,0 +1,73 @@
+/* O Quadro Bonito Demais — Caso 5 (O Guarani, Iracema, I-Juca-Pirama, Os Timbiras; domínio público). Aspas = trechos conferidos em dados.js.
+   sup:1 = idealização; sup:0 = descrição/fato. */
+window.MANU={
+cfg:{key:'guarani_manuscrito_v1',caso:'Caso 5',titulo:'O Quadro Bonito Demais',obra:'<i>O Guarani</i>, <i>Iracema</i>, <i>I-Juca-Pirama</i> e <i>Os Timbiras</i>',
+ abre:'Um pintor da Corte quer um “índio perfeito” para o quadro do Império. <b>O que ele enfeita aparece na sua frente.</b> Descubra onde termina a pessoa e começa a moldura.',
+ alvo:'idealização',fato:'descrição',pistas:'“perfeito”, “nobre como um cavaleiro”, “puro”, “o mais belo de todos”',medidor:'Enfeite',txMax:'A moldura cobriu o quadro inteiro. Releia: <b>ele descreve o que há ou enfeita para agradar à Corte?</b>',txSombra:'Um personagem de papel passou por você.',
+ vil:{nome:'O Pintor do Império',curto:'o Pintor',spr:'dom-antonio'},onda:'img/kit/agua.webp',sombra:['../caso-casmurro/img/kit/fantasma.webp',3,162],homem:['img/kit/vigia.webp',4,172],cai:['img/kit/galho.webp'],
+ nomes:{'dom-antonio':['O Pintor do Império','v'],peri:['Peri','m'],cecilia:['Cecília','f'],iracema:['Iracema','f'],martim:['Martim','m'],poti:['Poti','m'],'filho-tupi':['O guerreiro tupi','m'],'pai-cego':['O velho tupi','v'],'chefe-timbira':['O chefe timbira','m'],vigia:['Aventureiro','m','img/kit/caminhante.webp']},
+ riso:['Isto eu vi com os olhos! Descrição não se risca.','Borrou a parte verdadeira do quadro.','Olhe de novo: aqui eu não enfeitei nada.'],
+ queda:['Caiu! E nem posou para o retrato.','Que queda pouco heroica.','Vou pintar essa cena com o senhor de pé.'],
+ boa:['Era o meu pincel mais caro!','Mas ficava tão bonito…','A Corte não vai comprar um quadro assim.'],
+ fase:['Mais tinta! Mais plumas! Mais luz!','Agora pinto com os dois pincéis!'],
+ escrever:'Compare duas descrições de um personagem indígena: uma que idealiza e uma que mostra a fala ou a vontade dele. O que cada uma revela sobre quem escreveu?',
+ atos:[
+ {t:'A serra emoldurada',cap:'O Guarani',bg:'img/bg-serra.webp',par:'peri',vigia:{spr:'vigia',h:166,flagra:'Aventureiro: “Quem vem lá? Ninguém passa sem ordem da casa!”'},pede:'“Peri, chame a atenção dele!”',pressa:'A luz está acabando. Pinto correndo!',
+  papo:[['c','Aventureiro, há rasto de onça por aqui.'],['j','O… onça? De que tamanho?'],['c','Do tamanho de quem fica parado.'],['j','Vou conferir ali. Bem devagar.']],
+  ini:[['narr','Século XIX. O Brasil acabou de ficar independente e quer um herói para pendurar na parede.'],['vil','Chegue mais perto! Estou pintando a alma do país. Falta só um pouco de brilho.'],['det','Falta perguntar ao modelo o que ele acha.']],
+  enc:[['peri','Você anda com barulho demais para esta mata.'],['det','É a bota. E o pintor enche o caminho de frases.'],['peri','Ele me pinta com armadura de cavaleiro. Eu nunca usei uma.']],
+  esc:{q:'O que você diz a Peri?',o:[['“Como você se pintaria?”',2,[['peri','Com o meu povo por perto. No quadro dele eu apareço sempre sozinho.']]],['“Mas você é um herói perfeito!”',-1,[['peri','Perfeito é o que não respira. Prefiro ser gente.']]],['“Conhece o caminho? Vou com você.”',1,[['peri','Conheço. Pise onde eu pisar e fale baixo.']]]]}},
+ {t:'A roda da taba',cap:'I-Juca-Pirama e Iracema',bg:'img/bg-taba.webp',chao:500,abre:'Noite na taba. O Pintor anda entre as pessoas procurando “poses nobres” e corta da tela o que não combina.',ic:'🎨',disf:'a caixa de tintas de ajudante',parado:'Ajudante! Tinta não se mistura sozinha!',flagra:'Pintor: “Um estranho no meu cenário! Apaguem!”',
+  elenco:[['iracema',600],['poti',690],['filho-tupi',1290],['pai-cego',1380],['chefe-timbira',2080]],
+  ini:[['vil','Silêncio! Estou escolhendo quem fica no quadro.'],['det','Vou de ajudante. Ajudante escuta tudo e ninguém pergunta o nome.']]},
+ {t:'A cheia do Paquequer',cap:'Final de O Guarani',bg:'img/bg-serra.webp',regra:'<p>No fim de <i>O Guarani</i>, as águas sobem e cobrem tudo. Aqui a cheia arrasta as frases do Pintor, e você corre na frente dela.</p>',pego:'A cheia alcançou você',perto:'A água subiu!',fuja:'Fuja da cheia:',
+  ini:[['narr','Chove na serra. O rio Paquequer sai do leito.'],['vil','Que cena! Ninguém se mexa, vou pintar a enchente!'],['det','Pinte correndo, homem!']]},
+ {t:'O duelo da moldura',cap:'Na mata',bg:'img/bg-mata.webp',mod:{cai:[3.4,5.2],caiu:'Galho! Olhe a sombra no chão.'},nota:'As frases entre aspas são de José de Alencar e Gonçalves Dias. Elas são bonitas, e é por isso que enganam.',
+  ini:[['vil','O senhor estragou o meu quadro. Defenda-se!'],['det','Estraguei a moldura. O quadro ainda dá para salvar.']]}
+ ]},
+aviso:'O Pintor do Império, as frases dele e as falas são invenção do jogo. Só é de Alencar ou de Gonçalves Dias o que aparece entre aspas com a obra. Os povos indígenas reais eram e são muitos e diferentes entre si; estes livros mostram o olhar de escritores do século XIX.',
+FR:{
+ muro:[{t:'Era o índio *mais perfeito* que a natureza já fez.',sup:1,e:'“Mais perfeito” é elogio de vitrine, não descrição.'},{t:'*Nobre como um cavaleiro*, ele barrava a passagem.',sup:1,e:'Compara o indígena com o herói europeu. É idealização.'},{t:'*Puro como a floresta*, sem um defeito sequer.',sup:1,e:'Ninguém é “sem defeito”. É pessoa virando enfeite.'}],
+ buracoS:[{t:'A terra se abriu diante de *tamanha beleza*.',sup:1,e:'Exagero para impressionar.'},{t:'Até o chão *se curvava* ao herói.',sup:1,e:'O cenário bajula o personagem: idealização.'}],
+ buraco:[{t:'A chuva abriu uma grota no caminho.',sup:0,e:'Descrição. Pule.'},{t:'Havia um barranco entre as raízes.',sup:0,e:'Só mostra o lugar. Pule.'}],
+ bau:[{t:'Um tronco caído fechava a trilha.',sup:0,e:'Descrição: pule por cima.'},{t:'Deixaram uma arca no meio do caminho.',sup:0,e:'Fato simples. Pule.'}],
+ sombra:[{t:'Passou um guerreiro *que não conhecia o medo*.',sup:1,e:'Todo mundo conhece o medo. É herói de papel.'},{t:'Surgiu o herói *invencível*, brilhando ao sol.',sup:1,e:'“Invencível” é palavra de moldura.'}],
+ homem:[{t:'Um guerreiro caminhava com a lança na mão.',sup:0,e:'Descreve o que se vê. Use a esquiva.'},{t:'Um homem da aldeia voltava da caça.',sup:0,e:'Descrição. Dê passagem.'}],
+ ponte:[{t:'Um tronco *digno de reis* ligava as margens.',sup:1,boa:1,e:'Era enfeite, mas o tronco servia a você!'},{t:'A *mais formosa* das pontes nasceu da mata.',sup:1,boa:1,e:'Idealizada, mas útil. Você precisava dela.'}]},
+PAG:[
+ {a:0,cap:'O Guarani, I',t:'“De um dos cabeços da Serra dos Órgãos desliza um fio de água que se dirige para o norte, [...]”',d:'Antes das pessoas, a paisagem: a natureza é o orgulho da nação nova.'},
+ {a:0,cap:'O Guarani, VII',t:'“[...] é para mim uma das coisas mais admiráveis que tenho visto nesta terra, o caráter desse índio.”',d:'Quem avalia Peri é um fidalgo europeu.'},
+ {a:0,cap:'O Guarani, IX',t:'“[...] o selvagem se mataria, se preciso fosse, só para fazer Cecília sorrir.”',d:'O herói existe para servir. Repare na palavra “selvagem”.'},
+ {a:1,cap:'I-Juca-Pirama, IV',t:'“Sou bravo, sou forte, / Sou filho do Norte;”',d:'Aqui o indígena fala em primeira pessoa.'},
+ {a:1,cap:'I-Juca-Pirama, IV',t:'“Meu pai a meu lado / Já cego e quebrado,”',d:'Ele pede para viver por amor ao pai. É gente, não estátua.'},
+ {a:1,cap:'Iracema, XXX',t:'“Tu és Moacir, o nascido de meu sofrimento.”',d:'Iracema dá nome à própria dor.'},
+ {a:2,cap:'Iracema, II',t:'“Iracema, a virgem dos lábios de mel, que tinha os cabelos mais negros que a asa da graúna”',d:'Mel, graúna: a mulher descrita como paisagem.'},
+ {a:2,cap:'Iracema, XXXIII',t:'“Tudo passa sobre a terra.”',d:'A última frase do livro, depois da morte de Iracema.'},
+ {a:2,cap:'Os Timbiras, Introdução',t:'“Os ritos semibárbaros dos Piagas, / Cultores de Tupã, [...]”',d:'O poeta admira e, ao mesmo tempo, chama de “semibárbaro”.'}],
+CONV:[
+ {q:['iracema','poti'],x:640,cap:'Iracema',f:[[0,'Deixei o meu povo para seguir Martim.'],[1,'E ele, deixou o dele?'],[0,'Ele olha muito para o mar.']],n:['Iracema','deixou o seu povo','por Martim.','Que amor sublime,','sem dor','nem arrependimento!'],c:[3,4,5],e:'Ela perdeu o povo, e isso dói no livro inteiro. “Sublime” e “sem dor” são moldura.'},
+ {q:['filho-tupi','pai-cego'],x:1330,cap:'I-Juca-Pirama',f:[[0,'Pedi para viver, meu pai. O senhor ficaria sozinho.'],[1,'Guerreiro não chora diante do inimigo!'],[0,'Então eu luto. Mas chorei pelo senhor.']],n:['O jovem','pediu para viver','e o pai','o repreendeu.','Raça de heróis','que nunca chora!'],c:[4,5],e:'Ele chorou, e é essa a parte mais humana do poema. “Raça de heróis” apaga o choro.'},
+ {q:['chefe-timbira','iracema'],x:2060,cap:'Os Timbiras',f:[[0,'Muitos povos vivem nesta terra.'],[1,'Tabajaras, pitiguaras, timbiras, tupis…'],[0,'E cada um fala do seu jeito.']],n:['Vivem aqui','vários povos.','Todos iguais:','belos,','fortes','e com falas diferentes.'],c:[2,3,4],e:'São muitos povos, com falas diferentes. “Todos iguais, belos e fortes” é o índio de papel.'},
+ {q:['poti','filho-tupi'],x:980,cap:'Conversa criada para o jogo',f:[[0,'O pintor me pediu para ficar olhando o horizonte.'],[1,'E o que tem lá?'],[0,'Nada. Diz que assim eu pareço triste e bonito.']],n:['Poti','posou para o quadro,','eterno filho da floresta,','olhando o horizonte','com nobre tristeza.'],c:[2,4],e:'Ele posou porque o Pintor pediu. A “nobre tristeza” foi inventada.'}],
+DUELO:[
+ {t:'“Iracema, a virgem dos lábios de mel”',sup:1,e:'Lindo e idealizado: a mulher vira mel e paisagem.'},
+ {t:'“Peri morria e ia pedir ao Senhor do céu a nuvem para dar a Ceci”',sup:1,e:'Peri fala como cavaleiro de conto. É o amor cortês europeu.'},
+ {t:'“O favo da jati não era doce como seu sorriso;”',sup:1,e:'Comparação que enfeita: ninguém tem sorriso de favo.'},
+ {t:'“Itajubá, o valente, o destemido / Acoçador das feras”',sup:1,e:'Uma pilha de elogios: é o herói de epopeia.'},
+ {t:'O índio é sempre bom, belo e sozinho.',sup:1,e:'“Sempre”: apaga povos e pessoas diferentes.'},
+ {t:'Ele morreria feliz só para agradar aos brancos.',sup:1,e:'O herói sem vontade própria é invenção de quem escreve.'},
+ {t:'“O estrangeiro seguiu a virgem através da floresta.”',sup:0,e:'Conta uma ação. Note quem é o estrangeiro: Martim.'},
+ {t:'“Guerreiros mil e mil vinham trás ele,”',sup:0,e:'Conta o que acontece na cena.'},
+ {t:'“Tu choraste em presença da morte?”',sup:0,e:'É a fala do pai, uma pergunta de verdade no poema.'},
+ {t:'O velho tupi estava cego.',sup:0,e:'Fato do poema.'},
+ {t:'Iracema deixou o povo tabajara.',sup:0,e:'Fato do enredo.'}],
+CONTRA:[
+ {b:'Meus índios nunca choram nem pedem nada!',o:[0,4,7],c:1,e:'Em I-Juca-Pirama, o prisioneiro pede para viver por causa do pai cego.'},
+ {b:'Iracema foi feliz do começo ao fim.',o:[5,6,3],c:0,e:'Ela chama o filho de Moacir, “o nascido de meu sofrimento”.'},
+ {b:'Eu só elogio. Nunca olhei ninguém de cima.',o:[7,3,8],c:2,e:'“Semibárbaros” é olhar de cima, mesmo no meio do elogio.'}],
+FINAIS:{q:'Esses livros mostram os povos indígenas como eles eram?',o:[
+ {b:'<b>Sim.</b> São retratos fiéis.',t:'O quadro na parede',f:[['vil','Vendido! Pendurem no palácio.'],['peri','E eu continuo do lado de fora do palácio.']],l:'Os livros têm valor, mas não são retratos fiéis: foram escritos para criar um herói nacional.'},
+ {b:'<b>Não.</b> E por isso não vale a pena ler.',t:'O quadro no lixo',f:[['vil','Rasgue! Ninguém mais vai saber o que eu escondi.'],['det','Rasgado ele não ensina nada. Melhor deixar à vista, com a etiqueta certa.']],l:'Sem o quadro, perdemos a chance de ver como o país se imaginou. Ler com crítica ensina mais do que apagar.'},
+ {b:'<b>Mostram o sonho de quem escreveu.</b>',t:'A etiqueta certa',f:[['vil','Sonho? Era para parecer verdade!'],['iracema','Então escrevam embaixo: “assim nos imaginaram”.'],['narr','A moldura cai. Atrás dela, sobra espaço para outras vozes, inclusive as de hoje.']],l:'É a leitura mais sustentada: o Indianismo admira e idealiza, e fala mais do Brasil do século XIX do que dos povos indígenas.'}],
+ secreto:[['peri','Você perguntou como eu me pintaria.'],['peri','Eu não me pintaria. Eu contaria. Quem conta escolhe onde a história começa.'],['narr','No lugar do quadro, fica uma roda de gente. E ninguém está posando.']]}
+};
