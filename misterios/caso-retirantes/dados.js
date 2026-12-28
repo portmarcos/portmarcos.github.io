@@ -1,0 +1,151 @@
+/* Caso 12 · A Estrada dos Retirantes — textos do roteiro aprovado pelo professor (28/dez/2026).
+   Só Vidas Secas (domínio público) tem trecho citado. O Quinze, Morte e Vida Severina e A Hora da Estrela
+   têm direitos autorais: aqui só há resumo e falas ESCRITAS PARA O JOGO. */
+window.RETIRANTES={
+aviso:'As falas dos personagens foram escritas para este jogo. Só é trecho de livro o que aparece entre aspas e com o capítulo indicado (<i>Vidas Secas</i>, em domínio público). As outras três obras entram com resumos, por causa dos direitos autorais. O encontro dos quatro na mesma estrada é invenção do jogo.',
+pergunta:'O que a estrada tira de cada um, e o que ninguém consegue tirar?',
+LIVROS:{
+ chico:{nome:'Chico Bento',obra:'O Quinze',autor:'Rachel de Queiroz',ano:1930,ret:0,rota:'De Quixadá a Fortaleza, a pé; depois, São Paulo',perdeu:'O trabalho e, aos poucos, a família',poder:'Carregar'},
+ fabiano:{nome:'Fabiano',obra:'Vidas Secas',autor:'Graciliano Ramos',ano:1938,ret:6,rota:'De fazenda em fazenda; no fim, rumo à cidade',perdeu:'O direito à palavra e à conta certa',poder:'Rastrear, com a Baleia'},
+ severino:{nome:'Severino',obra:'Morte e Vida Severina',autor:'João Cabral de Melo Neto',ano:1955,ret:1,rota:'Da serra da Costela ao Recife, seguindo o Capibaribe',perdeu:'O nome só dele: há muitos Severinos iguais',poder:'Misturar-se'},
+ macabea:{nome:'Macabéa',obra:'A Hora da Estrela',autor:'Clarice Lispector',ano:1977,ret:2,rota:'De Alagoas ao Rio de Janeiro',perdeu:'O ser vista: quase ninguém repara nela',poder:'Escutar'}
+},
+/* pedaços de página da cena 1: cada um traz uma pista, sem dizer o livro */
+PEDACOS:[
+ {l:'chico',t:'A fazenda mandou soltar o gado. Sem gado, vaqueiro não tem serviço.'},
+ {l:'chico',t:'Ceará, 1915: a família anda dias a pé porque não conseguiu passagem.'},
+ {l:'fabiano',t:'Uma cachorra com nome de bicho do mar acompanha a família na seca.'},
+ {l:'fabiano',t:'A conta da mulher nunca bate com a conta do patrão.'},
+ {l:'severino',t:'Ele segue um rio até o mar e, em versos, tenta dizer quem é.'},
+ {l:'severino',t:'No fim da viagem, nasce uma criança perto do mangue.'},
+ {l:'macabea',t:'A moça datilógrafa guarda os fatos curtos que ouve no rádio.'},
+ {l:'macabea',t:'O narrador confessa que não sabe bem como contar a vida dela.'}
+],
+CENAS:[
+ {t:'A encruzilhada',s:'1930 · 1938 · 1955 · 1977',obj:'Agarre os 8 pedaços de página',
+  ctl:'Ande, <b>pule</b> e agarre os pedaços no vento. Pule por cima do homem de tinta: se ele encostar, um pedaço volta para o vento.',btn:'—',
+  ini:[['narr','A Brigada da Censura rasgou a última página de quatro livros e jogou os pedaços numa estrada onde os tempos se cruzam.'],
+   ['det','Quatro estradas, quatro anos e nenhum GPS. Ótimo dia para usar bota nova.'],
+   ['chico','O senhor vai para onde? Nós vamos para onde tiver trabalho.'],
+   ['severino','Eu me chamo Severino. Isso não ajuda muito: por aqui, quase todo mundo se chama.'],
+   ['macabea','O rádio disse a hora certa. Só não disse para quê.'],
+   ['fabiano','Hum.'],
+   ['narr','O vento levanta as páginas. Cada pedaço traz uma pista do livro a que pertence. Leia antes que ela voe!']],
+  fim:[['det','Oito pedaços, quatro livros e uma bota já velha.'],
+   ['narr','Cada viajante só sabe o que o seu livro conta. Quem vai comparar as histórias é você. Caminhe com cada um e descubra o que a estrada tirou.']]},
+ {t:'A estação',s:'O Quinze (1930), Rachel de Queiroz',obj:'Escolha 3 objetos e chegue à estrada',
+  ctl:'Você é <b>Chico Bento</b>. Empurre os caixotes para subir nas pilhas. Pegue ou largue objetos com <b>AÇÃO</b>. Só cabem <b>três de cinco</b>, e cada um pesa no passo. O trem sai logo!',btn:'PEGAR',
+  ini:[['narr','Ceará, 1915. A família tenta conseguir passagem de trem e não consegue. Vai ter de seguir a pé.'],
+   ['chico','Disseram que tinha passagem para retirante. Tinha. Já deram para outro.'],
+   ['det','Então eu carrego uma trouxa. A mais leve, por favor. Essa não. Nem essa.']],
+  fim:[['narr','O trem parte com outros passageiros. A família de Chico Bento pega a estrada a pé, rumo a Fortaleza.'],
+   ['chico','O que não coube ficou no chão. O que coube, eu carrego.']],q:0},
+ {t:'A conta do patrão',s:'Vidas Secas (1938), Graciliano Ramos',obj:'Fareje os 3 pedaços do recibo',
+  ctl:'Agora você é a <b>Baleia</b>. Segure <b>AÇÃO</b> para farejar: o cheiro aponta para o pedaço mais perto. Em cima dele, continue farejando para achar. Pule os homens da Brigada.',btn:'FAREJAR',
+  ini:[['narr','Fim de um período de trabalho. Fabiano recebe menos do que esperava: as contas de sinhá Vitória não batem com as do patrão.'],
+   ['patrao','Está tudo escrito aqui.'],
+   ['fabiano','A mulher fez a conta. Deu outra.'],
+   ['narr','Ajude Fabiano a se defender. Você pensa a frase inteira. Ele só tem três palavras.']],
+  fim:[['fabiano','Achou, Baleia?'],
+   ['narr','O recibo diz “juros”. Não diz quanto, nem desde quando.'],
+   ['det','Um papel que só o dono sabe ler. Já vi crime com menos capricho.'],
+   ['fabiano','A mulher estava certa.']],q:1},
+ {t:'O rio dos Severinos',s:'Morte e Vida Severina (1955), João Cabral de Melo Neto',obj:'Chegue ao Recife sem ser notado',
+  ctl:'Você é <b>Severino</b>. Ande quando todos andam e pare quando todos param. Quando o guarda passar perto, segure <b>AÇÃO</b> (ou ↓) para baixar a cabeça.',btn:'BAIXAR A CABEÇA',
+  ini:[['narr','Uma fila de retirantes desce o rio Capibaribe até o Recife. A Brigada procura “um tal Severino”.'],
+   ['guarda','Quem aqui é o Severino?'],['todos','Eu!'],['guarda','O… magro?'],['todos','Eu!'],
+   ['det','É a primeira vez que vejo uma pista com excesso de respostas.']],
+  fim:[['narr','A fila chega ao mangue do Recife. A música muda: nasceu uma criança na beira do rio.'],
+   ['narr','Os vizinhos trazem o pouco que têm. A vida responde do jeito dela: nascendo.'],
+   ['severino','Mais um. Tomara que o nome dele caiba só nele.']],q:2},
+ {t:'A Rádio Relógio',s:'A Hora da Estrela (1977), Clarice Lispector',obj:'Atravesse a rua até o banco',
+  ctl:'Você é <b>Macabéa</b>. As pessoas não reparam nela. Segure <b>AÇÃO</b> (ou ↓) para dar passagem e só depois ande. Ninguém vai pedir desculpa.',btn:'DAR PASSAGEM',
+  ini:[['narr','Rio de Janeiro. As pessoas esbarram em Macabéa sem vê-la. O rádio de pilha é a companhia dela.'],
+   ['macabea','O rádio ensina muita coisa. Eu guardo tudo, mas não sei onde usar.'],
+   ['det','Eu também. Chamo isso de currículo.']],
+  fim:[['macabea','Era de mim que ele falava?'],
+   ['narr','No livro, quem conta a vida de Macabéa é Rodrigo S.M. Ela mesma quase não é ouvida.']],q:3},
+ {t:'A roda da fogueira',s:'Os quatro livros',obj:'Devolva as páginas e defenda a sua tese',
+  ctl:'',btn:'—',
+  ini:[['narr','Noite. Os quatro se sentam na mesma roda. Falta devolver as páginas e responder à pergunta do começo.'],
+   ['fabiano','A gente podia ter andado junto.'],
+   ['chico','Podia. Mas ninguém tinha contado que a estrada era a mesma.']],q:4}
+],
+/* objetos da estação: fr = quadro em objetos.webp */
+OBJ:{
+ rede:{n:'a rede',fr:0,v:'A rede armou o descanso onde a noite pegou.'},
+ farinha:{n:'o saco de farinha',fr:2,v:'A farinha foi repartida entre os quatro.'},
+ panela:{n:'a panela de barro',fr:1,v:'A panela está no fogo: hoje a comida é de todos.'},
+ santo:{n:'o santo de madeira',fr:3,v:'O santo ficou de pé perto do fogo, olhando a roda.'},
+ rabeca:{n:'a rabeca',fr:4,v:'A rabeca deu à roda uma música que a Brigada não sabe riscar.'}
+},
+/* três rodadas da conversa: o aluno escolhe a frase; Fabiano só consegue a palavra */
+CONTA:[
+ {p:'Vamos acertar: descontados os adiantamentos, os gêneros e o mais que consta do livro, sobra isto aqui.',
+  f:[['A conta que minha mulher fez, com os grãos separados um a um, deu um valor maior.','Mulher…',1],
+     ['Gostaria que o senhor lesse em voz alta cada desconto, por favor.','Conta…',1],
+     ['Trabalhei o ano inteiro e tenho direito de entender o que recebo.','Hum.',0]],
+  r:['O patrão levanta os olhos do livro por um segundo.','O patrão nem levanta os olhos.']},
+ {p:'O senhor está insinuando que o livro erra? Está escrito. O livro não erra.',
+  f:[['Não insinuo nada: peço para comparar as duas contas lado a lado.','Conta…',1],
+     ['O que o senhor chama de erro meu pode ser erro do livro.','Diferente…',1],
+     ['Desculpe, patrão. Não quis ofender.','…',0]],
+  r:['Ele fecha o livro depressa e olha para o terreiro.','Ele sorri. Silêncio ajuda quem tem o livro na mão.']},
+ {p:'A diferença é de juros. Se não está satisfeito, pode procurar serviço em outra fazenda.',
+  f:[['Juros de quê, de quanto e desde quando? Quero ver por escrito.','Diferente…',1],
+     ['Minha mulher sabe fazer conta. Chame-a aqui e ela mostra.','Mulher…',1],
+     ['O senhor tem razão.','Hum.',0]],
+  r:['Ele amassa um papel e o rasga em três. Fabiano não entende. A Baleia fareja.','Ele rasga um papel em três, sem pressa nenhuma.']}
+],
+GESTOS:[['Tirar o chapéu','Fabiano tira o chapéu. O patrão toma o gesto por pedido de desculpa.'],['Apontar o livro','Fabiano aponta a página. O patrão vira a folha.'],['Ficar parado','Fabiano não se mexe. O patrão espera que ele vá embora. Ele não vai.']],
+TRECHO:{t:'Reclamou e obteve a explicação habitual: a diferença era proveniente de juros.',f:'Graciliano Ramos, Vidas Secas, capítulo “Contas” (domínio público)'},
+ACHADOS:['Um osso. A Baleia aprova; a investigação, não.','Um botão. O detetive confere o próprio casaco.','Nada. A Baleia finge que era de propósito.','Um carimbo da Brigada. Está escrito “não olhe aqui”.'],
+VOZES:[
+ {q:'macabea',t:'Hoje ouvi uma palavra nova. Quis perguntar o que era, mas achei que ia incomodar.',e:'Quem guarda a palavra e tem medo de incomodar é Macabéa: ela é curiosa e pede licença até para perguntar.'},
+ {q:'olimpico',t:'Eu ainda vou ser deputado. E você pergunta demais. Pergunta que eu não sei responder me irrita.',e:'O namorado que sonha em ser deputado e se irrita com as perguntas dela é Olímpico.'},
+ {q:'rodrigo',t:'Escrevo sobre uma moça que mal conheço. Devia ser fácil, e me dói. Quem sou eu para contar a vida dela?',e:'Quem comenta o próprio ato de escrever é o narrador, Rodrigo S.M.'}
+],
+QUEM:{macabea:'Macabéa',olimpico:'Olímpico',rodrigo:'Rodrigo S.M., o narrador'},
+QUIZ:[
+ {q:'Em <i>O Quinze</i>, a família de Chico Bento não consegue as passagens de trem destinadas aos retirantes e segue a pé. O episódio evidencia que',
+  a:['a seca atingia da mesma forma todos os grupos sociais.','os retirantes preferiam caminhar a depender do governo.','o sofrimento vinha também do modo como a ajuda era distribuída.','o trem ainda não chegava ao interior do Ceará em 1915.','a viagem era uma escolha do vaqueiro em busca de aventura.'],
+  c:2,e:'A ajuda existia, mas não chegava a quem precisava. O romance mostra a seca como problema social, não só natural.',
+  d:['O trem levou quem tinha passagem. Todos sofreram do mesmo jeito?','A família tentou as passagens antes de caminhar.','','Você viu o trem na estação.','Chico Bento sai porque perdeu o serviço.']},
+ {q:'“Reclamou e obteve a explicação habitual: a diferença era proveniente de juros.” (Graciliano Ramos, <i>Vidas Secas</i>, “Contas”). No trecho, a palavra “habitual” indica que',
+  a:['a cobrança injusta se repetia e era tratada como normal.','Fabiano já dominava o cálculo de juros.','o patrão costumava perdoar as dívidas.','sinhá Vitória errava as contas com frequência.','a reclamação de Fabiano era atendida todos os meses.'],
+  c:0,e:'“Habitual” revela um costume: a resposta vem pronta, e a exploração já virou rotina.',
+  d:['','Se dominasse o cálculo, precisaria da explicação?','A diferença foi cobrada, não perdoada.','A conta dela é que não batia com a do patrão. Quem explicou a diferença?','Ele reclamou e recebeu só uma explicação.']},
+ {q:'Em <i>Morte e Vida Severina</i>, o retirante tenta se apresentar e descobre que seu nome, sua origem e sua sina são iguais aos de muitos outros. Esse recurso faz com que o personagem',
+  a:['perca importância na narrativa.','seja visto como um impostor.','represente apenas a própria família.','dê voz a um grupo social inteiro.','rejeite a sua condição de sertanejo.'],
+  c:3,e:'Severino é um e é muitos. O nome próprio passa a qualificar um modo de viver: a vida “severina”.',
+  d:['Ele continua no centro do poema. O que muda é quem fala com ele.','Todos responderam “Eu!”, e ninguém mentiu.','Os outros da fila não eram parentes dele.','','Ele se apresenta como sertanejo do começo ao fim.']},
+ {q:'Em <i>A Hora da Estrela</i>, a vida de Macabéa é contada por Rodrigo S.M., narrador que comenta o próprio ato de escrever. Um efeito dessa escolha é',
+  a:['esconder do leitor a pobreza da personagem.','garantir que o relato seja neutro e imparcial.','transformar Macabéa em narradora da própria história.','eliminar a distância social entre quem narra e quem é narrado.','expor o desconforto de falar por alguém que quase não é ouvido.'],
+  c:4,e:'O narrador duvida, se justifica e se incomoda. O livro discute quem tem o poder de contar a história dos outros.',
+  d:['A pobreza aparece o tempo todo no livro.','Ele diz que lhe dói escrever. Isso é neutro?','De quem era a terceira voz do rádio?','Ele mesmo pergunta quem é para contar a vida dela.','']},
+ {q:'Comparando Chico Bento, Fabiano, Severino e Macabéa, é correto afirmar que as quatro obras',
+  a:['apresentam a migração como solução definitiva para a pobreza.','mostram, por recursos diferentes, pessoas pobres postas em movimento e pouco ouvidas.','pertencem ao mesmo gênero e à mesma década.','culpam os personagens pela própria miséria.','tratam o sertão como cenário decorativo, sem relação com o enredo.'],
+  c:1,e:'São três narrativas em prosa e um poema dramático, de 1930 a 1977. A forma muda; a pergunta sobre quem é visto e ouvido permanece.',
+  d:['Macabéa chegou à cidade grande. A pobreza acabou?','','Olhe os anos na placa da encruzilhada.','Passagem negada, juros, invisibilidade: quem causa isso?','A seca é o que põe a família em marcha.']}
+],
+TESES:{
+ palavra:{t:'a palavra',d:'Quem é pobre anda muito e é pouco ouvido.',fim:'Os quatro assinam a página com a própria voz.'},
+ nome:{t:'o nome',d:'Na estrada, a pessoa vira mais uma entre tantas.',fim:'Cada um diz o nome inteiro, e a Brigada não consegue riscar.'},
+ terra:{t:'a terra e o trabalho',d:'Ninguém sai porque quer: sai porque o chão não é seu.',fim:'As quatro estradas aparecem como uma só no mapa.'}
+},
+PROVAS:[
+ {id:'c1',l:'chico',t:'Fica sem serviço quando a fazenda manda soltar o gado.',v:['terra']},
+ {id:'c2',l:'chico',t:'As passagens já tinham ido para outros, e a família segue a pé.',v:['terra']},
+ {id:'f1',l:'fabiano',t:'Reclama da conta e ouve que a diferença é de juros.',v:['palavra','terra']},
+ {id:'f2',l:'fabiano',t:'Entende que há injustiça, mas não acha palavras para se defender.',v:['palavra']},
+ {id:'s1',l:'severino',t:'Tenta dizer quem é e descobre muitos com o mesmo nome e a mesma sina.',v:['nome']},
+ {id:'s2',l:'severino',t:'No caminho, vê lavradores que trabalharam a vida toda em terra que não era deles.',v:['terra']},
+ {id:'m1',l:'macabea',t:'Na cidade, as pessoas passam por ela como se não existisse.',v:['nome']},
+ {id:'m2',l:'macabea',t:'Quem conta a vida dela é um narrador, Rodrigo S.M., e não ela.',v:['palavra','nome']}
+],
+FINAIS:{
+ palavra:[['fabiano','Não sei falar bonito. Mas a conta estava errada.'],['macabea','Eu tenho uma pergunta. Agora eu vou fazer.'],['narr','A Brigada tenta apagar. Voz de quatro pessoas juntas não cabe na borracha.']],
+ nome:[['severino','Severino. Este aqui, da serra da Costela. Pode escrever.'],['macabea','Macabéa. Com acento.'],['narr','O carimbo desce, escorrega e borra só a mão do censor.']],
+ terra:[['chico','Quem lavra não é dono. Quem é dono não caminha.'],['fabiano','A cerca era a mesma.'],['narr','No mapa, quatro estradas saem de quatro livros e chegam ao mesmo lugar.']]
+}
+};
