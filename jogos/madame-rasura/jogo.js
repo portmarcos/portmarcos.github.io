@@ -1,6 +1,6 @@
 /* Onde está Madame Rasura? — a perseguição. */
 (()=>{'use strict';
-const TESTE=/[?&]teste=1/.test(location.search),KEY='madame_rasura_v1'+(TESTE?'_teste':''),$=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)],app=$('#app'),S=window.SUSP,L=window.LUG,F=window.FIG,O=window.OBJ;
+const TESTE=/[?&]teste=1/.test(location.search)||typeof SHEETS_URL==='undefined',KEY='madame_rasura_v1'+(TESTE?'_teste':''),$=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)],app=$('#app'),S=window.SUSP,L=window.LUG,F=window.FIG,O=window.OBJ;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let SV={nome:'',turma:'',som:1,casos:0,pontos:0,presos:{},caso:null,sat:{}};try{Object.assign(SV,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}};let C=SV.caso;
