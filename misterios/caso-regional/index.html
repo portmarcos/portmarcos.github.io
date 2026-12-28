@@ -163,13 +163,13 @@ function caderno(back){
 $('bCad').onclick=()=>{audio();if(state==='play')caderno()};
 /* ---------------- cenas ---------------- */
 const IMG={},SRC={det:'../caso-originais/img/q1/detetive.webp',detF:'../caso-originais/img/q1/detetive-f.webp'};
-SRC.capaintro='img/capa-intro.webp';D.CENAS.forEach(c=>{SRC['bg_'+c.id]='img/bg-'+c.id+'.webp'});
+SRC.capaintro='img/capa-intro.webp';SRC.duna='img/areia/duna.webp';SRC.bg_camara='img/bg-camara.webp';D.CENAS.forEach(c=>{SRC['bg_'+c.id]='img/bg-'+c.id+'.webp'});
 const SH={det:{w:269,h:232,s:.47}};
 const K={left:0,right:0,jump:0,down:0,lamp:0,act:0,dash:0};
 const P={x:90,y:G,vx:0,vy:0,face:1,ground:true,jumps:2,inv:0,an:0,land:0,hurt:0,hid:false,coy:0,jbuf:0,dsh:0,dcd:0,dd:1,dOk:true};
 let SC=null,camX=0,T=0,shake=0,flash=0,fe=3,sceneHits=0,PART=[];
-function startScene(i){
-  const c=D.CENAS[i];SC=JSON.parse(JSON.stringify(c));SC.i=i;
+function startScene(i,o){o=o||{};
+  const c=(typeof i==='object')?i:D.CENAS[i];SC=JSON.parse(JSON.stringify(c));SC.i=i;
   SC.ev.forEach((e,k)=>{if(k%2===1){let b=null,bd=1e9;for(const p of SC.plats){const d=Math.abs(p.x+p.w/2-e.x);if(d<bd){bd=d;b=p}}if(b&&bd<260){e.x=b.x+b.w/2;e.y=b.y}}if(e.y==null)e.y=G});
   const h=SC.haz;
   if(h.t==='ghost')SC.g=Array.from({length:h.n},(_,k)=>({x:SC.W*(k+.5)/h.n,ph:k*1.7,amp:150+k*20,y:G-95-(k%3)*45,sp:.5+.12*k}));
@@ -177,11 +177,12 @@ function startScene(i){
   if(h.t==='walker')SC.ws=Array.from({length:h.n},(_,k)=>({x:k?SC.W-600:700,dir:k?-1:1}));
   if(h.t==='wave')SC.wv={t:3,ph:'calm',lv:0};
   if(h.t==='rocks')SC.rk={t:1.6,list:[]};
-  if(window.Pers)Pers.enter(SC,G);if(window.Trechos)Trechos.enter(SC,G);Object.assign(P,{x:90,y:G,vx:0,vy:0,hid:false,inv:0,jumps:2});camX=0;fe=3;sceneHits=0;PART=[];
+  if(window.Pers)Pers.enter(SC,G);if(window.Trechos)Trechos.enter(SC,G);Object.assign(P,{x:o.x||90,y:G,vx:0,vy:0,hid:false,inv:0,jumps:2});camX=Math.max(0,Math.min(SC.W-CW,(o.x||90)-CW*.42));fe=3;AR.t0=0;sceneHits=0;PART=[];
   state='dialog';$('hud').classList.remove('hidden');ovClose();hudUp();
+  if(o.nointro){state='play';return}
   speak([['narr',SC.intro]]).then(()=>{state='play'});
 }
-function hudUp(){$('hPts').textContent=S.score;if(!SC)return;const got=SC.ev.filter(e=>S.ev[e.id]).length;$('hCena').innerHTML='<b>'+esc(SC.nome)+'</b>';$('hEv').innerHTML='Provas <b>'+got+'/'+SC.ev.length+'</b>';$('hFe').innerHTML=[0,1,2].map(k=>'<span class="heart'+(k<fe?'':' off')+'">♥</span>').join('')}
+function hudUp(){$('hPts').textContent=S.score;if(!SC)return;const got=SC.ev.filter(e=>S.ev[e.id]).length;$('hCena').innerHTML='<b>'+esc(SC.nome)+'</b>';$('hEv').innerHTML=SC.id==='camara'?'Arquivo <b>'+((S.areia&&S.areia.q)?1:0)+'/1</b>':'Provas <b>'+got+'/'+SC.ev.length+'</b>';$('hFe').innerHTML=[0,1,2].map(k=>'<span class="heart'+(k<fe?'':' off')+'">♥</span>').join('')}
 function hurt(msg){if(P.inv>0||P.dsh>0)return;fe--;P.inv=1.4;P.vy=-420;P.vx=-P.face*240;shake=.4;flash=.5;sceneHits++;noise(.25,500,.12);tone(120,.2,.07,'sawtooth');
   if(fe<=0){toast('Você tropeçou demais: volta ao começo da cena. '+(msg||''),3000);P.x=90;P.y=G;P.vx=0;fe=3;if(SC.wv)SC.wv={t:3,ph:'calm',lv:0}}else toast(msg||'Ai!',1400);hudUp()}
 function nearEv(){if(!SC)return null;for(const e of SC.ev)if(!S.ev[e.id]&&Math.abs(P.x-e.x)<58&&Math.abs(P.y-e.y)<75)return e;return null}
@@ -309,7 +310,7 @@ function render(dt){
   if(!SC){ctx.fillStyle='#14100f';ctx.fillRect(0,0,CW,CH);const ci=IMG.capaintro;if(ci){const k=Math.max(CW/ci.width,CH/ci.height);ctx.globalAlpha=.9;ctx.drawImage(ci,(CW-ci.width*k)/2,(CH-ci.height*k)/2,ci.width*k,ci.height*k);ctx.globalAlpha=1;const g=ctx.createLinearGradient(0,CH*.45,0,CH);g.addColorStop(0,'rgba(10,5,2,0)');g.addColorStop(1,'rgba(10,5,2,.85)');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH)}ctx.restore();return}
   drawBG();if(window.Arte)Arte.ground(ctx,camX,G,CW,CH,SC.id);ctx.save();ctx.translate(-camX,0);
   for(const p of SC.plats)if(p.x+p.w>camX-20&&p.x<camX+CW+20)drawPlat(p);
-  for(const e of SC.ev)drawEv(e,SC.escuro);
+  for(const e of SC.ev)drawEv(e,SC.escuro);aDraw();
   drawHaz(SC.escuro);
   for(const q of PART){ctx.fillStyle='rgba(230,210,166,'+(.6*(1-q.t/q.l))+')';ctx.fillRect(q.x,q.y-3,4,4)}
   if(window.Trechos)Trechos.draw(ctx,T,P);
@@ -321,19 +322,72 @@ function render(dt){
   /* vinheta sépia e clarão */
   const vg=ctx.createRadialGradient(CW/2,CH/2,CH*.4,CW/2,CH/2,CH*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,5,2,.55)');ctx.fillStyle=vg;ctx.fillRect(0,0,CW,CH);
   if(flash>0){ctx.fillStyle='rgba(200,60,40,'+flash*.5+')';ctx.fillRect(0,0,CW,CH);flash=Math.max(0,flash-dt*2)}
+  if(FD>0){ctx.fillStyle='rgba(8,4,2,'+FD+')';ctx.fillRect(0,0,CW,CH)}
   ctx.restore()}
+/*AREIA-SECRETA*/
+/* Duna na estrada (cena 1) que só abre se o Caso 6 estiver concluído neste navegador; leva à câmara sob a areia. */
+const AR={dx:1560,k6:'caso_urbano_v1',t0:0,fr:0,sx:null};
+const CAM={id:'camara',nome:'A câmara sob a areia',sub:'Arquivo secreto',cap:'',W:1920,tema:'serra',ev:[],plats:[{x:520,y:400,w:130},{x:1500,y:400,w:130}],haz:{t:'none'},
+  intro:'A areia cede e deixa ver uma câmara esquecida, com poeira no ar e uma luz que entra por uma fresta lá no alto. No fundo, alguma coisa espera sobre uma pedra. Chegue perto dela e aperte E.'};
+const ARQ={x:1300,pergunta:'Segundo a nota do arquivista, o que liga os romances do Caso 6 e Inocência?',
+  alts:['Em todos, a escolha do casamento depende de dinheiro, honra ou conveniência, e não só do sentimento dos noivos.','Em todos, o amor vence sem nenhum obstáculo.','Em todos, a família nunca opina sobre o casamento.'],ok:0,
+  expl:'A nota aponta justamente isso: nas obras urbanas o amor se mistura com dinheiro e reputação, e em Inocência o destino da moça é decidido pela palavra e pela honra do pai.'};
+function k6ok(){if(/[?&]areia=1/.test(location.search))return true;try{const s=JSON.parse(localStorage.getItem(AR.k6)||'{}');return !!s.finished}catch(e){return false}}
+function aS(){S.areia=S.areia||{a:0,q:0,pts:0};return S.areia}
+let FD=0;
+function fade(cb){let k=0,up=true;const iv=setInterval(()=>{k+=up?.09:-.09;if(up&&k>=1){k=1;up=false;FD=1;try{cb()}catch(e){console.error(e)}}FD=Math.max(0,Math.min(1,k));if(!up&&k<=0){FD=0;clearInterval(iv)}},30)}
+function aPerto(){if(!SC)return null;
+  if(SC.id==='estrada'&&Math.abs(P.x-AR.dx)<110)return{k:'duna',txt:k6ok()?(aS().a?'E · Entrar na câmara':'E · A duna treme: abrir'):'E · Examinar a duna'};
+  if(SC.id==='camara'){if(Math.abs(P.x-90)<85)return{k:'saida',txt:'E · Voltar à estrada'};if(Math.abs(P.x-ARQ.x)<85)return{k:'arq',txt:'E · Ler o arquivo'}}
+  return null}
+function aAct(){const p=aPerto();if(!p)return;
+  if(p.k==='duna'){
+    if(!k6ok()){toast('A areia pesa demais para empurrar. Conclua o Caso 6 (O Preço do Amor) neste mesmo navegador e volte aqui.',4600);tone(140,.18,.06,'triangle');return}
+    if(aS().a){fade(()=>startScene(CAM,{x:150}));return}
+    state='dialog';AR.t0=T;AR.fr=0;noise(1.7,380,.09);shake=.35;
+    setTimeout(()=>{aS().a=1;save();fade(()=>startScene(CAM,{x:150}))},2500)}
+  else if(p.k==='saida'){fade(()=>startScene(0,{x:AR.dx-130,nointro:true}))}
+  else if(p.k==='arq')arquivo()}
+function arquivo(){const A=aS();state='modal';audio();tone(523,.12,.05,'triangle');
+  let h='<p class="src">ARQUIVO SECRETO · nota do arquivista (invenção do jogo, não é trecho do livro)</p><h2>O que as duas pontas do caso têm em comum</h2>'
+   +'<p>Você saiu do Rio de Janeiro de Macedo, de Manuel Antônio de Almeida e de Alencar e chegou ao sertão de Taunay. As duas pontas do caso se tocam: nas obras urbanas, amor e casamento aparecem ligados a dinheiro, reputação e conveniência; em <i>Inocência</i>, o destino da moça é decidido pela palavra e pela honra do pai, não pelo desejo dela.</p>'
+   +'<p>Em cenários tão diferentes, quem decide o amor raramente é quem ama.</p>';
+  if(A.q){h+='<p><b>Arquivo já guardado no caderno.</b> '+(A.pts?'+'+A.pts+' pontos.':'')+'</p><button class="btn" id="ok">Fechar</button>';ov(h);$('ok').onclick=()=>{ovClose();state='play'};return}
+  const ord=ARQ.alts.map((t,i)=>({t,i})).sort(()=>Math.random()-.5);let tent=0;
+  h+='<p><b>'+esc(ARQ.pergunta)+'</b></p><div id="alts">'+ord.map((o,k)=>'<button class="btn alt" data-k="'+k+'" style="display:block;margin:6px 0;text-align:left">'+esc(o.t)+'</button>').join('')+'</div><div id="fb"></div>';ov(h);
+  document.querySelectorAll('#alts .alt').forEach(b=>b.onclick=()=>{const o=ord[+b.dataset.k];
+    if(o.i===ARQ.ok){const g=tent===0?250:120;A.q=1;A.pts=g;pts(g);save();document.querySelectorAll('#alts .alt').forEach(x=>x.disabled=true);
+      $('fb').innerHTML='<p><b>Correto! +'+g+' pontos.</b> '+esc(ARQ.expl)+'</p><button class="btn" id="ok">Guardar no caderno</button>';tone(660,.12,.06,'triangle');setTimeout(()=>tone(880,.18,.06,'triangle'),110);if(window.Impacto)Impacto.fx(.7,480,270,'255,217,138');
+      $('ok').onclick=()=>{ovClose();state='play';toast('Arquivo secreto guardado.',2400)}}
+    else{tent++;b.disabled=true;$('fb').innerHTML='<p><b>Ainda não.</b> Releia a nota: o que ela diz sobre quem decide o casamento?</p>'}})}
+function aDraw(){if(!SC)return;
+  if(SC.id==='estrada'){const im=IMG.duna;if(!im)return;const open=aS().a,anim=(state==='dialog'&&AR.t0>0&&!open)?Math.min(3,Math.floor((T-AR.t0)/.62)):(open?3:0);
+    const sc=.62,cw=324,ch=388,w=cw*sc,h=ch*sc;let dx=AR.dx;if(anim===0&&k6ok())dx+=Math.sin(T*22)*(Math.sin(T*1.1)>.55?1.6:0);if(anim>0&&anim<3)dx+=Math.sin(T*40)*2;
+    ctx.save();ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(AR.dx,G+3,w*.5,8,0,0,7);ctx.fill();ctx.drawImage(im,anim*cw,0,cw,ch,dx-w/2,G+4-h,w,h);
+    if(anim===0&&k6ok()&&!open){const g=ctx.createRadialGradient(AR.dx,G-52,4,AR.dx,G-52,60);const a=.18+Math.sin(T*3)*.08;g.addColorStop(0,'rgba(255,217,138,'+a*2+')');g.addColorStop(1,'rgba(255,217,138,0)');ctx.fillStyle=g;ctx.fillRect(AR.dx-64,G-116,128,128)}
+    if(anim>0&&anim<3){ctx.fillStyle='rgba(230,200,140,.7)';for(let i=0;i<10;i++){const u=(T*1.6+i*.37)%1;ctx.fillRect(AR.dx-60+((i*37)%120),G-30-u*90,3,3)}}
+    ctx.restore()}
+  else if(SC.id==='camara'){const im=IMG.duna;
+    if(im){const sc=.5,cw=324,ch=388,w=cw*sc,h=ch*sc;ctx.save();ctx.translate(90,G+4);ctx.drawImage(im,3*cw,0,cw,ch,-w/2,-h,w,h);ctx.restore()}
+    const x=ARQ.x,y=G,done=aS().q;ctx.save();ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x,y+2,48,8,0,0,7);ctx.fill();
+    ctx.fillStyle='#6b5a44';ctx.strokeStyle='#1c1007';ctx.lineWidth=3;ctx.beginPath();ctx.rect(x-34,y-46,68,46);ctx.fill();ctx.stroke();hatch(x-34,y-46,68,46,6,'#1c1007',.25);
+    const gl=ctx.createRadialGradient(x,y-70,4,x,y-70,70);gl.addColorStop(0,'rgba(255,217,138,'+(done?.25:.5+Math.sin(T*3)*.15)+')');gl.addColorStop(1,'rgba(255,217,138,0)');ctx.fillStyle=gl;ctx.fillRect(x-80,y-140,160,140);
+    ctx.fillStyle='#e6d2a6';ctx.strokeStyle='#1c1007';ctx.save();ctx.translate(x,y-62+Math.sin(T*2)*3);ctx.rotate(-.08);ctx.fillRect(-26,-14,52,28);ctx.strokeRect(-26,-14,52,28);ctx.fillStyle='#7a5530';for(let i=0;i<4;i++)ctx.fillRect(-18,-8+i*6,36,2);ctx.restore();ctx.restore()}}
+/* depois de cada cena concluída na estrada, lembra da duna se o Caso 6 já foi concluído */
+const _cenaFim=cenaFim;cenaFim=function(){_cenaFim();if(SC&&SC.id==='estrada'&&k6ok()&&!aS().a){const pn=document.querySelector('#ov .panel'),ix=$('ix');if(pn&&ix){const d=document.createElement('p');d.innerHTML='Na estrada ficou uma <b>duna estranha</b>, que treme quando você passa. Ela parece esconder uma porta.';pn.insertBefore(d,ix);const b=document.createElement('button');b.className='btn';b.id='dn';b.style.marginRight='8px';b.textContent='Voltar à duna';pn.insertBefore(b,ix);b.onclick=()=>{ovClose();fade(()=>startScene(0,{x:AR.dx-130,nointro:true}))}}}};
 /* ---------------- laço ---------------- */
 let last=0;
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/1000||.016);last=ts;T+=dt;
   if(state==='play'&&SC){updPlayer(dt);updHaz(dt);if(window.Pers)Pers.update(dt,P);if(window.Trechos)Trechos.update(dt,P);
     camX+=((P.x-CW*.42+P.face*60)-camX)*Math.min(1,dt*5);camX=Math.max(0,Math.min(SC.W-CW,camX));
-    const e=nearEv(),pr=$('prompt');
+    const e=nearEv(),ap=e?null:aPerto(),pr=$('prompt');
     if(e){pr.textContent=(SC.escuro&&!K.lamp)?'Está escuro: segure C (☀)':(document.body.classList.contains('touch')?'Toque E · Examinar':'E · Examinar a prova');pr.classList.remove('hidden')}
+    else if(ap){pr.textContent=ap.txt;pr.classList.remove('hidden')}
     else if(moitaPerto()&&!P.hid){pr.textContent='Segure ↓ para se esconder';pr.classList.remove('hidden')}else pr.classList.add('hidden');
     if(K.act&&!K._a){K._a=1;act()}if(!K.act)K._a=0}
   else if(state==='dialog'&&SC){updPlayer(dt*0);}
   if(state==='play'||state==='dialog'||state==='idx')render(dt)}
-function act(){const e=nearEv();if(!e)return;if(SC.escuro&&!K.lamp){toast('Está escuro demais. Segure C para acender a lamparina.');return}collect(e.id)}
+function act(){const e=nearEv();if(!e){aAct();return}if(SC.escuro&&!K.lamp){toast('Está escuro demais. Segure C para acender a lamparina.');return}collect(e.id)}
 function collect(id){state='modal';audio();tone(660,.12,.06,'triangle');setTimeout(()=>tone(880,.18,.06,'triangle'),110);
   S.ev[id]=1;pts(100);hudUp();
   ov('<p class="src">PROVA '+nEv()+' DE '+NEV+' · +100 pontos</p>'+evHtml(id)+'<button class="btn" id="ok">Guardar no caderno</button>');
@@ -428,7 +482,7 @@ function quiz(){let i=0,ok=0;const Q=D.QUIZ;
   show()}
 const PAT=sc=>sc>=3400?'Editor(a)-chefe da Gazeta':sc>=2800?'Redator(a) crítico(a)':sc>=2000?'Repórter investigativo(a)':'Foca em formação';
 function enviar(){if(S.sent)return;S.sent=true;save();try{if(typeof SHEETS_URL==='undefined'||!SHEETS_URL)return;const q=S.quiz||{ok:0,total:5};
-  fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({atividade:'Caso 8 · A Honra do Sertão',nome:S.nome,turma:S.turma,acertos:q.ok,total:q.total,pct:Math.round(q.ok/q.total*100),abertas:'Aprendizagem: '+(window.Resumo?JSON.stringify(Resumo.dados(D,S)):'')+' · Servidor2026: '+(S.real?S.real.pts+'pts/'+S.real.acertos+(S.real.pulou?' (pulou)':''):'nao')+' · Pontos: '+S.score+' · Provas: '+nEv()+'/'+NEV+' · Tese: '+S.vk+' · Réplica: '+S.rep})}).catch(()=>{})}catch(e){}}
+  fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({atividade:'Caso 8 · A Honra do Sertão',nome:S.nome,turma:S.turma,acertos:q.ok,total:q.total,pct:Math.round(q.ok/q.total*100),abertas:'Aprendizagem: '+(window.Resumo?JSON.stringify(Resumo.dados(D,S)):'')+' · Servidor2026: '+(S.real?S.real.pts+'pts/'+S.real.acertos+(S.real.pulou?' (pulou)':''):'nao')+' · Areia: '+(S.areia&&S.areia.a?'abriu'+(S.areia.q?'/arquivo':''):'nao')+' · Pontos: '+S.score+' · Provas: '+nEv()+'/'+NEV+' · Tese: '+S.vk+' · Réplica: '+S.rep})}).catch(()=>{})}catch(e){}}
 function fimJogo(){S.finished=true;save();enviar();const cs=new Set();Object.keys(S.ev).forEach(id=>D.EV[id].cons.forEach(c=>cs.add(c)));
   ov(logo()+'<h2>Edição encerrada</h2><p><b>'+esc(PAT(S.score))+'</b> · '+S.score+' pontos</p><p>Provas reunidas: <b>'+nEv()+'/'+NEV+'</b> · Tese: <b>'+esc((D.TESES.find(v=>v.k===S.vk)||{}).tit||'')+'</b> · Quiz: <b>'+S.quiz.ok+'/'+S.quiz.total+'</b></p>'+
    (window.Resumo?Resumo.html(D,S,["O que significa dizer que Inocência é um romance regionalista, e que sertão ele mostra?", "Que papel têm a honra do pai e o controle sobre a filha no destino da heroína?", "Como o personagem Meyer e o Cirino mostram o sertão visto por quem chega de fora?"]):'<h3>O que você aprendeu a ver</h3><p>'+chips([...cs])+'</p>')+'<p>O Regionalismo mostra paisagens, costumes e uma moral de honra do interior, mas o narrador escreve a partir da Corte e da ciência. A pergunta de fundo é <i>quem tem a palavra sobre o sertão: quem vive nele ou quem o descreve de fora?</i></p>'+
