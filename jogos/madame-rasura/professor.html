@@ -9,16 +9,20 @@
 <p>Jogo de perseguição. Um ladrão da quadrilha foge pelas obras; o aluno descobre o destino por pistas literárias, identifica o ladrão pela <b>figura de linguagem</b> e devolve o objeto roubado ao livro certo. Cada caso leva cerca de 25 minutos, e a rota muda.</p>
 <h2>Habilidades</h2>
 <ul><li><b>EM13LP49:</b> perceber recursos expressivos (figuras de linguagem, sátira).</li><li><b>EM13LP48:</b> relacionar obras, autores e épocas.</li><li><b>EM13LP52:</b> ler criticamente obras da literatura brasileira, com atenção a quem tem voz nelas.</li></ul>
-<h2>As duas paradas prontas</h2>
+<h2>As quatro paradas com jogo</h2><p>Cada caso sorteia duas, começando pelas que o aluno ainda não jogou.</p>
 <p><b>Duelo de sátira (Gregório de Matos).</b> Briga em verso: a resposta certa rima com a provocação e muda o sentido dela. Quem perde aprende o verso. Os versos do duelo são invenção do jogo; o trecho citado no fim é do poeta.</p>
 <p><b>A travessia (<i>Úrsula</i>).</b> O aluno guia três pessoas até um quilombo e recupera três memórias de Susana. Luzia, Tomé e Dona Rosa são invenção do jogo. <b>No romance, Susana se recusa a fugir</b>, porque é inocente, e acaba presa; vale discutir essa escolha. A violência não é mostrada: quem é visto volta ao último esconderijo.</p>
+<p><b>O herói que muda de forma (<i>Macunaíma</i>).</b> Da mata a São Paulo, o aluno escolhe entre herói, formiga, papagaio e onça e recolhe palavras de várias origens. No fim, “traduz” a fala empolada do gigante e adequa uma frase popular à linguagem formal: é variação linguística, a partir da “Carta pras Icamiabas”. As quatro formas, o caminho e as falas do gigante são recriação do jogo.</p>
+<p><b>A oficina do verso (Olavo Bilac).</b> Blocos de sílabas formam decassílabos com rima ABBA. O quarteto sai perfeito na forma e sem sentido, de propósito: o jogo pergunta o que falta a ele. As palavras começam por consoante para evitar a elisão (o encontro de vogais), que vale explicar em aula.</p>
 <h2>Gabarito: quem fala como</h2><div id="s"></div>
 <h2>Gabarito: para onde a pista leva</h2><div id="l"></div>
 <h2>Gabarito: duelo de sátira</h2><div id="d"></div>
+<h2>Gabarito: o gigante de <i>Macunaíma</i></h2><div id="g"></div>
+<h2>Origem das palavras</h2><div id="p"></div>
 <h2>Depois do jogo</h2>
-<ol><li>O que muda quando é Susana, e não um narrador de fora, quem conta a travessia?</li><li>Por que uma sátira copiada à mão incomodava tanto os poderosos?</li><li>Em duplas, criem um novo ladrão, com uma figura de linguagem que ainda não apareceu.</li></ol>
+<ol><li>O que muda quando é Susana, e não um narrador de fora, quem conta a travessia?</li><li>Por que uma sátira copiada à mão incomodava tanto os poderosos?</li><li>Por que Mário de Andrade ri de quem fala de um jeito e escreve de outro?</li><li>Reescrevam o quarteto do jogo de Bilac até ele dizer alguma coisa, sem perder as dez sílabas.</li><li>Em duplas, criem um novo ladrão, com uma figura de linguagem que ainda não apareceu.</li></ol>
 <p>Para a planilha vão: nome, turma, acertos, ladrão, pontos e rota. Confira os trechos entre aspas na edição da escola antes de usar em prova.</p>
 </main><script src="dados.js"></script><script>
 const T=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(l=>'<tr>'+l.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>',$=i=>document.getElementById(i);
-$('s').innerHTML=T(['Personagem','Figura','Falas'],Object.values(SUSP).map(s=>[s.n,s.fn,s.falas.join('\n')]));$('l').innerHTML=T(['Destino','Pistas'],Object.values(LUG).map(l=>[l.n+'\n'+l.o,l.pistas.join('\n')]));$('d').innerHTML=T(['Provocação','Resposta','Por quê'],VERSOS.map(v=>[v.a+'\n\n'+v.m,v.r,v.tec+': '+v.x]));
+$('s').innerHTML=T(['Personagem','Figura','Falas'],Object.values(SUSP).map(s=>[s.n,s.fn,s.falas.join('\n')]));$('l').innerHTML=T(['Destino','Pistas'],Object.values(LUG).map(l=>[l.n+'\n'+l.o,l.pistas.join('\n')]));$('d').innerHTML=T(['Provocação','Resposta','Por quê'],VERSOS.map(v=>[v.a+'\n\n'+v.m,v.r,v.tec+': '+v.x]));$('g').innerHTML=T(['Fala','Resposta','Explicação'],GIGANTE.map(g=>[g.f,g.o[0],g.e]));$('p').innerHTML=T(['Palavra','Origem','Sentido'],PALAVRAS.map(p=>[p.p,ORIG[p.o],p.s]));
 </script></body></html>
