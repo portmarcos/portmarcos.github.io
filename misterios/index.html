@@ -174,6 +174,7 @@ footer a{color:var(--muted)}
         <p style="margin-top:10px"><a href="caso-poetas/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 10, A Pedra, a Rosa e o Retrato (Poesia modernista pós-30) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-prosa/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 11, A Língua que Mergulha (Prosa modernista pós-45) — BNCC, plano, gabarito e atividades ▸</a></p>
         <p style="margin-top:10px"><a href="caso-retirantes/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 12, A Estrada dos Retirantes (crossover de quatro obras) — BNCC, plano de 50 minutos, gabarito e teste das cenas ▸</a></p>
+        <p style="margin-top:10px"><a href="caso-policarpo/professor.html" style="color:var(--amber2);font-family:'Special Elite'">📘 Guia do professor: Caso 13, O Requerimento (<i>Triste Fim de Policarpo Quaresma</i>) — BNCC, plano, gabarito e atividades ▸</a></p>
       </div>
       <div class="panel">
         <h3>Habilidades trabalhadas</h3>
@@ -258,7 +259,12 @@ const CASOS = [
     resumo: 'Chico Bento, Fabiano, Severino e Macabéa saem de quatro livros e se encontram na mesma estrada. Caminhe com cada um, devolva as páginas rasgadas e responda: o que a estrada tira, e o que ninguém consegue tirar?',
     tags: ['O Quinze, Vidas Secas', 'Morte e Vida Severina, A Hora da Estrela', 'Crossover', '2º/3º ano EM', '~15 min'],
     save: 'caso_retirantes_v1', capitulos: 6 },
-  { num: 13, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
+  { num: 13, titulo: 'O Requerimento', url: 'caso-policarpo/manuscrito.html',
+    capa: 'caso-policarpo/img/capa.webp',
+    resumo: 'O Doutor Despacho escreve em “burocratês”, e cada frase vira obstáculo para Policarpo Quaresma. Risque a enrolação, salve a safra e descubra quem assina a condenação.',
+    tags: ['Triste Fim de Policarpo Quaresma, de Lima Barreto', 'Pré-Modernismo', '2º/3º ano EM', '4 atos + modo sem fim', '~25 min'],
+    save: 'policarpo_manuscrito_v1', capitulos: 4 },
+  { num: 14, bloqueado: true, titulo: 'Arquivo lacrado', resumo: 'Novas obras, novos suspeitos, novos enigmas.', tags: ['Em preparação'] }
 ];
 
 function lerProgresso(c){
