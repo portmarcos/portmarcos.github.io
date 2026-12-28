@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia do Professor — O Baralho das Épocas</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:Alegreya;font-weight:800;src:url(fontes/alegreya-latin-800-normal.woff2)}@font-face{font-family:'Alegreya Sans';font-weight:500;src:url(fontes/alegreya-sans-latin-500-normal.woff2)}@font-face{font-family:'Alegreya Sans';font-weight:700;src:url(fontes/alegreya-sans-latin-700-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f4ead3;color:#241a12;font:500 18px/1.55 'Alegreya Sans',Candara,sans-serif;padding:28px 18px 70px}main{max-width:820px;margin:auto}h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.1}h1{font-size:2.6rem;margin:.3em 0}h2{margin-top:1.7em}a{color:#7a3b12}table{width:100%;border-collapse:collapse;background:#fbf5e6}td,th{border:1px solid #c9b485;padding:8px 10px;text-align:left;vertical-align:top}blockquote{margin:0;white-space:pre-line;font-family:Alegreya,Georgia,serif}@media print{body{background:#fff}a{color:#000}}
+</style></head>
+<body><main>
+<p><a href="index.html">Jogar</a> · <a href="index.html?teste=1">Testar sem enviar à planilha</a> · <a href="../index.html">Todos os jogos</a></p>
+<h1>O Baralho das Épocas: guia do professor</h1>
+<p>Jogo de cartas de estratégia. O aluno lê um trecho, escolhe a carta que o explica (antítese, carpe diem, voz social…) e recebe na hora o porquê. Ganha quem lê bem e monta bem o baralho. Uma época leva cerca de 15 minutos.</p>
+<h2>Habilidades</h2>
+<ul><li><b>EM13LP49:</b> perceber os recursos expressivos dos gêneros literários.</li><li><b>EM13LP48:</b> identificar assimilações, rupturas e permanências na literatura brasileira.</li><li><b>EM13LP52:</b> analisar obras significativas, considerando o contexto de produção.</li></ul>
+<h2>Em sala</h2>
+<ol><li><b>Combine um código da turma</b>, como 2INFO. Com o mesmo código, o mapa é igual para todos, e dá para comparar os caminhos.</li><li><b>Em duplas funciona melhor:</b> um lê o trecho em voz alta, o outro defende a carta. Só depois jogam.</li><li><b>Níveis:</b> leitura calma (com pista na carta), atenta e crítica (sem ajuda).</li><li><b>No fim:</b> a Antologia de cada aluno serve de revisão, e a tela final traz uma proposta de escrita e as leituras para rever.</li></ol>
+<p>Para a planilha vão: nome, turma, acertos, erros, pontos, páginas restauradas, nível e código.</p>
+<h2>Gabarito das leituras</h2><div id="g"></div>
+<h2>Resumo Pronto: verdade ou mentira</h2><div id="v"></div>
+<h2>O que é do livro e o que é do jogo</h2>
+<p>Os trechos são de obras em domínio público e foram conferidos em edições digitais. A grafia varia entre edições, principalmente em Gregório de Matos: <b>confira na edição da escola</b> antes de usar em prova. Os inimigos e as falas do narrador são invenção do jogo. Os encontros recriam cenas a partir de fatos da vida dos autores.</p>
+<p>Obras recentes da linha do tempo, como as de Drummond, Clarice e Leminski, têm direitos autorais. Quando entrarem, será com perguntas e explicações, sem copiar trechos.</p>
+</main>
+<script src="dados.js"></script>
+<script>
+g.innerHTML=EPOCAS.map(e=>'<h3>'+e.n+'</h3><table><tr><th>Trecho</th><th>Leituras que servem</th></tr>'+e.trechos.map(t=>'<tr><td><blockquote>“'+t.t+'”</blockquote><small>'+t.a+'</small></td><td>'+Object.keys(t.k).map(k=>'<b>'+CARTAS[k].n+':</b> '+t.k[k]).join('<br>')+'</td></tr>').join('')+'</table>').join('');
+v.innerHTML=EPOCAS.map(e=>'<h3>'+e.n+'</h3><table>'+e.vf.map(f=>'<tr><td>'+f[0]+'</td><td><b>'+(f[1]?'Verdade.':'Mentira.')+'</b> '+f[2]+'</td></tr>').join('')+'</table>').join('');
+</script></body></html>
