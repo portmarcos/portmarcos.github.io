@@ -89,7 +89,7 @@ clarice:{n:'Rio de Janeiro, 1960',o:'Laços de Família, de Clarice Lispector',e
 vidas:{n:'Caatinga de Alagoas, anos 1930',o:'Vidas Secas, de Graciliano Ramos',e:'Modernismo, 2ª fase',bg:'bg-caatinga',jogo:'vidas',gente:[['fabiano','Fabiano'],['sinhavitoria','Sinhá Vitória']],
  pistas:['Procurava uma família em que só a cachorra tem nome de bicho grande.','Queria um livro que começa e termina com gente andando.','Falou de um homem que pensa muito e quase não consegue dizer nada.','Levou um punhado de sementes, para conferir a conta do patrão.'],
  calmo:['Hum… hum… Aqui só passou o vento.','Contei as galinhas duas vezes. Não falta nenhuma.']},
-drummond:{n:'De Itabira ao Rio, 1930 a 1945',o:'Poemas de Carlos Drummond de Andrade',e:'Modernismo, 2ª fase',bg:'bg-itabira',jogo:'drummond',gente:[['funcionario','O funcionário'],['operaria','A operária']],
+drummond:{n:'De Itabira ao Rio, 1930 a 1945',o:'Poemas de Carlos Drummond de Andrade',e:'Modernismo, 2ª fase',bg:'bg-itabira',jogo:'drummond',gente:[['funcionario','O funcionário'],['operaria40','A operária']],
  pistas:['Procurava uma estrada em que se tropeça sempre na mesma coisa.','Queria saber para onde um tal de José ia marchando.','Falou de um baile em que cada um amava o par errado.','Disse que ia pisar numa flor que nasceu no asfalto.'],
  calmo:['Carimbei papéis a manhã inteira. Ladrão nenhum preencheu formulário.','Na saída da fábrica passa muita gente. Correndo, hoje, ninguém.']},
 cecilia:{n:'Um porto ao luar, 1939',o:'Poemas de Cecília Meireles',e:'Modernismo, 2ª fase',bg:'bg-luar',jogo:'cecilia',gente:[['barqueiro','O barqueiro'],['mestra','A professora']],
