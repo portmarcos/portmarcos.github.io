@@ -11,7 +11,7 @@ rasura:{n:'Madame Rasura',f:'elipse',fn:'Elipse',chefe:1,d:'A chefe. Come as pal
 window.FIG={metafora:['Metáfora','Diz que uma coisa é outra, sem “como”.'],antitese:['Antítese','Põe opostos lado a lado.'],ironia:['Ironia','Diz uma coisa para dar a entender o contrário.'],hiperbole:['Hipérbole','Exagera de propósito.'],comparacao:['Comparação','Aproxima com “como”, “que nem”, “tal qual”.'],elipse:['Elipse','Omite uma palavra que dá para adivinhar.']};
 /* pistas: da mais difícil para a mais fácil */
 window.LUG={
-pasargada:{n:'Pasárgada, fora de qualquer mapa',o:'Vou-me embora pra Pasárgada, de Manuel Bandeira',e:'Modernismo, 1ª fase',bg:'bg-pasargada',jogo:'pasargada',gente:[['viajante','O viajante'],['carteiro','O carteiro perdido']],
+pasargada:{n:'Pasárgada, fora de qualquer mapa',o:'Poemas de Manuel Bandeira',e:'Modernismo, 1ª fase',bg:'bg-pasargada',jogo:'pasargada',gente:[['viajante','O viajante'],['carteiro','O carteiro perdido']],
  pistas:['Procurava um lugar que nenhum navio encontra, porque foi feito só de desejo.','Queria morar num reino onde ele fosse íntimo de quem manda.','Falou de um poeta doente que sonhou com bicicleta, burro bravo e banho de mar.','Perguntou o caminho de uma antiga cidade persa que virou poema de Manuel Bandeira.'],
  calmo:['Aqui só entra quem está cansado da vida lá fora. Ladrão, não vi.','Ando há dias com esta carta. O endereço diz só: “lá, onde tudo é melhor”.']},
 salvador:{n:'Salvador, século XVII',o:'Poemas de Gregório de Matos',e:'Barroco',bg:'bg-salvador',jogo:'duelo',gente:[['copista','O copista'],['vendedora','A vendedora']],
