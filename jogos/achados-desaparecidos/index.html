@@ -39,6 +39,8 @@ const KEY='achados_menino_fogo_v1';
 let SAVE={freed:{},sparks:0,started:false};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o&&typeof o==='object')SAVE=Object.assign(SAVE,o)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}}
+function ganha(n){S.lvlSparks+=n;SAVE.sparks+=n;save()} /* a gema entra na conta na hora, mesmo sem vencer a fase */
+if(SAVE.started&&!SAVE.pres){SAVE.sparks+=50} SAVE.pres=1; /* devolve as 50 gemas que o Kelvin perdeu */
 const nFreed=()=>MUNDOS.filter(m=>SAVE.freed[m.id]).length;
 
 /* ---------- mundos ---------- */
@@ -89,7 +91,7 @@ const SUSP=[['maima','Maimã'],['luyesus','Luyesus'],['divanilrra','Divanilrra']
 const livre=i=>i===0||!!SAVE.freed[MUNDOS[i-1].id]||!!SAVE.freed[MUNDOS[i].id];
 function vaiFase(i){if(livre(i))startLevel(MUNDOS[i]);else{S.trava=S.t;SFX.hit()}}
 function abrePorta(){const m=S.L.m,o=SUSP.filter(z=>z[0]!==m.bossT);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}const l=[...o.slice(0,2),SUSP.find(z=>z[0]===m.bossT)];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}S.porta={l,sel:0,err:-1,msg:''};S.scene='porta';K.l=K.r=K.j=K.f=0;SFX.pick()}
-function acusa(i){const d=S.porta;if(!d||S.scene!=='porta')return;d.sel=i;if(d.l[i][0]===S.L.m.bossT){S.L.aberta=1;S.scene='play';S.porta=null;S.lvlSparks+=5;S.msg={t:'É ele mesmo: '+S.L.m.boss+'!',s:'A porta abriu. Entre e salve '+S.L.m.amigo+'!',tm:3};if(/^(Maimã)$/.test(S.L.m.boss))S.msg.t='Foi a Maimã!';else S.msg.t='Foi o '+S.L.m.boss+'!';SFX.win()}else{d.err=i;d.msg='Não foi. Leia as pistas de novo!';SFX.hit()}}
+function acusa(i){const d=S.porta;if(!d||S.scene!=='porta')return;d.sel=i;if(d.l[i][0]===S.L.m.bossT){S.L.aberta=1;S.scene='play';S.porta=null;ganha(5);S.msg={t:'É ele mesmo: '+S.L.m.boss+'!',s:'A porta abriu. Entre e salve '+S.L.m.amigo+'!',tm:3};if(/^(Maimã)$/.test(S.L.m.boss))S.msg.t='Foi a Maimã!';else S.msg.t='Foi o '+S.L.m.boss+'!';SFX.win()}else{d.err=i;d.msg='Não foi. Leia as pistas de novo!';SFX.hit()}}
 
 /* ---------- entrada ---------- */
 const K={l:0,r:0,j:0,jp:0,f:0,fp:0,en:0};
@@ -254,7 +256,7 @@ function updPlay(dt){
   /* checkpoint */
   if(L.cp&&!L.cp.got&&P.x>L.cp.x){L.cp.got=1;SFX.pick();S.msg={t:'Ponto salvo!',s:'Se o fogo apagar, você volta aqui.',tm:1.6}}
   /* gemas */
-  for(const gm of L.gems)if(!gm.got&&Math.abs(gm.x-P.x)<28&&Math.abs(gm.y-(P.y-28))<34){gm.got=1;S.lvlSparks++;SFX.gem();for(let i=0;i<6;i++)S.parts.push({x:gm.x,y:gm.y,vx:(Math.random()-.5)*160,vy:-Math.random()*160,life:.4,col:'#ffd24a',r:2.5})}
+  for(const gm of L.gems)if(!gm.got&&Math.abs(gm.x-P.x)<28&&Math.abs(gm.y-(P.y-28))<34){gm.got=1;ganha(1);SFX.gem();for(let i=0;i<6;i++)S.parts.push({x:gm.x,y:gm.y,vx:(Math.random()-.5)*160,vy:-Math.random()*160,life:.4,col:'#ffd24a',r:2.5})}
   /* linhas verdes: jogam para o alto */
   for(const pd of L.pads){pd.t=Math.max(0,pd.t-dt);if(P.on&&P.x>pd.x&&P.x<pd.x+pd.w&&pd.t<=0){pd.t=.5;P.vy=-1050;P.on=false;P.coy=0;P.plat=null;P.up=.7;tone(300,.3,'sawtooth',.06,700)}}
   /* pistas e porta */
@@ -293,7 +295,7 @@ function updPlay(dt){
   if(Math.random()<dt*14)S.parts.push({x:P.x+(Math.random()-.5)*14,y:P.y-52,vx:(Math.random()-.5)*30,vy:-60-Math.random()*60,life:.45,col:Math.random()<.5?'#ff9a2a':'#ffd24a',r:3,g:-80});
   /* menu */
 }
-function killEn(e){e.dead=1;e.td=S.t;SFX.burn();S.lvlSparks++;for(let i=0;i<10;i++)S.parts.push({x:e.x,y:(e.cy||G)-16,vx:(Math.random()-.5)*220,vy:-Math.random()*220,life:.5,col:'#ffa040',r:3})}
+function killEn(e){e.dead=1;e.td=S.t;SFX.burn();ganha(1);for(let i=0;i<10;i++)S.parts.push({x:e.x,y:(e.cy||G)-16,vx:(Math.random()-.5)*220,vy:-Math.random()*220,life:.5,col:'#ffa040',r:3})}
 function burnTuft(t){const B=S.B;B.tufts=B.tufts.filter(x=>x!==t);SFX.burn();for(let i=0;i<16;i++)S.parts.push({x:t.x+(Math.random()-.5)*t.w,y:t.y-Math.random()*t.h,vx:(Math.random()-.5)*160,vy:-Math.random()*200,life:.7,col:Math.random()<.5?'#ff7a2a':'#ffd24a',r:3.5,g:-40})}
 
 /* ---------- chefes ---------- */
@@ -437,7 +439,7 @@ function hitC(p){const P=S.P;return Math.hypot(p.x-P.x,p.y-(P.y-26))<p.r+16&&P.i
 function rectHit(x,y,w,h){const P=S.P;return P.x+P.w/2-4>x&&P.x-P.w/2+4<x+w&&P.y>y&&P.y-P.h<y+h}
 
 function finishLevel(){
-  const m=S.L.m;SAVE.freed[m.id]=1;SAVE.sparks+=S.lvlSparks;for(const k of ['fogo','nuvem'])if(tem(k))poe(k,-1);save();
+  const m=S.L.m;SAVE.freed[m.id]=1;for(const k of ['fogo','nuvem'])if(tem(k))poe(k,-1);save();
   S.lowg=false;
   const falas=AMIGO_FALAS[m.id];
   S.dlg={i:0,ch:0,lines:falas,cur:m,after:()=>{
@@ -494,7 +496,7 @@ function onClick(x,y){
 }
 function abertura(){S.dlg={i:0,ch:0,lines:INTRO,cena:1,cur:null,after:()=>{SAVE.abertura=2;save();S.scene='map'}};S.scene='dialog'}
 function titleGo(mode){
-  if(mode==='new'&&SAVE.started&&nFreed()>0){SAVE={freed:{},sparks:0,started:true};save()}
+  if(mode==='new'&&SAVE.started&&nFreed()>0){SAVE={freed:{},sparks:0,started:true,pres:1};save()}
   SAVE.started=true;save();{const q=MUNDOS.findIndex(m=>!SAVE.freed[m.id]);S.sel=q<0?0:q}
   if(nFreed()===0||SAVE.abertura!==2)abertura();else S.scene='map';
 }
@@ -800,7 +802,7 @@ function drawBoss(){
 function drawHUD(){
   const P=S.P,m=S.L.m;
   for(let i=0;i<maxHp();i++){const x=24+i*30;if(KIT.spr('vida',i<P.hp?0:1,x,60,34))continue;ctx.globalAlpha=i<P.hp?1:.28;drawFlame(x,46,.5,S.t+i);ctx.globalAlpha=1}
-  ctx.font='bold 16px Georgia';ctx.fillStyle='#ffd24a';ctx.textAlign='left';ctx.fillText('◆ '+S.lvlSparks,24,70);
+  ctx.font='bold 16px Georgia';ctx.fillStyle='#ffd24a';ctx.textAlign='left';ctx.fillText('◆ '+SAVE.sparks,24,70);
   ctx.fillStyle='rgba(255,255,255,.85)';ctx.textAlign='right';ctx.fillText(m.nome,W-70,28);{const n=S.L.pistas.filter(z=>z.got).length;ctx.textAlign='left';ctx.fillStyle='rgba(20,10,4,.7)';ctx.fillRect(20,80,118,26);ctx.fillStyle=n===3?'#9aff9a':'#fff2c0';ctx.font='bold 15px Georgia';ctx.fillText('Pistas: '+n+' de 3',30,98);ctx.textAlign='right'}
   ctx.fillStyle='rgba(20,10,4,.7)';ctx.fillRect(W-190,40,120,30);ctx.fillStyle='#ffd24a';ctx.textAlign='center';ctx.font='bold 15px Georgia';ctx.fillText('Voltar ao mapa',W-130,60);
   ctx.textAlign='left';ctx.font='12px Georgia';ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillText('X: fogo · Espaço: pular · M: mapa · N: som',24,H-14);
@@ -846,7 +848,7 @@ function drawLoja(){const l=S.lj,T=S.t;let g=ctx.createLinearGradient(0,0,0,H);g
     ctx.fillStyle='#4a1f10';ctx.font='bold 23px Georgia';ctx.fillText(z.n,cx,274);ctx.fillStyle='#2a1a10';ctx.font='16px Georgia';wrapText(z.d,244,'16px Georgia').forEach((q,j)=>ctx.fillText(q,cx,300+j*20));
     const n=tem(z.k);ctx.fillStyle=n?'#1f6a2a':'#7a5a40';ctx.font='bold 15px Georgia';ctx.fillText(n?'Você tem: '+n+' '+z.u[n>1?1:0]:'Você ainda não tem',cx,392);
     ctx.fillStyle=pode?'#c8391f':'#7d7166';ctx.fillRect(x+36,406,200,38);ctx.fillStyle='#fff';ctx.font='bold 18px Georgia';ctx.fillText('Comprar · ◆ '+z.p,cx,431)});
-  ctx.fillStyle='#fff';ctx.font='bold 19px Georgia';ctx.fillText(l.msg,W/2,492);ctx.font='14px Georgia';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText('Clique para comprar, ou use ← → e Enter. As gemas da fase entram quando você vence o caso.',W/2,518);ctx.textAlign='left'}
+  ctx.fillStyle='#fff';ctx.font='bold 19px Georgia';ctx.fillText(l.msg,W/2,492);ctx.font='14px Georgia';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText('Clique para comprar, ou use ← → e Enter. Cada gema que você pega já entra aqui.',W/2,518);ctx.textAlign='left'}
 function drawAjuda(cam){const c=S.carry;if(c)drawAnjo(S.P.x-cam,S.P.y-88,1.15,S.t);const n=S.nuv;if(n){const x=n.x-cam;if(n.z&&n.t<.8){ctx.save();ctx.lineJoin='round';ctx.strokeStyle='#ffe44a';ctx.lineWidth=10;raioZ(x,n.y+16,n.y+112,9,2);ctx.strokeStyle='#fff';ctx.lineWidth=4;raioZ(x,n.y+16,n.y+112,9,2);ctx.restore()}ctx.save();ctx.globalAlpha=Math.min(1,n.t*5,(1.15-n.t)*4);drawNuvem(x,n.y,1.1,S.t,1);ctx.restore()}
   let hx=162;for(const z of LOJA){const q=tem(z.k);if(!q)continue;ctx.fillStyle='rgba(20,10,4,.7)';ctx.fillRect(hx,72,62,38);ctx.save();if(z.k==='fogo'&&S.fvc>0)ctx.globalAlpha=.35;icone(z.k,hx+22,z.k==='anjo'?93:z.k==='fogo'?96:91,.42);ctx.restore();ctx.fillStyle='#ffd24a';ctx.font='bold 16px Georgia';ctx.textAlign='left';ctx.fillText(z.k==='anjo'?'×'+q:'✓',hx+42,97);hx+=68}}
 function drawMap(){
