@@ -68,7 +68,7 @@ castro:{n:'São Paulo, 1868',o:'O Navio Negreiro, de Castro Alves',e:'Romantismo
 bras:{n:'Chácara em Catumbi, Rio, 1869',o:'Memórias Póstumas de Brás Cubas, de Machado de Assis',e:'Realismo',bg:'bg-bras',gente:[['senhora','A senhora de luto'],['medico','O médico da família']],
  pistas:['Procurava um livro que começa pelo enterro de quem conta a história.','Falou de um emplasto que curaria a tristeza do mundo.','Queria um narrador que conversa com o leitor e implica com ele.','Disse que ia ver um livro dedicado a um verme.'],
  calmo:['Vim ao enterro. Éramos poucos, e nenhum era ladrão.','O paciente morreu. Mesmo assim, não para de falar.']},
-itaguai:{n:'Itaguaí, tempo colonial',o:'O Alienista, de Machado de Assis',e:'Realismo',bg:'bg-itaguai',gente:[['medico','O doutor'],['boticario','O boticário']],
+itaguai:{n:'Itaguaí, tempo colonial',o:'O Alienista, de Machado de Assis',e:'Realismo',bg:'bg-itaguai',jogo:'alienista',gente:[['medico','O doutor'],['boticario','O boticário']],
  pistas:['Procurava uma cidade em que quase todo mundo foi parar no hospício.','Queria saber quem decide o que é normal.','Falou de uma tal Casa Verde.','Perguntou por um médico chamado Simão Bacamarte.'],
  calmo:['O senhor pergunta demais. Interessante… posso anotar isso?','Fale baixo. Aqui, quem pergunta muito é internado.']},
 canudos:{n:'Canudos, Bahia, 1897',o:'Os Sertões, de Euclides da Cunha',e:'Pré-Modernismo',bg:'bg-canudos',jogo:'sertoes',gente:[['vaqueiro','O vaqueiro'],['jornalista','O repórter']],
