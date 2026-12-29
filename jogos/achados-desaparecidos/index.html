@@ -39,7 +39,7 @@ const KEY='achados_menino_fogo_v1';
 const TESTE=!!window.TESTE; /* só na cópia particular do Kelvin: tudo aberto, gemas sem fim e nada gravado */
 let SAVE={freed:{},sparks:0,started:false};
 if(TESTE)SAVE={freed:{},sparks:999,started:true,abertura:2,pres:1,giro:0};else try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o&&typeof o==='object')SAVE=Object.assign(SAVE,o)}catch(e){}
-function save(){if(TESTE){SAVE.sparks=999;return}try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}}
+function save(){if(TESTE){SAVE.sparks=999;return}SAVE.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}if(window.NUVEM)window.NUVEM()}
 function ganha(n){S.lvlSparks+=n;SAVE.sparks+=n;save()} /* a gema entra na conta na hora, mesmo sem vencer a fase */
 if(SAVE.started&&!SAVE.pres){SAVE.sparks+=50} SAVE.pres=1; /* devolve as 50 gemas que o Kelvin perdeu */
 const nFreed=()=>MUNDOS.filter(m=>SAVE.freed[m.id]).length;
@@ -542,7 +542,7 @@ function onKey(code){
   if(S.scene==='end'){if(code==='Enter'||code==='Space'){S.scene='map'}return}
 }
 function onClick(x,y){
-  if(S.scene==='title'){titleGo(SAVE.started&&x>W/2?'cont':(SAVE.started?'new':'new'));return}
+  if(S.scene==='title'){titleGo(SAVE.started?'cont':'new');return}
   if(S.scene==='map'){
     if(TESTE&&x>W-190&&y>H-90&&y<H-50){giraMapa();return}for(let i=0;i<LM().length;i++){const m=LM()[i];if(Math.hypot(x-m.mx,y-m.my)<46){S.sel=i;vaiFase(i);return}}if(Math.abs(x-88)<62&&y>262&&y<404){abreLoja();return}if(x>W-190&&y>H-48)abertura();return}
   if(S.scene==='loja'){if(x>W-190&&y<62){S.scene='map';return}for(let i=0;i<3;i++)if(x>54+i*290&&x<326+i*290&&y>132&&y<456)compra(i);return}
@@ -555,7 +555,6 @@ function onClick(x,y){
 }
 function abertura(){S.dlg={i:0,ch:0,lines:INTRO,cena:1,cur:null,after:()=>{SAVE.abertura=2;save();S.scene='map'}};S.scene='dialog'}
 function titleGo(mode){
-  if(mode==='new'&&SAVE.started&&nFreed()>0){SAVE={freed:{},sparks:0,started:true,pres:1};save()}
   SAVE.started=true;save();{const q=MUNDOS.findIndex(m=>!SAVE.freed[m.id]);S.sel=q<0?0:q}
   if(!TESTE&&(nFreed()===0||SAVE.abertura!==2))abertura();else S.scene='map';
 }
