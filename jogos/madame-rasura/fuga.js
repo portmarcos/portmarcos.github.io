@@ -15,7 +15,7 @@ function jogo(){H.app.innerHTML='<section class="fuga"><div class="tela"><canvas
  const pag=[{x:880,y:G-150,i:0},{x:2990,y:G-150,i:1},{x:4640,y:G-150,i:2}];
  const P={x:90,y:G,vx:0,vy:0,ch:1,dir:1,t:0,esc:0,assob:0};let gr=[{x:20,k:'tome',t:0,y:G,vy:0},{x:-45,k:'rosa',t:0,y:G,vy:0}],seg=1,cam=0,ck=90,pausa=0,pedras=5,ped=null,lua=0,luaT=0,clarao=0,ult=0,preto=0,msg='',mt=0,raf;
  const naMoita=x=>moitas.find(m=>Math.abs(x-m.x)<m.w*.44);const dica=(t,s=4)=>{msg=t;mt=s};
- const dorme=()=>{vivo=false;cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku)};
+ const dorme=()=>{vivo=false;cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku)};H.mata=dorme;
  function comeca(){dica('Espere o vigia virar de costas. Na moita, segure ↓ para esconder todo mundo.',7);ult=performance.now();raf=requestAnimationFrame(q)}
  function q(t){if(!vivo)return;const dt=Math.min(.034,(t-ult)/1000||0);ult=t;if(!pausa&&H.fechado()){up(dt)}des();for(const k in LK)LK[k]=0;raf=requestAnimationFrame(q)}
  const pega=(por)=>{vistos++;H.gasta(2);H.som('no');preto=1.1;dica(por+' Vocês correm de volta ao último esconderijo. −2 horas.',4);P.x=ck;P.y=G;P.vx=P.vy=0;gr[0].x=ck-46;gr[1].x=ck-92;gr.forEach(g=>g.y=G);seg=1;vig.forEach(g=>{g.al=0;g.cha=0;if(Math.abs(g.x-ck)<300){g.x=ck>(g.a+g.b)/2?g.a:g.b;g.dir=ck>(g.a+g.b)/2?-1:1}});clarao=0;luaT=0;if(H.acabou()){dorme();fim(false,{ac,er})}};
