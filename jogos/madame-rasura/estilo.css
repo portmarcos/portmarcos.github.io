@@ -120,3 +120,56 @@ body:has(.pas) #sair{bottom:auto;top:47%}
 @media(max-height:480px){.capa .peq .bt{padding:4px 10px;min-height:32px}}
 body:has(.anel) #sair{top:auto;bottom:10px}
 @media(max-height:480px) and (min-width:560px){.jan .duo{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}.jan .duo img{width:100%;max-height:50vh;object-fit:contain;position:sticky;top:8px}.jan h2{font-size:1.5rem}}
+/* ===== atalhos, bônus, loja, enigmas, Caderno ENEM ===== */
+#dock{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:6px}
+#dock>button{font-weight:700;font-size:13px;line-height:1;font-family:inherit;padding:10px 9px;min-width:62px;border-radius:10px;border:2px solid #6b4a24;background:#f7ead0;color:#3a2410;cursor:pointer;opacity:.92}
+#dock>button:hover,#dock>button:focus-visible{background:#fff6e0;opacity:1}
+#dock>button[hidden]{display:none}
+#dock #sair{position:static;inset:auto;margin:0}
+#bolsa{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);width:300px;max-height:92vh;overflow:auto;background:#f7ead0;color:#3a2410;border:3px solid #6b4a24;border-radius:14px;padding:10px;box-shadow:0 8px 24px #0008}
+#bolsa[hidden]{display:none}#bolsa p{margin:0 0 6px;display:flex;align-items:center;gap:6px;font-weight:700}#bolsa p img{height:26px}
+#bolsa button{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;font-size:13px;line-height:1.25;font-family:inherit;background:#fff8e8;color:#3a2410;border:1px solid #b89560;border-radius:10px;padding:6px 8px;margin-top:5px;cursor:pointer}
+#bolsa button.sem{opacity:.55}#bolsa button b{display:block}#bolsa button img{width:36px;height:38px;object-fit:contain}#bolsa em{font-style:normal;font-weight:700;font-size:12px}
+.moe{position:fixed;right:18px;bottom:18px;z-index:95;display:flex;align-items:center;gap:8px;background:#f7ead0;color:#3a2410;border:2px solid #6b4a24;border-radius:999px;padding:6px 16px 6px 8px;font-weight:800;font-size:18px;pointer-events:none;animation:moe 2.6s both}
+.moe img{height:34px}.moe small{font-weight:600;font-size:13px}
+@keyframes moe{0%{opacity:0;transform:translateY(20px)}12%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+.seg{margin-left:12px;font-weight:700;font-size:14px;line-height:1;font-family:inherit;padding:7px 12px;border-radius:999px;border:0;background:#ffd977;color:#3a2410;cursor:pointer;pointer-events:auto}
+.sebo{position:fixed;inset:0;background:url(img/loja/sebo.webp) center/cover;overflow:auto;display:flex;justify-content:flex-end;align-items:center}
+.prat{width:min(600px,96vw);margin:auto 2vw;background:#f7ead0f2;color:#3a2410;border:3px solid #6b4a24;border-radius:18px;padding:16px 20px;box-shadow:0 12px 40px #0009}
+.prat h2{margin:0 0 4px}.prat p{margin:4px 0}.prat .fl{font-style:italic}.sald{display:flex;align-items:center;gap:8px;font-size:18px}.sald img{height:38px}
+.itens{display:grid;gap:6px;margin:8px 0}
+.itens button{display:grid;grid-template-columns:52px 1fr 104px;gap:12px;align-items:center;text-align:left;font-size:15px;line-height:1.3;font-family:inherit;background:#fff8e8;color:#3a2410;border:2px solid #b89560;border-radius:12px;padding:6px 12px;cursor:pointer}
+.itens button:hover:not(:disabled){background:#fff;border-color:#6b4a24}.itens button:disabled{opacity:.6;cursor:default}
+.itens img{width:50px;height:50px;object-fit:contain}.itens b{display:block}.itens em{font-style:normal;font-weight:800;text-align:right}.itens small{display:block;font-weight:500;font-size:12px}
+.peq{font-size:.88em}
+.enig{display:block;background:#fff3c9;color:#3a2410;border-left:5px solid #a3262b;border-radius:4px 10px 10px 4px;padding:10px 14px;margin:8px 0;font-family:Georgia,serif;font-style:italic;line-height:1.4;text-align:left}
+.lk{background:none;border:0;padding:6px 0;font-weight:700;font-size:14px;font-family:inherit;color:#8c1d22;text-decoration:underline;cursor:pointer}
+.pino.risc{opacity:.42;filter:grayscale(1)}
+.lin.dupla{gap:6px}
+.antes{background:#fff3c9;color:#3a2410;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+details.mais{margin:6px 0}details.mais summary{cursor:pointer;font-weight:700}
+.mcapa{float:right;margin:0 0 6px 10px;background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px;font-family:inherit;color:inherit;opacity:.75;cursor:pointer}
+.luz{outline:4px solid #ffd21f!important;outline-offset:3px}
+.cadl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:12px 0}
+.cadl button{text-align:left;font-size:15px;line-height:1.25;font-family:inherit;padding:9px 12px;border-radius:10px;border:2px solid #b89560;background:#fff8e8;color:#3a2410;cursor:pointer}
+.cadl button span{display:block;font-size:12.5px;margin-top:3px}.cadl button.ok{background:#dfeecb;border-color:#5d8a35}.cadl button:disabled{opacity:.55;cursor:default}
+.pag{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}.pag ul{padding-left:18px;margin:4px 0}.pag p{margin:5px 0}
+@media(max-width:620px){.pag{grid-template-columns:1fr}}
+.base{background:#fff3c9;color:#3a2410;border-radius:10px;padding:9px 13px;line-height:1.45}
+.qst .op{display:grid;gap:6px}.qst .op button{text-align:left}.qst .risc{text-decoration:line-through;opacity:.5}
+@media(max-height:480px){#dock{left:4px;gap:4px}#dock>button{padding:8px 6px;min-width:54px;font-size:12px}#bolsa{width:270px}#bolsa button{padding:3px 7px;margin-top:3px}.prat{padding:8px 12px}.itens{grid-template-columns:1fr 1fr}.itens button{grid-template-columns:34px 1fr;font-size:12.5px;padding:5px 8px}.itens img{width:34px;height:36px}.itens em{grid-column:2;text-align:left}}
+.cabl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cabl h2{flex:1;margin:0;min-width:180px}.itens button{padding:4px 12px}.itens img{height:44px}.prat .fl{font-size:.92em}.prat .peq{font-size:.82em}
+@media(max-height:480px){.cabl h2{font-size:1.1rem}.sald{font-size:14px}.sald img{height:24px}.cabl .bt{padding:5px 10px;min-height:0}.prat p.fl{display:none}.itens{margin:4px 0}.itens button{grid-template-columns:34px 1fr 74px;padding:3px 8px;font-size:12px;line-height:1.2}.itens em{grid-column:3;text-align:right}.itens img{height:32px}}
+#dock #sair{font-size:13px;color:#3a2410;background:#f7ead0;box-shadow:none;padding:10px 9px;border-radius:10px}
+@media(min-width:901px){body:has(#dock) .mcapa{display:none}}
+@media(max-width:900px){body:has(#modal:not(.fora)) #dock{display:none}}
+@media(max-height:480px){#dock #sair{font-size:12px;padding:8px 6px}}
+.op .risc{text-decoration:line-through;opacity:.5}
+.moe{right:auto;left:50%;margin-left:-75px}
+.qst .op button i{font-style:normal;font-weight:800;margin-right:8px}
+.mt{margin:4px 0 8px}
+body:has(#dock) .trib .esc{padding-left:88px}body:has(#dock) .torre .vit{padding-left:84px}
+@media(max-height:480px){body:has(#dock) .trib .esc{padding-left:66px}body:has(#dock) .torre .vit{padding-left:66px}}
+.torre #gr{background:none;padding:0;border-radius:0;box-shadow:none;color:#fff}
+@media(max-height:480px){body:has(#dock) .torre .vit button{width:15.5vw;height:42vh}.torre #gr{font-size:1.5rem}}
+@media(max-height:480px){#bolsa button{font-size:12px;line-height:1.2;grid-template-columns:30px 1fr auto}#bolsa button img{width:28px;height:30px}#bolsa{padding:7px 9px}body:has(#dock) .duel:not(.trib) .esc{padding-left:66px}}
