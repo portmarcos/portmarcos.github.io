@@ -36,9 +36,10 @@ const SFX={jump:()=>tone(320,.16,'square',.06,320),shot:()=>tone(560,.1,'sawtoot
 
 /* ---------- salvamento ---------- */
 const KEY='achados_menino_fogo_v1';
+const TESTE=!!window.TESTE; /* só na cópia particular do Kelvin: tudo aberto, gemas sem fim e nada gravado */
 let SAVE={freed:{},sparks:0,started:false};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o&&typeof o==='object')SAVE=Object.assign(SAVE,o)}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}}
+if(TESTE)SAVE={freed:{},sparks:999,started:true,abertura:2,pres:1};else try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o&&typeof o==='object')SAVE=Object.assign(SAVE,o)}catch(e){}
+function save(){if(TESTE){SAVE.sparks=999;return}try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}}
 function ganha(n){S.lvlSparks+=n;SAVE.sparks+=n;save()} /* a gema entra na conta na hora, mesmo sem vencer a fase */
 if(SAVE.started&&!SAVE.pres){SAVE.sparks+=50} SAVE.pres=1; /* devolve as 50 gemas que o Kelvin perdeu */
 const nFreed=()=>MUNDOS.filter(m=>SAVE.freed[m.id]).length;
@@ -88,7 +89,7 @@ const PISTAS={
  franca:['Apareceu uma placa que ninguém tinha colocado.','O desenho da placa aconteceu de verdade!','Ele é criança, mas a pegada é de metal.'],
  china:['Por aqui, todo mundo ficou leve e pulou alto.','Alguém viu uma luz descendo do céu.','Ele joga luas que vão e voltam.']};
 const SUSP=[['maima','Maimã'],['luyesus','Luyesus'],['divanilrra','Divanilrra'],['davital','Davital'],['lua','Menino da Lua']];
-const livre=i=>i===0||!!SAVE.freed[MUNDOS[i-1].id]||!!SAVE.freed[MUNDOS[i].id];
+const livre=i=>TESTE||i===0||!!SAVE.freed[MUNDOS[i-1].id]||!!SAVE.freed[MUNDOS[i].id];
 function vaiFase(i){if(livre(i))startLevel(MUNDOS[i]);else{S.trava=S.t;SFX.hit()}}
 function abrePorta(){const m=S.L.m,o=SUSP.filter(z=>z[0]!==m.bossT);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}const l=[...o.slice(0,2),SUSP.find(z=>z[0]===m.bossT)];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}S.porta={l,sel:0,err:-1,msg:''};S.scene='porta';K.l=K.r=K.j=K.f=0;SFX.pick()}
 function acusa(i){const d=S.porta;if(!d||S.scene!=='porta')return;d.sel=i;if(d.l[i][0]===S.L.m.bossT){S.L.aberta=1;S.scene='play';S.porta=null;ganha(5);S.msg={t:'É ele mesmo: '+S.L.m.boss+'!',s:'A porta abriu. Entre e salve '+S.L.m.amigo+'!',tm:3};if(/^(Maimã)$/.test(S.L.m.boss))S.msg.t='Foi a Maimã!';else S.msg.t='Foi o '+S.L.m.boss+'!';SFX.win()}else{d.err=i;d.msg='Não foi. Leia as pistas de novo!';SFX.hit()}}
@@ -197,7 +198,7 @@ function updAjuda(dt){const P=S.P,L=S.L;
   if(P.on&&P.y===G&&!S.B){const a=S.rast||(S.rast=[]);if((!a.length||Math.abs(a[a.length-1]-P.x)>60)&&L.segs.some(q=>P.x>q[0]+30&&P.x<q[1]-30)&&!L.spikes.some(q=>P.x>q.x-45&&P.x<q.x+q.w+45)){a.push(P.x);if(a.length>60)a.shift()}}
   return false}
 function hurt(dmg=1,kx=0){
-  const P=S.P;if(P.inv>0||S.over||S.carry)return;
+  const P=S.P;if(P.inv>0||S.over||S.carry||S.imune)return;
   if(tem('anjo')>0){anjoVem();return}
   P.hp-=dmg;P.inv=1.5;P.hitT=S.t;P.vy=-380;P.vx=(kx||-P.face)*220;S.shake=.25;SFX.hit();
   for(let i=0;i<12;i++)S.parts.push({x:P.x,y:P.y-26,vx:(Math.random()-.5)*260,vy:-Math.random()*240,life:.6,col:'#ff7a2a',r:3});
@@ -249,7 +250,7 @@ function updPlay(dt){
   if(P.on&&Math.abs(P.vx)>60){P.run+=Math.abs(P.vx)*dt/22}else if(!P.on)P.run+=dt*3;else P.run=0;
   if(P.inv>0)P.inv-=dt;
   if(P.y>H+80&&tem('anjo')>0&&!S.carry){anjoVem();return}
-  if(P.y>H+80){P.hp-=1;if(P.hp<=0){S.over=true;S.overT=1.0;S.msg={t:'O fogo do Kelvin apagou!',s:'Calma, o fogo volta a acender no último ponto salvo.',tm:2.2}}else{respawn(false);S.msg={t:'Cuidado com os buracos!',s:'',tm:1.4}}return}
+  if(P.y>H+80){if(!S.imune)P.hp-=1;if(P.hp<=0){S.over=true;S.overT=1.0;S.msg={t:'O fogo do Kelvin apagou!',s:'Calma, o fogo volta a acender no último ponto salvo.',tm:2.2}}else{respawn(false);S.msg={t:'Cuidado com os buracos!',s:'',tm:1.4}}return}
   /* tiro */
   P.fcd-=dt;
   if((K.fp||K.f)&&P.fcd<=0&&!(P.frz>0)){P.fcd=.34;S.shots.push({x:P.x+P.face*18,y:P.y-30,vx:P.face*540,vy:0,life:1.1,r:9});SFX.shot()}
@@ -492,13 +493,14 @@ function onClick(x,y){
   if(S.scene==='porta'){for(let i=0;i<3;i++)if(x>130+i*240&&x<350+i*240&&y>250&&y<480)acusa(i);return}
   if(S.scene==='dialog'&&S.dlg&&S.dlg.cena&&x>W-150&&y<50){const a=S.dlg.after;S.dlg=null;a();return}
   if(S.scene==='dialog'||S.scene==='card'||S.scene==='end'){if(S.scene==='card')afterCard();else if(S.scene==='end')S.scene='map';else K.en=1;return}
+  if(TESTE&&S.scene==='play'&&!S.over&&!S.carry&&y>H-46)for(let i=0;i<BT.length;i++)if(x>btX(i)&&x<btX(i)+BT[i].w){BT[i].f();SFX.pick();return}
   if(S.scene==='play'&&x>W-190&&y>38&&y<74)onKey('KeyM');
 }
 function abertura(){S.dlg={i:0,ch:0,lines:INTRO,cena:1,cur:null,after:()=>{SAVE.abertura=2;save();S.scene='map'}};S.scene='dialog'}
 function titleGo(mode){
   if(mode==='new'&&SAVE.started&&nFreed()>0){SAVE={freed:{},sparks:0,started:true,pres:1};save()}
   SAVE.started=true;save();{const q=MUNDOS.findIndex(m=>!SAVE.freed[m.id]);S.sel=q<0?0:q}
-  if(nFreed()===0||SAVE.abertura!==2)abertura();else S.scene='map';
+  if(!TESTE&&(nFreed()===0||SAVE.abertura!==2))abertura();else S.scene='map';
 }
 function afterCard(){
   S.card=null;{const q=MUNDOS.findIndex(m=>!SAVE.freed[m.id]);if(q>=0)S.sel=q}
@@ -849,6 +851,12 @@ function drawLoja(){const l=S.lj,T=S.t;let g=ctx.createLinearGradient(0,0,0,H);g
     const n=tem(z.k);ctx.fillStyle=n?'#1f6a2a':'#7a5a40';ctx.font='bold 15px Georgia';ctx.fillText(n?'Você tem: '+n+' '+z.u[n>1?1:0]:'Você ainda não tem',cx,392);
     ctx.fillStyle=pode?'#c8391f':'#7d7166';ctx.fillRect(x+36,406,200,38);ctx.fillStyle='#fff';ctx.font='bold 18px Georgia';ctx.fillText('Comprar · ◆ '+z.p,cx,431)});
   ctx.fillStyle='#fff';ctx.font='bold 19px Georgia';ctx.fillText(l.msg,W/2,492);ctx.font='14px Georgia';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText('Clique para comprar, ou use ← → e Enter. Cada gema que você pega já entra aqui.',W/2,518);ctx.textAlign='left'}
+/* botões do modo teste, no chão da fase */
+const BT=[{w:138,t:()=>'Ir ao chefe',f:()=>{const L=S.L;if(S.B)return;L.aberta=1;L.pistas.forEach(q=>q.got=1);S.P.x=L.bossX+130;S.P.y=G;S.P.vx=S.P.vy=0;S.cam=L.bossX;S.msg=null}},
+ {w:138,t:()=>'Ir à porta',f:()=>{const L=S.L;if(S.B)return;L.pistas.forEach(q=>q.got=1);S.P.x=L.porta-190;S.P.y=G;S.P.vx=S.P.vy=0}},
+ {w:176,t:()=>'Tomar dano: '+(S.imune?'NÃO':'SIM'),f:()=>{S.imune=!S.imune}},{w:138,t:()=>'Vida cheia',f:()=>{S.P.hp=maxHp()}}];
+function btX(i){let x=338;for(let k=0;k<i;k++)x+=BT[k].w+8;return x}
+function drawTeste(){if(!TESTE)return;ctx.textAlign='center';BT.forEach((b,i)=>{const x=btX(i);ctx.fillStyle='rgba(40,16,70,.92)';ctx.fillRect(x,H-44,b.w,32);ctx.strokeStyle='#c9a2ff';ctx.lineWidth=2;ctx.strokeRect(x,H-44,b.w,32);ctx.fillStyle='#fff';ctx.font='bold 15px Georgia';ctx.fillText(b.t(),x+b.w/2,H-23)});ctx.textAlign='left'}
 function drawAjuda(cam){const c=S.carry;if(c)drawAnjo(S.P.x-cam,S.P.y-88,1.15,S.t);const n=S.nuv;if(n){const x=n.x-cam;if(n.z&&n.t<.8){ctx.save();ctx.lineJoin='round';ctx.strokeStyle='#ffe44a';ctx.lineWidth=10;raioZ(x,n.y+16,n.y+112,9,2);ctx.strokeStyle='#fff';ctx.lineWidth=4;raioZ(x,n.y+16,n.y+112,9,2);ctx.restore()}ctx.save();ctx.globalAlpha=Math.min(1,n.t*5,(1.15-n.t)*4);drawNuvem(x,n.y,1.1,S.t,1);ctx.restore()}
   let hx=162;for(const z of LOJA){const q=tem(z.k);if(!q)continue;ctx.fillStyle='rgba(20,10,4,.7)';ctx.fillRect(hx,72,62,38);ctx.save();if(z.k==='fogo'&&S.fvc>0)ctx.globalAlpha=.35;icone(z.k,hx+22,z.k==='anjo'?93:z.k==='fogo'?96:91,.42);ctx.restore();ctx.fillStyle='#ffd24a';ctx.font='bold 16px Georgia';ctx.textAlign='left';ctx.fillText(z.k==='anjo'?'×'+q:'✓',hx+42,97);hx+=68}}
 function drawMap(){
@@ -860,7 +868,7 @@ function drawMap(){
   if(rm){const g2=ctx.createLinearGradient(0,0,0,100);g2.addColorStop(0,'rgba(8,16,36,.85)');g2.addColorStop(1,'rgba(8,16,36,0)');ctx.fillStyle=g2;ctx.fillRect(0,0,W,100)}
   const ft=(t,x,y)=>{ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='rgba(6,14,30,.92)';ctx.strokeText(t,x,y);ctx.fillText(t,x,y)};
   ctx.textAlign='center';ctx.fillStyle='#ffd24a';ctx.font='bold 34px Georgia';ft('Onde estão os amigos do Kelvin Fogo?',W/2,50);
-  ctx.fillStyle='#cfe4ff';ctx.font='16px Georgia';ft('Siga os casos em ordem: 1, 2, 3, 4 e 5',W/2,76);
+  ctx.fillStyle='#cfe4ff';ctx.font='16px Georgia';ft(TESTE?'MODO TESTE: escolha qualquer país. Nada fica gravado!':'Siga os casos em ordem: 1, 2, 3, 4 e 5',W/2,76);
   ctx.save();ctx.setLineDash([4,12]);ctx.lineCap='round';ctx.lineWidth=5;ctx.strokeStyle='rgba(180,40,20,.8)';ctx.beginPath();MUNDOS.forEach((m,i)=>i?ctx.lineTo(m.mx,m.my):ctx.moveTo(m.mx,m.my));ctx.stroke();ctx.restore();
   MUNDOS.forEach((m,i)=>{
     const sel=i===S.sel,fr=SAVE.freed[m.id],r=sel?44+Math.sin(S.t*6)*2:40;
@@ -925,7 +933,7 @@ function render(){
     const L=S.L,cam=S.cam;
     drawBG(L.m,cam,S.t);drawGround(L,cam);drawPlats(L,cam);drawPorta(L,cam);drawGems(L,cam);drawEnemies(L,cam);drawBoss();drawPlayer();
     for(const s of S.shots){const x=s.x-cam;if(KIT.spr('fogo-bola',S.t*14,x,s.y+13,30,s.vx<0?-1:1))continue;ctx.fillStyle='#ff9a2a';ctx.beginPath();ctx.arc(x,s.y,s.r,0,TAU);ctx.fill();ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.arc(x,s.y,s.r*.55,0,TAU);ctx.fill()}
-    drawHUD();drawAjuda(cam);
+    drawHUD();drawAjuda(cam);drawTeste();
     if(S.over){ctx.fillStyle='rgba(0,0,0,'+clamp(1-S.overT/1.2,0,.6)+')';ctx.fillRect(0,0,W,H)}
   }
   if(!document.hasFocus()&&!document.body.classList.contains('touch')){ctx.fillStyle='rgba(10,5,2,.86)';ctx.fillRect(W/2-250,8,500,34);ctx.fillStyle='#ffd24a';ctx.textAlign='center';ctx.font='bold 17px Georgia';ctx.fillText('Clique no jogo para o teclado funcionar',W/2,31);ctx.textAlign='left'}
