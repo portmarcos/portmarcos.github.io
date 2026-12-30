@@ -11,6 +11,7 @@ const deriva=(H,box,l,toca,vel=1)=>{const it=l.map((z,i)=>{const b=document.crea
  const W0=box.clientWidth,fila=[0,1,2,3].map(y=>{const q=it.filter(o=>o.y===y),so=q.reduce((a,o)=>a+o.w,0),vao=Math.max(26,(W0*1.05-so)/Math.max(1,q.length));let x=Math.random()*W0*.3;q.forEach(o=>{o.x=x;x+=o.w+vao});return{t:Math.max(so+vao*q.length,W0+Math.max(0,...q.map(o=>o.w))+10),v:(.075+y%2*.025)*vel}});
  return laco(H,(dt,viva)=>{const W=box.clientWidth,h=box.clientHeight;it.forEach(o=>{if(!o.b.isConnected)return;const r=fila[o.y];if(viva)o.x-=r.v*Math.max(W,420)*dt;o.f+=dt;if(o.x<-o.w-6)o.x+=r.t;o.b.style.transform='translate('+o.x+'px,'+(h*(.04+o.y*.24)+Math.sin(o.f*1.4)*4)+'px)'})})};
 
+window.PALCO={palco,errou,pergs,deriva};
 /* ===== São Bernardo: cortar até o osso ===== */
 /* [pedaço, 1 = sobra] */
 const FRASES=[

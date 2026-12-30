@@ -24,8 +24,24 @@ window.CATALOGO=[
 "Os Sertões"
 ],
 [
+"/jogos/madame-rasura/?obra=canaa",
+"Canaã"
+],
+[
+"/jogos/madame-rasura/?obra=policarpo",
+"Triste Fim de Policarpo Quaresma"
+],
+[
+"/jogos/madame-rasura/?obra=urupes",
+"Urupês"
+],
+[
 "/jogos/madame-rasura/?obra=macunaima",
 "Macunaíma"
+],
+[
+"/jogos/madame-rasura/?obra=sitio",
+"Sítio do Picapau Amarelo"
 ],
 [
 "/jogos/madame-rasura/?obra=vidas",
@@ -34,6 +50,10 @@ window.CATALOGO=[
 [
 "/jogos/madame-rasura/?obra=saobernardo",
 "São Bernardo"
+],
+[
+"/jogos/madame-rasura/?obra=sagarana",
+"Sagarana"
 ],
 [
 "/jogos/madame-rasura/?obra=veredas",
@@ -62,6 +82,10 @@ window.CATALOGO=[
 [
 "/jogos/madame-rasura/?obra=simbolos",
 "Cruz e Sousa e Alphonsus"
+],
+[
+"/jogos/madame-rasura/?obra=augusto",
+"Augusto dos Anjos"
 ],
 [
 "/jogos/madame-rasura/?obra=pasargada",
@@ -440,6 +464,12 @@ window.CONVERSA={
 "drummond": "Qual é a pedra no caminho da sua turma?",
 "cecilia": "O que muda devagar demais para a gente perceber?",
 "repente": "Escreva a quinta sextilha do desafio.",
+"canaa": "Que discurso de hoje parece ciência e é preconceito?",
+"policarpo": "É possível amar o país e criticá-lo ao mesmo tempo?",
+"urupes": "Que rótulo a sua comunidade recebe de quem olha de longe?",
+"sitio": "Quem deveria questionar a Emília quando ela ofende Tia Nastácia?",
+"sagarana": "Quem, na sua cidade, conhece o rio e ninguém escuta?",
+"augusto": "Que palavra da sua aula de Ciências daria um bom verso?",
 "saobernardo": "Que parte da vida de Madalena o narrador não consegue nos contar?",
 "veredas": "Riobaldo é responsável pelo que fez, com pacto ou sem pacto?",
 "azevedo": "O que hoje parece “fada” na tela e é “lavadeira” na vida real?",
