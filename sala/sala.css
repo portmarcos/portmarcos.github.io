@@ -50,3 +50,5 @@ input[type=radio],input[type=checkbox]{width:22px;height:22px;flex:none;margin:1
 .nm{background:none;border:0;text-align:left;font-weight:700;color:var(--verde);text-decoration:underline;min-height:36px;padding:0}.tb .nm{display:block}.nt{text-align:center!important;white-space:nowrap}.nt b{font-size:1.3rem}
 .gr{max-height:72vh}.gr table{width:max-content;min-width:100%}.gr thead th{position:sticky;top:0;z-index:1;max-width:150px;min-width:92px}.gr tbody th{position:sticky;left:0;background:#fff;max-width:132px;overflow-wrap:anywhere;border-right:1px solid var(--linha)}.gr thead th:first-child{left:0;z-index:2}
 @media(max-width:420px){.abas button{font-size:.98rem;padding:8px 3px}}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 2px 8px}
+.pauta label{margin:0;flex:1;overflow-wrap:anywhere}.pauta input:not([type=radio]):not([type=checkbox]){width:92px;flex:none;margin:0;text-align:center;font-weight:700}
