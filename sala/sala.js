@@ -4,12 +4,10 @@ const TESTE=/[?&]teste=1/.test(location.search)||!!window.SALA_TESTE,$=(s,p=docu
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const guarda={le:k=>{try{return JSON.parse(localStorage.getItem((TESTE?'teste-':'')+k))}catch(e){return null}},poe:(k,v)=>{try{v===null?localStorage.removeItem((TESTE?'teste-':'')+k):localStorage.setItem((TESTE?'teste-':'')+k,JSON.stringify(v))}catch(e){}}};
 let tm;const aviso=(t,er)=>{let a=$('#av');if(!a){a=document.createElement('div');a.id='av';a.setAttribute('role','status');document.body.appendChild(a)}a.className=er?'er':'';a.textContent=t;clearTimeout(tm);tm=setTimeout(()=>a.textContent='',er?6500:3500)};
-/* planilha própria da Sala; os outros resultados do portal seguem em SHEETS_URL (assets/js/config-sheets.js) */
-const SALA_URL='https://script.google.com/macros/s/AKfycbz5y9Z1OBbxmLJ3y8gXH_9L6fV58i6NpSxbqThIREm69Rm6O0nEt6RmGDoJxjkvuffT/exec';
 /* a planilha antiga gravaria lixo: só enviamos depois de confirmar que a versão com a Sala está ativa */
 let pronta=false;
 async function confere(){if(pronta||TESTE)return;let j=null;try{j=await(await fetch(SALA_URL+'?sala=1')).json()}catch(e){if(!navigator.onLine)throw Error('Sem internet. Confira a conexão e tente de novo.')}
- if(!j||!j.sala)throw Error('A Sala ainda não foi ativada na planilha do professor.');pronta=true}
+ if(!j||!j.sala)throw Error('A Sala não respondeu. Tente de novo em instantes.');pronta=true}
 async function pede(acao,d={}){const p={tipo:'sala',acao,...d};let r;
  if(TESTE)r=await window.salaServidorTeste(p);
  else{await confere();try{r=await(await fetch(SALA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})).json()}catch(e){throw Error(navigator.onLine?'A planilha demorou a responder. Tente de novo.':'Sem internet. Confira a conexão e tente de novo.')}}
