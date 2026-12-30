@@ -1,0 +1,40 @@
+# Sala virtual: como ativar
+
+Faça uma vez só, no computador. Leva uns 10 minutos.
+
+## 1. Atualizar o código da planilha
+1. Abra a planilha que recebe os resultados do portal.
+2. Clique em **Extensões → Apps Script**.
+3. Copie o código atual para um arquivo de texto. É a sua cópia de segurança.
+4. Apague o que está lá e cole todo o conteúdo de `docs/APPS-SCRIPT.gs`.
+5. Clique em salvar.
+6. Clique em **Implantar → Gerenciar implantações → lápis → Nova versão → Implantar**.
+   Não use "Nova implantação": o endereço mudaria, e o portal deixaria de enviar resultados.
+
+## 2. Criar a sua senha de professor
+1. Volte à planilha e recarregue a página.
+2. No menu do alto, clique em **Sala virtual → Criar minha senha de professor**.
+3. O Google pede autorização na primeira vez. Aceite com a sua conta e repita o passo 2.
+4. Escolha uma senha com 8 caracteres ou mais. Não use a senha do seu e-mail.
+
+## 3. Criar a turma
+1. Abra https://portmarcos.github.io/sala/professor.html e entre com a senha.
+2. Em **Turmas**, crie a turma e toque em **Convidar a turma**.
+3. Mande o convite no grupo. O aluno abre o link, escreve o nome e inventa um PIN.
+4. Quando todos tiverem entrado, toque em **Fechar para novos alunos**.
+
+## 4. Instalar no celular do aluno
+- **Android (Chrome):** botão **Instalar no celular**, ou três pontinhos → **Adicionar à tela inicial**.
+- **iPhone (Safari):** Compartilhar → **Adicionar à Tela de Início**.
+
+## No dia a dia
+- **Enviar:** escolha uma atividade do portal, escreva perguntas ou use as duas coisas.
+- **Atividades:** veja quem entregou, corrija, dê nota ou devolva para refazer.
+- **Esqueceu o PIN:** Turmas → Alunos → **Zerar PIN**.
+- Tudo fica em quatro abas da planilha que começam com "Sala". Não mude os títulos das colunas.
+
+## Limites
+- Não há aviso automático no celular. Avise no grupo quando enviar algo.
+- O aluno não envia foto nem arquivo.
+- O resultado do jogo só aparece se ele for feito no mesmo aparelho em que o aluno entrega.
+- Não compartilhe a planilha: ela tem nomes e respostas de menores. Combine o uso com a escola.
