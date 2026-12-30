@@ -264,9 +264,13 @@ h1,h2,h3,h4,.num{font-family:'Space Grotesk','Inter',sans-serif}
 .wcount{font-size:.74rem;color:var(--tx3);text-align:right;margin-top:6px;font-family:'Space Grotesk','Inter',sans-serif;font-weight:600}
 .essay-nav{display:flex;gap:12px;justify-content:space-between;margin-top:24px}
 .textos-base{margin-bottom:24px}
-.texto-base-item{border:1.5px solid var(--borda);border-radius:var(--r2);padding:16px 18px;margin-bottom:12px;background:rgba(2,6,23,0.5)}
+.texto-base-item{border:1.5px solid var(--borda);border-radius:var(--r2);padding:16px 18px;margin-bottom:12px;background:rgba(2,6,23,0.5);overflow-wrap:anywhere}
 .texto-base-item .tb-titulo{font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;font-size:.75rem;color:var(--az2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
 .texto-base-item p{font-size:.84rem;line-height:1.7;color:var(--tx)}
+.tb-fonte{margin-top:10px;font-size:.78rem;line-height:1.5;color:var(--tx2)}
+.tb-fonte a{color:var(--az2);text-decoration:underline;white-space:nowrap}
+.tema-card .tb-ok{color:#86efac;font-size:.78rem;font-weight:600;margin-top:10px}
+.tb-aviso{font-size:.8rem;line-height:1.5;color:#fcd34d;margin:0 0 12px}
 .tema-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;max-width:920px;margin:32px auto;padding:0 20px 40px}
 .tema-card{background:var(--card);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow);cursor:pointer;transition:.25s;border-top:5px solid var(--cor,var(--az));position:relative;overflow:hidden}
 .tema-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
@@ -5728,26 +5732,26 @@ function temaRedacaoIconSVG(id){ return TEMA_REDACAO_ICONS[id] || TEMA_REDACAO_I
 
 const TEMAS = [
 {
-  id:'ia', emoji:'', cor:'#0062CC',
+  rev:1, id:'ia', emoji:'', cor:'#0062CC',
   titulo:'Inteligência Artificial e o mercado de trabalho no Brasil',
   textos:[
-    {rotulo:'Texto 1',conteudo:'O avanço da inteligência artificial e da automação deve impactar profundamente o mercado de trabalho nas próximas décadas. Estima-se que funções repetitivas e previsíveis sejam as mais suscetíveis à substituição por sistemas automatizados, enquanto atividades que exigem criatividade, julgamento complexo e interação humana tendem a ser complementadas, não eliminadas, pela tecnologia.\n\nDisponível em: www.oecd.org. Acesso em: 14 fev. 2024 (adaptado).'},
-    {rotulo:'Texto 2',conteudo:'Art. 1º O Sistema Nacional de Qualificação Profissional tem por finalidade articular políticas públicas de educação, trabalho e desenvolvimento tecnológico, promovendo a requalificação de trabalhadores impactados pela automação de processos produtivos e administrativos.\n\nBRASIL. Anteprojeto de lei sobre requalificação profissional. Brasília: Ministério do Trabalho, 2023 (fragmento).'},
-    {rotulo:'Texto 3',conteudo:'"Não é a tecnologia que decide o futuro do trabalho — são as escolhas políticas que fazemos sobre como distribuir os seus benefícios." A frase, atribuída a economistas do Fórum Econômico Mundial, resume o debate contemporâneo: a automação em si não determina desemprego ou prosperidade; o resultado depende das políticas de requalificação e proteção social adotadas por cada país.'}
+    {rotulo:"Texto 1", conteudo:"Um em cada quatro empregos do mundo tem algum grau de exposição à inteligência artificial generativa, calcula a Organização Internacional do Trabalho. Nos países ricos, a parcela chega a 34%. Para a entidade, o mais provável é que a tecnologia modifique as profissões, e não que as elimine por completo. As funções administrativas, de escritório, aparecem como as mais expostas.", fonte:"OIT e NASK, maio de 2025 (resumo)", url:"https://brasil.un.org/pt-br/294685-oit-um-em-cada-quatro-empregos-corre-o-risco-de-ser-transformado-pela-ia-generativa"},
+    {rotulo:"Texto 2", conteudo:"Art. 7º São direitos dos trabalhadores urbanos e rurais, além de outros que visem à melhoria de sua condição social: [...] XXVII - proteção em face da automação, na forma da lei.", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"No Brasil, quase 30 milhões de pessoas, ou 29,6% dos ocupados, trabalhavam no terceiro trimestre de 2025 em atividades com alguma exposição à inteligência artificial generativa. O estudo da Fundação Getulio Vargas indica que os primeiros efeitos no emprego se concentram entre os jovens de 18 a 29 anos.", fonte:"FGV Ibre, abril de 2026 (resumo)", url:"https://blogdoibre.fgv.br/node/2289"}
   ],
   dicas:{
     intro:{
-      dica:'📌 Contextualize o avanço da automação citando o Texto 1 → apresente o paradoxo (a IA cria e elimina empregos ao mesmo tempo) → feche com uma tese clara sobre qual é o principal desafio do Brasil diante desse cenário.',
+      dica:'📌 Contextualize o avanço da automação citando o Texto 1 → apresente o contraste (a Constituição promete proteção diante da automação, mas quase 30 milhões de brasileiros já trabalham em atividades expostas à IA) → feche com uma tese clara sobre qual é o principal desafio do Brasil diante desse cenário.',
       conectivo:"Abra com algo como: 'Nas últimas décadas, o avanço acelerado da automação...' ou 'Diante da revolução tecnológica em curso,'",
       evitar:'Evite abrir com "a tecnologia sempre esteve presente na vida do homem" — é clichê e não avança a discussão específica sobre IA e trabalho.'
     },
     dev1:{
-      dica:'📌 1º argumento: mostre que o impacto da automação não é uniforme — atinge mais quem tem menor qualificação. Use dados concretos (% de trabalhadores em risco) pra sustentar, não só afirmar.',
+      dica:'📌 1º argumento: mostre que o impacto da automação não é uniforme — as funções administrativas são as mais expostas (Texto 1) e, no Brasil, os primeiros efeitos recaem sobre os jovens (Texto 3). Use esses dados pra sustentar, não só afirmar.',
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'É nesse contexto que se insere'",
       evitar:'Não generalize dizendo que "todos os empregos vão acabar" — isso é exagero que a banca penaliza por falta de precisão argumentativa.'
     },
     dev2:{
-      dica:'📌 2º argumento: mude de ângulo — trate da ausência de políticas de requalificação profissional no Brasil (Texto 2). Mostre uma causa institucional, diferente da causa social do parágrafo anterior.',
+      dica:'📌 2º argumento: mude de ângulo — trate da distância entre a proteção prevista na Constituição (Texto 2) e a oferta de requalificação profissional. Mostre uma causa institucional, diferente da causa social do parágrafo anterior.',
       conectivo:"'Ademais,' / 'Some-se a isso' / 'Não obstante,'",
       evitar:'Evite repetir o mesmo argumento do desenvolvimento 1 com outras palavras — a banca busca DOIS ângulos diferentes do problema, não um só reforçado duas vezes.'
     },
@@ -5759,21 +5763,21 @@ const TEMAS = [
   }
 },
 {
-  id:"dv", emoji:"", cor:"#7B2FBE",
+  rev:1, id:"dv", emoji:"", cor:"#7B2FBE",
   titulo:"Violência contra a mulher na era digital",
   textos:[
-    {rotulo:"Texto 1",conteudo:"O compartilhamento não consentido de imagens íntimas e o monitoramento de ex-parceiras por aplicativos de rastreamento configuram um padrão de violência que migrou do espaço físico para o digital sem perder intensidade. Levantamento do Fórum Brasileiro de Segurança Pública aponta que quase 8 em cada 10 mulheres já sofreram algum tipo de assédio ou perseguição on-line, mas apenas uma fração reduzida desses casos chega a registrar boletim de ocorrência.\n\nDisponível em: www.forumseguranca.org.br. Acesso em: 3 mar. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 2º-A. Para os efeitos penais, considera-se violência praticada contra a mulher por razões da condição de sexo feminino quando o crime envolver perseguição reiterada por meios eletrônicos, ameaça, vigilância ou contato indesejado apto a restringir a liberdade da vítima ou perturbar sua paz.\n\nBRASIL. Lei nº 14.132/2021 (Lei do Stalking) e Lei nº 12.737/2012 (Lei Carolina Dieckmann). Brasília, 2021 (fragmento)."},
-    {rotulo:"Texto 3",conteudo:'"A internet não criou a violência de gênero, apenas ofereceu a ela novas ferramentas e uma velocidade de propagação sem precedentes", afirma pesquisadora do Instituto Patrícia Galvão, organização dedicada ao combate à violência contra mulheres no Brasil. A fala expõe um ponto central do debate: a tecnologia amplia danos que têm raiz numa desigualdade estrutural muito anterior a ela.'}
+    {rotulo:"Texto 1", conteudo:"Cerca de 8,8 milhões de brasileiras com 16 anos ou mais, o equivalente a 10% desse grupo, passaram por alguma forma de violência digital em um período de 12 meses. O tipo mais relatado foi o recebimento repetido de mensagens ofensivas ou ameaçadoras.", fonte:"DataSenado, Pesquisa Nacional de Violência contra a Mulher, 2025 (resumo)", url:"https://www12.senado.leg.br/institucional/datasenado/materias/relatorios-de-pesquisa/pesquisa-nacional-de-violencia-contra-a-mulher-datasenado-2025"},
+    {rotulo:"Texto 2", conteudo:"Art. 147-A. Perseguir alguém, reiteradamente e por qualquer meio, ameaçando-lhe a integridade física ou psicológica, restringindo-lhe a capacidade de locomoção ou, de qualquer forma, invadindo ou perturbando sua esfera de liberdade ou privacidade. Pena – reclusão, de 6 (seis) meses a 2 (dois) anos, e multa. (A pena aumenta de metade quando o crime é cometido contra mulher por razões da condição de sexo feminino.)", fonte:"Código Penal, artigo incluído pela Lei nº 14.132/2021", url:"https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14132.htm"},
+    {rotulo:"Texto 3", conteudo:"A mesma pesquisa do Senado estimou em 3,7 milhões o número de brasileiras que sofreram violência doméstica ou familiar em 12 meses. Lido ao lado do dado sobre violência digital, o número mostra que as agressões contra a mulher ocorrem dentro de casa e também nas telas.", fonte:"DataSenado, 2025 (resumo)", url:"https://www12.senado.leg.br/institucional/datasenado/materias/relatorios-de-pesquisa/pesquisa-nacional-de-violencia-contra-a-mulher-datasenado-2025"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize com o Texto 1 mostrando que a violência digital é extensão, não novidade → apresente o paradoxo (leis existem desde 2012/2021, mas a maioria dos casos não chega a ser punida) → feche com uma tese que aponte o principal entrave a combater esse tipo de violência no Brasil.",
+      dica:"📌 Contextualize com o Texto 1 mostrando que a violência digital é extensão, não novidade → apresente o paradoxo (a perseguição é crime desde 2021, mas milhões de mulheres ainda sofrem violência digital) → feche com uma tese que aponte o principal entrave a combater esse tipo de violência no Brasil.",
       conectivo:"Abra com algo como: 'Historicamente, a violência contra a mulher...' ou 'Com a expansão do ambiente digital,'",
       evitar:"Evite abrir com 'desde os primórdios da humanidade a mulher sofre violência' — é genérico demais e não conecta com o recorte específico do ambiente digital."
     },
     dev1:{
-      dica:"📌 1º argumento: explore a dificuldade de responsabilização penal e a baixa taxa de denúncia (Texto 1) — trate da naturalização do assédio on-line e do medo de exposição da vítima como barreira ao registro de queixa.",
+      dica:"📌 1º argumento: explore o tamanho do problema (Texto 1) e o que o alimenta — trate da naturalização do assédio on-line e do medo de exposição da vítima como barreira ao registro de queixa.",
       conectivo:"'Em primeiro lugar,' / 'Nesse cenário,' / 'É nesse contexto que se observa'",
       evitar:"Não trate a vítima como passiva ou culpada pela exposição — mantenha o foco na responsabilidade do agressor e nas falhas institucionais de acolhimento."
     },
@@ -5914,12 +5918,12 @@ const TEMAS = [
   }
 },
 {
-  id:"anf", emoji:"", cor:"#D97706",
+  rev:1, id:"anf", emoji:"", cor:"#D97706",
   titulo:"Caminhos para combater o analfabetismo funcional no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Levantamento sobre o nível de alfabetismo da população adulta brasileira revela que quase 3 em cada 10 pessoas entre 15 e 64 anos são consideradas analfabetas funcionais — conseguem decodificar palavras, mas têm dificuldade em interpretar e usar textos simples do cotidiano. O índice é maior entre trabalhadores com baixa escolaridade e naqueles que abandonaram os estudos antes de concluir o ensino fundamental.\n\nDisponível em: www.institutoalfa.org.br. Acesso em: 2 ago. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 4º O dever do Estado com a educação será efetivado mediante a garantia de ensino fundamental obrigatório e gratuito, inclusive para os que a ele não tiveram acesso na idade própria, assegurada a oferta de educação de jovens e adultos como modalidade da educação básica.\n\nBRASIL. Lei nº 9.394/1996 (Lei de Diretrizes e Bases da Educação Nacional), art. 4º (fragmento)."},
-    {rotulo:"Texto 3",conteudo:'"Não basta ensinar a decifrar letras, é preciso formar leitores capazes de compreender o mundo através do texto", afirma educadora ligada ao Instituto Paulo Freire. A frase resume a diferença central do debate: alfabetização e letramento funcional são etapas distintas, e o Brasil ainda falha em garantir a segunda para uma parcela expressiva de sua população.'}
+    {rotulo:"Texto 1", conteudo:"Três em cada dez brasileiros de 15 a 64 anos (29%) são analfabetos funcionais: não leem ou leem tão pouco que têm dificuldade com frases curtas, preços e números de telefone. A proporção é a mesma de 2018. Entre os jovens de 15 a 29 anos, ela subiu de 14% para 16%.", fonte:"Inaf 2024, Ação Educativa e Conhecimento Social, com apoio da UNESCO e do UNICEF (resumo)", url:"https://www.unicef.org/brazil/comunicados-de-imprensa/analfabetismo-funcional-nao-apresenta-melhora-e-alcanca-29-por-cento-dos-brasileiros-mesmo-patamar-de-2018-aponta-novo-levantamento-do-inaf"},
+    {rotulo:"Texto 2", conteudo:"Art. 205. A educação, direito de todos e dever do Estado e da família, será promovida e incentivada com a colaboração da sociedade, visando ao pleno desenvolvimento da pessoa, seu preparo para o exercício da cidadania e sua qualificação para o trabalho.", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"Ter diploma não garante o domínio da leitura. O mesmo indicador encontrou analfabetos funcionais entre quem chegou ao ensino médio (17%) e até entre quem tem ensino superior (12%). Entre as pessoas que trabalham, a condição atinge 27%.", fonte:"Inaf 2024 (resumo)", url:"https://www.unicef.org/brazil/comunicados-de-imprensa/analfabetismo-funcional-nao-apresenta-melhora-e-alcanca-29-por-cento-dos-brasileiros-mesmo-patamar-de-2018-aponta-novo-levantamento-do-inaf"}
   ],
   dicas:{
     intro:{
@@ -5928,12 +5932,12 @@ const TEMAS = [
       evitar:"Evite confundir analfabetismo funcional com analfabetismo absoluto — são fenômenos diferentes, e o texto deve deixar essa distinção clara desde a introdução."
     },
     dev1:{
-      dica:"📌 1º argumento: aborde a qualidade insuficiente do ensino fundamental (Texto 1) — currículos que priorizam decoreba em vez de interpretação de texto, gerando alfabetização incompleta.",
+      dica:"📌 1º argumento: aborde a qualidade insuficiente do ensino, já que há analfabetos funcionais até entre quem tem diploma (Texto 3) — currículos que priorizam decoreba em vez de interpretação de texto, gerando alfabetização incompleta.",
       conectivo:"'Em primeiro lugar,' / 'Nesse contexto,' / 'É nesse sentido que se observa'",
       evitar:"Não culpe só 'a falta de interesse dos alunos' — mantenha o foco em causas estruturais do sistema educacional, como formação docente e infraestrutura."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo para o abandono da leitura fora da escola — a falta de acesso a bibliotecas e de uma cultura de leitura contínua na vida adulta (Texto 3), diferente da causa escolar do parágrafo anterior.",
+      dica:"📌 2º argumento: mude de ângulo para o abandono da leitura fora da escola — a falta de acesso a bibliotecas e de uma cultura de leitura contínua na vida adulta, diferente da causa escolar do parágrafo anterior.",
       conectivo:"'Ademais,' / 'Soma-se a isso' / 'Não obstante o exposto,'",
       evitar:"Evite repetir a crítica ao ensino fundamental com outras palavras — o ganho está em mostrar que o problema também é a ausência de estímulo à leitura após a escolarização."
     },
@@ -5945,26 +5949,26 @@ const TEMAS = [
   }
 },
 {
-  id:"clm", emoji:"", cor:"#16A34A",
+  rev:1, id:"clm", emoji:"", cor:"#16A34A",
   titulo:"Crise climática e responsabilidade socioambiental no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Relatório do Painel Intergovernamental sobre Mudanças Climáticas (IPCC) alerta que eventos extremos como secas prolongadas e chuvas intensas devem se tornar mais frequentes no Brasil nas próximas décadas, atingindo de forma desproporcional populações de baixa renda que vivem em áreas de risco. O documento reforça que a adaptação climática precisa vir acompanhada de justiça social.\n\nDisponível em: www.ipcc-brasil.org.br. Acesso em: 15 set. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 225. Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações.\n\nBRASIL. Constituição Federal de 1988, art. 225 (fragmento). Ver também Política Nacional sobre Mudança do Clima, Lei nº 12.187/2009."},
-    {rotulo:"Texto 3",conteudo:'"Quem menos contribuiu para a crise climática é, quase sempre, quem mais sofre com suas consequências", afirma pesquisadora do Instituto de Pesquisa Ambiental da Amazônia. A constatação está no centro do conceito de racismo ambiental: comunidades periféricas e populações tradicionais concentram os maiores riscos diante de enchentes, deslizamentos e desmatamento.'}
+    {rotulo:"Texto 1", conteudo:"O Brasil teve em 2024 o maior número de alertas de desastre desde que o Cemaden, centro federal de monitoramento, começou a funcionar, em 2011: foram cerca de 3,6 mil avisos e mais de 1,6 mil ocorrências, como inundações e deslizamentos. O aumento se explica tanto pela ampliação da rede de monitoramento quanto pelo maior número de eventos.", fonte:"Cemaden e Ministério da Ciência, Tecnologia e Inovação, janeiro de 2025 (resumo)", url:"https://agenciagov.ebc.com.br/noticias/202501/cemaden-registra-recorde-de-alertas-e-mais-de-1-6-mil-ocorrencias-de-desastre-no-brasil-em-2024"},
+    {rotulo:"Texto 2", conteudo:"Art. 225. Todos têm direito ao meio ambiente ecologicamente equilibrado, bem de uso comum do povo e essencial à sadia qualidade de vida, impondo-se ao Poder Público e à coletividade o dever de defendê-lo e preservá-lo para as presentes e futuras gerações.", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"O governo federal lista 1.942 municípios brasileiros como os mais suscetíveis a deslizamentos, enxurradas e inundações. São cidades que devem ter prioridade nas ações de prevenção, como obras de drenagem, contenção de encostas e sistemas de alerta à população.", fonte:"Casa Civil da Presidência da República, Nota Técnica nº 1/2025 (resumo)", url:"https://www.gov.br/casacivil/pt-br/assuntos/cadastro-de-municipios-suscetiveis-a-eventos-de-enxurradas-e-inundacoes/NotaTecnica1.2025_SADJVISEPACCCeAnexoI.pdf"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize com o alerta do Texto 1 sobre eventos climáticos extremos → apresente o paradoxo (o Brasil tem legislação ambiental avançada desde 1988, mas o desmatamento e os desastres climáticos seguem aumentando) → feche com uma tese sobre o principal desafio da responsabilidade socioambiental brasileira.",
+      dica:"📌 Contextualize com o alerta do Texto 1 sobre eventos climáticos extremos → apresente o paradoxo (o Brasil tem legislação ambiental avançada desde 1988, mas os alertas de desastre bateram recorde em 2024) → feche com uma tese sobre o principal desafio da responsabilidade socioambiental brasileira.",
       conectivo:"Abra com algo como: 'Diante do agravamento das mudanças climáticas globais,' ou 'Com o aumento da frequência de eventos climáticos extremos,'",
       evitar:"Evite abrir com 'o meio ambiente é fundamental para a vida' — é um truísmo vazio que não avança para o recorte específico de justiça climática no Brasil."
     },
     dev1:{
-      dica:"📌 1º argumento: explore o desmatamento e a degradação ambiental (Texto 1 e Texto 2) como causa direta do aumento de desastres naturais, mostrando a lacuna entre a lei e sua fiscalização efetiva.",
+      dica:"📌 1º argumento: explore a distância entre o dever de proteger o meio ambiente (Texto 2) e o recorde de alertas e ocorrências (Texto 1), mostrando a lacuna entre a lei e a prevenção.",
       conectivo:"'Em primeiro lugar,' / 'Nesse cenário,' / 'É nesse sentido que se verifica'",
       evitar:"Não trate a crise climática como problema apenas 'do planeta' de forma abstrata — conecte sempre ao recorte brasileiro (desmatamento, fiscalização, populações afetadas)."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo para o racismo ambiental (Texto 3) — o impacto desproporcional sobre populações periféricas e tradicionais, diferente da causa ambiental/legal do parágrafo anterior.",
+      dica:"📌 2º argumento: mude de ângulo para a desigualdade dos impactos — quem mora em encostas e margens de rio nos municípios mais suscetíveis (Texto 3) corre mais risco, ideia ligada ao conceito de racismo ambiental, diferente da causa ambiental/legal do parágrafo anterior.",
       conectivo:"'Ademais,' / 'Soma-se a esse cenário' / 'Não menos importante,'",
       evitar:"Evite repetir o argumento do desmatamento com outras palavras — o ganho está em trazer a dimensão social/racial da crise climática, que é um ângulo distinto."
     },
@@ -6007,26 +6011,26 @@ const TEMAS = [
   }
 },
 {
-  id:"evasao", emoji:"", cor:"#DC2626",
+  rev:1, id:"evasao", emoji:"", cor:"#DC2626",
   titulo:"Evasão escolar no ensino médio brasileiro",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Dados sobre a trajetória escolar de adolescentes brasileiros mostram que uma parcela expressiva dos jovens entre 15 e 17 anos está fora da escola ou em atraso escolar significativo, sendo o trabalho precoce e a necessidade de complementar a renda familiar as razões mais citadas para o abandono, especialmente entre meninos de famílias de baixa renda.\n\nDisponível em: www.observatoriodaeducacao.org.br. Acesso em: 9 nov. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 5º O acesso à educação básica obrigatória é direito público subjetivo, podendo qualquer cidadão, grupo de cidadãos, associação comunitária, organização sindical, entidade de classe ou outra legalmente constituída, e, ainda, o Ministério Público, acionar o poder público para exigi-lo.\n\nBRASIL. Lei nº 9.394/1996 (LDB), art. 5º (fragmento). Ver também Lei nº 14.818/2024, que institui o Programa Pé-de-Meia."},
-    {rotulo:"Texto 3",conteudo:'"Nenhum adolescente escolhe abandonar a escola por vontade própria — ele é empurrado para fora dela por circunstâncias que a política pública ainda não resolveu", afirma pesquisador do Instituto Unibanco, dedicado ao estudo da trajetória escolar no ensino médio. A frase desloca o debate da culpa individual para a responsabilidade coletiva sobre a permanência estudantil.'}
+    {rotulo:"Texto 1", conteudo:"Em 2025, 7,7 milhões de brasileiros de 14 a 29 anos não haviam concluído a educação básica, por terem abandonado a escola ou nunca a terem frequentado. O abandono fica mais frequente a partir dos 16 anos, idade em que normalmente se cursa o ensino médio.", fonte:"IBGE, PNAD Contínua Educação 2025 (resumo)", url:"https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2012-agencia-de-noticias/noticias/47221-analfabetismo-fica-abaixo-de-5-em-2025-mas-8-4-milhoes-ainda-nao-sabem-ler-e-escrever.html"},
+    {rotulo:"Texto 2", conteudo:"Art. 208. O dever do Estado com a educação será efetivado mediante a garantia de: I - educação básica obrigatória e gratuita dos 4 (quatro) aos 17 (dezessete) anos de idade, assegurada inclusive sua oferta gratuita para todos os que a ela não tiveram acesso na idade própria.", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"Os motivos para deixar a escola mudam conforme o sexo. Entre os homens, pesam a necessidade de trabalhar (54,2%) e a falta de interesse em estudar (28%). Entre as mulheres, trabalho (26,2%) e gravidez (24,7%) têm peso parecido. Desde 2024, a Lei nº 14.818, conhecida pelo programa Pé-de-Meia, paga um incentivo financeiro a estudantes de baixa renda da rede pública para que permaneçam no ensino médio e o concluam.", fonte:"IBGE, PNAD Contínua Educação 2025 (resumo); Lei nº 14.818/2024", url:"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14818.htm"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize com o dado do Texto 1 sobre jovens fora da escola por trabalho precoce → apresente o paradoxo (a educação básica é direito garantido por lei, mas milhares de adolescentes ainda abandonam o ensino médio) → feche com uma tese sobre o principal fator que leva à evasão escolar no Brasil.",
+      dica:"📌 Contextualize com o dado do Texto 1 sobre jovens que não concluíram a educação básica → apresente o paradoxo (a educação básica é direito garantido por lei, mas milhares de adolescentes ainda abandonam o ensino médio) → feche com uma tese sobre o principal fator que leva à evasão escolar no Brasil.",
       conectivo:"Abra com algo como: 'Apesar de a educação ser um direito assegurado constitucionalmente,' ou 'No cenário educacional brasileiro,'",
       evitar:"Evite abrir com 'a educação transforma o futuro do país' — é clichê genérico que não conecta com o recorte específico da evasão no ensino médio."
     },
     dev1:{
-      dica:"📌 1º argumento: aborde o trabalho infantil/juvenil e a pressão econômica familiar (Texto 1) como principal causa de abandono escolar entre adolescentes de baixa renda.",
+      dica:"📌 1º argumento: aborde a necessidade de trabalhar e a pressão econômica familiar (Texto 3) como principal causa de abandono escolar entre adolescentes de baixa renda.",
       conectivo:"'Em primeiro lugar,' / 'Nesse contexto,' / 'É nesse sentido que se observa'",
       evitar:"Não trate o abandono escolar como escolha ou desinteresse do aluno — mantenha o foco nas circunstâncias socioeconômicas que forçam essa decisão."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo para a falta de um ensino médio atrativo e conectado à realidade do jovem (currículo distante do mercado de trabalho, escolas sem estrutura), diferente da causa econômica do parágrafo anterior.",
+      dica:"📌 2º argumento: mude de ângulo para a falta de um ensino médio atrativo e conectado à realidade do jovem, já que a falta de interesse também aparece entre os motivos (Texto 3; currículo distante do mercado de trabalho, escolas sem estrutura), diferente da causa econômica do parágrafo anterior.",
       conectivo:"'Ademais,' / 'Soma-se a esse cenário' / 'Não menos relevante,'",
       evitar:"Evite repetir o argumento da pressão econômica com outras palavras — o ganho está em mostrar uma causa pedagógica/institucional distinta, como a desconexão do currículo com a vida do aluno."
     },
@@ -6193,12 +6197,12 @@ const TEMAS = [
   }
 },
 {
-  id:'racismo', emoji:'', cor:'#92400E',
+  rev:1, id:'racismo', emoji:'', cor:'#92400E',
   titulo:'Racismo estrutural e os desafios para a construção da igualdade racial no Brasil',
   textos:[
-    {rotulo:'Texto 1',conteudo:'Segundo o Instituto Brasileiro de Geografia e Estatística (IBGE), pessoas pretas e pardas, que somam mais da metade da população brasileira, recebem, em média, cerca de 40% menos que trabalhadores brancos em ocupações equivalentes, mesmo quando possuem o mesmo nível de escolaridade. A disparidade se repete em outros indicadores, como acesso ao ensino superior público e a cargos de liderança.\n\nDisponível em: www.agenciaigualdade.org.br. Acesso em: 20 nov. 2023 (adaptado).'},
-    {rotulo:'Texto 2',conteudo:'Art. 1º Fica instituído o Estatuto da Igualdade Racial, destinado a garantir à população negra a efetivação da igualdade de oportunidades, a defesa dos direitos étnicos individuais, coletivos e difusos e o combate à discriminação e às demais formas de intolerância étnica.\n\nBRASIL. Lei nº 12.288, de 20 de julho de 2010. Institui o Estatuto da Igualdade Racial (fragmento).'},
-    {rotulo:'Texto 3',conteudo:'"O racismo não é uma doença mental. Ele é uma patologia social e coletiva", afirmou a filósofa e escritora Djamila Ribeiro. A afirmação desloca o debate do plano individual para o estrutural: o racismo brasileiro se manifesta menos em atos isolados de preconceito explícito e mais nas desigualdades sistemáticas que atravessam o mercado de trabalho, a educação e as instituições.'}
+    {rotulo:"Texto 1", conteudo:"Pretos e pardos eram 55,1% dos trabalhadores ocupados do Brasil em 2025, mas ocupavam 30,7% dos cargos gerenciais. Entre os 20% de cargos de gerência mais bem pagos, a presença deles caía para 19,6%.", fonte:"IBGE, Desigualdades Sociais por Cor ou Raça no Brasil, novembro de 2026 (resumo)", url:"https://agenciagov.ebc.com.br/noticias/202611/ibge-desigualdade-racial-ainda-marca-acesso-a-emprego-educacao-e-seguranca"},
+    {rotulo:"Texto 2", conteudo:"Art. 1º Esta Lei institui o Estatuto da Igualdade Racial, destinado a garantir à população negra a efetivação da igualdade de oportunidades, a defesa dos direitos étnicos individuais, coletivos e difusos e o combate à discriminação e às demais formas de intolerância étnica.", fonte:"Lei nº 12.288/2010", url:"https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12288.htm"},
+    {rotulo:"Texto 3", conteudo:"A diferença também aparece no salário e na política. Em 2025, uma hora de trabalho rendia em média R$ 27,20 a pessoas brancas e R$ 16,60 a pretas ou pardas. Nas eleições municipais de 2024, 65,9% dos prefeitos eleitos eram brancos, proporção próxima à de 2016, quando foram 70,2%.", fonte:"IBGE, Desigualdades Sociais por Cor ou Raça no Brasil, novembro de 2026 (resumo)", url:"https://agenciagov.ebc.com.br/noticias/202611/ibge-desigualdade-racial-ainda-marca-acesso-a-emprego-educacao-e-seguranca"}
   ],
   dicas:{
     intro:{
@@ -6207,12 +6211,12 @@ const TEMAS = [
       evitar:'Evite tratar o racismo como um problema apenas de "preconceito individual" já na introdução — o tema pede uma abordagem estrutural desde o início, sob risco de fugir do cerne da discussão.'
     },
     dev1:{
-      dica:'📌 1º argumento: aborde a desigualdade no mercado de trabalho e na renda (Texto 1) como consequência de um racismo estrutural historicamente construído, não de mérito individual.',
+      dica:'📌 1º argumento: aborde a desigualdade no mercado de trabalho e na renda (Textos 1 e 3) como consequência de um racismo estrutural historicamente construído, não de mérito individual.',
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'É nesse contexto que se insere'",
       evitar:'Não reduza a discussão a casos isolados de racismo explícito (xingamentos, agressões) — o argumento deve mostrar o padrão sistêmico revelado pelos dados.'
     },
     dev2:{
-      dica:'📌 2º argumento: mude de ângulo — trate da sub-representação negra em espaços de poder e decisão (política, universidades, grandes empresas) e da eficácia ainda limitada de políticas como as cotas raciais (Texto 2), diferente do argumento de renda do parágrafo anterior.',
+      dica:'📌 2º argumento: mude de ângulo — trate da sub-representação negra em espaços de poder e decisão (prefeituras e cargos de gerência, Textos 1 e 3) e da distância entre a igualdade de oportunidades prevista em lei (Texto 2) e a realidade, diferente do argumento de renda do parágrafo anterior.',
       conectivo:"'Ademais,' / 'Soma-se a isso' / 'Não obstante,'",
       evitar:'Evite repetir o argumento da desigualdade de renda com outras palavras — busque o ângulo da representatividade institucional, não o mesmo dado reforçado.'
     },
@@ -6348,12 +6352,12 @@ const TEMAS = [
   }
 },
 {
-  id:'publinf', emoji:'', cor:'#CA8A04',
+  rev:1, id:'publinf', emoji:'', cor:'#CA8A04',
   titulo:'A publicidade infantil e os limites éticos do consumo na infância',
   textos:[
-    {rotulo:'Texto 1',conteudo:'Estudo do Instituto Alana, organização dedicada aos direitos da infância, estima que crianças brasileiras são expostas, em média, a centenas de peças publicitárias por dia entre televisão, redes sociais e vídeos on-line, a maioria delas utilizando personagens, cores vibrantes e promessas lúdicas para associar produtos — muitas vezes alimentos ultraprocessados e brinquedos — ao universo infantil.\n\nDisponível em: www.infanciaeconsumo.org.br. Acesso em: 4 out. 2023 (adaptado).'},
-    {rotulo:'Texto 2',conteudo:'Art. 37 É proibida toda publicidade dirigida ao público infantil que se utilize de sua deficiência de julgamento e falta de experiência, com o objetivo de persuadi-la para o consumo de qualquer produto ou serviço, valendo-se de sua linguagem infantil, efeitos especiais e recursos de animação, entre outros.\n\nBRASIL. Código de Defesa do Consumidor (Lei nº 8.078/1990), conforme resolução do Conanda sobre publicidade infantil (fragmento, adaptado).'},
-    {rotulo:'Texto 3',conteudo:'"A infância não deveria ser tratada como um mercado consumidor, mas como uma fase de formação humana", afirma uma pesquisadora especialista em comunicação e infância. A observação chama atenção para um conflito de fundo: a publicidade dirigida às crianças explora justamente a fase da vida em que a capacidade crítica para diferenciar entretenimento de persuasão comercial ainda está em formação.'}
+    {rotulo:"Texto 1", conteudo:"Mais da metade dos adultos responsáveis por crianças e adolescentes usuários da internet (51%) contou que eles já pediram algum produto depois de ver um anúncio na rede. Entre os próprios jovens, 55% disseram ter visto publicidade em redes sociais.", fonte:"Cetic.br, TIC Kids Online Brasil 2025 (resumo)", url:"https://cetic.br/media/analises/tic_kids_online_brasil_2025_principais_resultados.pdf"},
+    {rotulo:"Texto 2", conteudo:"Art. 37. É proibida toda publicidade enganosa ou abusiva. [...] (O § 2º do artigo inclui entre as abusivas a publicidade que “se aproveite da deficiência de julgamento e experiência da criança”.)", fonte:"Código de Defesa do Consumidor, Lei nº 8.078/1990", url:"https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/defesadoconsumidor/Biblioteca/conteudos-diversos-upload/crianca-e-consumo.pdf"},
+    {rotulo:"Texto 3", conteudo:"Nem sempre o anúncio se apresenta como anúncio. Entre os usuários de internet de 11 a 17 anos, 53% já viram vídeos de pessoas divulgando apostas, produto proibido para menores de idade. Na faixa de 15 a 17 anos, a proporção sobe para 63%.", fonte:"Cetic.br, TIC Kids Online Brasil 2025 (resumo)", url:"https://cetic.br/media/analises/tic_kids_online_brasil_2025_principais_resultados.pdf"}
   ],
   dicas:{
     intro:{
@@ -6534,26 +6538,26 @@ const TEMAS = [
   }
 },
 {
-  id:"telas", emoji:"", cor:"#0D9488",
+  rev:1, id:"telas", emoji:"", cor:"#0D9488",
   titulo:"O uso excessivo de telas e os desafios da dependência digital entre crianças e adolescentes",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Pesquisa conduzida pela Fundação Oswaldo Cruz em parceria com universidades brasileiras identificou que crianças entre 9 e 12 anos passam, em média, mais de sete horas diárias conectadas a telas, incluindo celular, televisão e videogame, número muito acima do recomendado por sociedades médicas internacionais. O estudo associa o uso excessivo a alterações no sono, na atenção e nos vínculos familiares e sociais.\n\nDisponível em: www.fiocruz.br. Acesso em: 11 ago. 2023 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 4º do Estatuto da Criança e do Adolescente (Lei nº 8.069/1990). É dever da família, da comunidade, da sociedade em geral e do poder público assegurar, com absoluta prioridade, a efetivação dos direitos referentes à vida, à saúde, à educação, ao esporte, ao lazer, à cultura, à dignidade, ao respeito, à liberdade e à convivência familiar e comunitária.\n\nBRASIL. Lei nº 8.069, 1990 (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"\"O problema não é a tela em si, mas o vazio que ela ocupa quando substitui o brincar, o conversar e o tédio produtivo da infância\", afirma uma pediatra especializada em desenvolvimento infantil. Para ela, o desafio das famílias contemporâneas não é banir a tecnologia, mas mediar seu uso de forma consciente e adequada a cada faixa etária."}
+    {rotulo:"Texto 1", conteudo:"No Brasil, 92% da população de 9 a 17 anos usa a internet, o que corresponde a 24,5 milhões de crianças e adolescentes. Quase três em cada dez (28%) começaram a acessar a rede até os 6 anos de idade, e 74% usam o celular para isso várias vezes ao dia.", fonte:"Cetic.br, TIC Kids Online Brasil 2025 (resumo)", url:"https://cetic.br/media/analises/tic_kids_online_brasil_2025_principais_resultados.pdf"},
+    {rotulo:"Texto 2", conteudo:"A Lei nº 15.100, de 13 de janeiro de 2025, proíbe que estudantes da educação básica usem celulares e outros aparelhos eletrônicos portáteis pessoais durante a aula, o recreio e os intervalos. O uso pedagógico, orientado por professores, continua permitido. A lei também trata do sofrimento psíquico e da saúde mental dos estudantes.", fonte:"Lei nº 15.100/2025 (resumo)", url:"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15100.htm"},
+    {rotulo:"Texto 3", conteudo:"A proporção de crianças e adolescentes que acessam a internet na escola caiu de 51%, em 2024, para 37%, em 2025, primeiro ano de vigência da lei que restringe o celular nas escolas. A regra, porém, vale para o ambiente escolar: em casa, o tempo e a forma de uso dependem da família.", fonte:"Cetic.br, TIC Kids Online Brasil 2025 (resumo)", url:"https://cetic.br/media/analises/tic_kids_online_brasil_2025_principais_resultados.pdf"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize o crescimento do tempo de tela entre crianças e adolescentes citando o Texto 1 (dado sobre horas diárias conectadas) → apresente o paradoxo (a tecnologia conecta virtualmente, mas pode isolar afetivamente) → feche com uma tese sobre qual é o principal desafio para um uso saudável das telas nessa faixa etária.",
+      dica:"📌 Contextualize o crescimento do tempo de tela entre crianças e adolescentes citando o Texto 1 (dado sobre acesso à internet e uso do celular) → apresente o paradoxo (a tecnologia conecta virtualmente, mas pode isolar afetivamente) → feche com uma tese sobre qual é o principal desafio para um uso saudável das telas nessa faixa etária.",
       conectivo:"Abra com algo como: 'Na infância contemporânea, marcada pela presença constante de dispositivos digitais,...' ou 'Se por um lado a tecnologia amplia o acesso à informação,'",
       evitar:"Evite abrir demonizando toda e qualquer tecnologia como 'malefício da modernidade' — a redação deve discutir o uso excessivo e desmediado, não a tecnologia em si."
     },
     dev1:{
-      dica:"📌 1º argumento: mostre os impactos do uso excessivo de telas no desenvolvimento infantil — sono, atenção, socialização —, usando o Texto 1 como base de dados.",
+      dica:"📌 1º argumento: mostre os impactos do uso excessivo de telas no desenvolvimento infantil — sono, atenção, socialização —, partindo do acesso cada vez mais cedo (Texto 1). Se citar dados de saúde, use uma fonte que você conheça de verdade.",
       conectivo:"'Em primeiro lugar,' / 'Isso se reflete, sobretudo,' / 'Nesse sentido,'",
       evitar:"Não liste sintomas genéricos sem embasamento ('causa depressão', 'vicia o cérebro') de forma alarmista — prefira associar o uso excessivo a consequências concretas mencionadas no texto de apoio."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — trate da responsabilidade compartilhada entre família, escola e poder público na mediação do uso de telas (Texto 2, sobre o dever de proteção integral), mostrando que a ausência de orientação e limites é o problema, não o dispositivo isoladamente.",
+      dica:"📌 2º argumento: mude de ângulo — trate da responsabilidade compartilhada entre família, escola e poder público na mediação do uso de telas (Textos 2 e 3: a lei limita o celular na escola, mas não alcança a casa), mostrando que a ausência de orientação e limites é o problema, não o dispositivo isoladamente.",
       conectivo:"'Ademais,' / 'Soma-se a isso' / 'Não se pode ignorar que'",
       evitar:"Evite repetir o argumento dos impactos no desenvolvimento do parágrafo anterior — aqui o foco deve ser QUEM é responsável por mediar esse uso e por que essa mediação tem falhado."
     },
@@ -6565,12 +6569,12 @@ const TEMAS = [
   }
 },
 {
-  id:"cyberb", emoji:"", cor:"#C026D3",
+  rev:1, id:"cyberb", emoji:"", cor:"#C026D3",
   titulo:"O cyberbullying e os desafios da construção de uma convivência digital saudável entre jovens",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Pesquisa do Comitê Gestor da Internet no Brasil aponta que quase um terço dos adolescentes usuários de internet já foi vítima de alguma forma de cyberbullying, como xingamentos, exclusão de grupos ou exposição de imagens sem consentimento. O levantamento destaca que a ausência de identificação clara dos agressores em ambientes digitais e a sensação de impunidade favorecem a repetição desses comportamentos.\n\nDisponível em: www.cetic.br. Acesso em: 20 set. 2023 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 2º da Lei nº 13.185/2015. Considera-se intimidação sistemática (bullying) todo ato de violência física ou psicológica, intencional e repetitivo, que ocorre sem motivação evidente, praticado por indivíduo ou grupo contra uma ou mais pessoas, podendo ocorrer inclusive por meio da rede mundial de computadores, quando é chamado de cyberbullying.\n\nBRASIL. Lei nº 13.185, 2015 (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"\"No mundo digital, a violência não termina quando a vítima sai do ambiente onde foi agredida — ela continua na palma da mão, a qualquer hora\", afirma uma psicóloga que atende adolescentes vítimas de assédio on-line. Para ela, o caráter contínuo e público do cyberbullying o torna, em muitos casos, mais devastador do que formas tradicionais de violência entre pares."}
+    {rotulo:"Texto 1", conteudo:"Cerca de um em cada oito estudantes brasileiros de 13 a 17 anos (12,7%) disse, em 2024, ter sofrido bullying virtual, isto é, ameaças, ofensas ou humilhações em redes sociais e aplicativos. Na região Norte, a proporção foi maior: 15,8%.", fonte:"IBGE, Pesquisa Nacional de Saúde do Escolar (PeNSE) 2024 (resumo)", url:"https://educa.ibge.gov.br/criancas/brasil/2848-nosso-povo/23222-bullying-aumentou-nas-escolas-brasileiras-em-2024.html"},
+    {rotulo:"Texto 2", conteudo:"Intimidação sistemática virtual (cyberbullying). Parágrafo único. Se a conduta é realizada por meio da rede de computadores, de rede social, de aplicativos, de jogos on-line ou por qualquer outro meio ou ambiente digital, ou transmitida em tempo real: Pena - reclusão, de 2 (dois) anos a 4 (quatro) anos, e multa, se a conduta não constituir crime mais grave.", fonte:"Código Penal, art. 146-A, incluído pela Lei nº 14.811/2024", url:"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm"},
+    {rotulo:"Texto 3", conteudo:"A parcela de estudantes que relataram sofrer bullying de forma repetida passou de 23%, em 2019, para 27,2%, em 2024. No ambiente virtual, cerca de um em cada dez admitiu já ter praticado esse tipo de agressão.", fonte:"IBGE, PeNSE 2024 (resumo)", url:"https://educa.ibge.gov.br/criancas/brasil/2848-nosso-povo/23222-bullying-aumentou-nas-escolas-brasileiras-em-2024.html"}
   ],
   dicas:{
     intro:{
@@ -6584,7 +6588,7 @@ const TEMAS = [
       evitar:"Não trate o cyberbullying como 'brincadeira que passou dos limites' — a banca espera reconhecimento da gravidade do fenômeno como forma real de violência, amparada inclusive por legislação específica."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — trate da fragilidade das escolas e das plataformas digitais em mediar conflitos e oferecer suporte às vítimas (Texto 2, sobre a definição legal do cyberbullying), mostrando a lacuna entre a lei existente e o acolhimento efetivo dos jovens afetados.",
+      dica:"📌 2º argumento: mude de ângulo — trate da fragilidade das escolas e das plataformas digitais em mediar conflitos e oferecer suporte às vítimas (Texto 2, sobre a lei que tornou o cyberbullying crime), mostrando a lacuna entre a lei existente e o acolhimento efetivo dos jovens afetados.",
       conectivo:"'Ademais,' / 'Soma-se a isso' / 'Não obstante a existência de legislação específica,'",
       evitar:"Evite repetir o argumento do anonimato do parágrafo anterior — aqui o foco deve ser a falta de estrutura de acolhimento e mediação nas escolas e plataformas, não as motivações do agressor."
     },
@@ -7185,12 +7189,12 @@ const TEMAS = [
   }
 },
 {
-  id:"saneamento", emoji:"", cor:"#0C4A6E",
+  rev:1, id:"saneamento", emoji:"", cor:"#0C4A6E",
   titulo:"Desafios do saneamento básico no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Mais de 35 milhões de brasileiros ainda não têm acesso a água tratada e cerca de 100 milhões não contam com coleta de esgoto, segundo o Sistema Nacional de Informações sobre Saneamento, vinculado ao Ministério das Cidades. A desigualdade é acentuada entre regiões: enquanto o Sudeste apresenta cobertura de esgotamento superior a 80%, o Norte não ultrapassa 30%.\n\nDisponível em: www.gov.br/cidades. Acesso em: 14 out. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 3º Os serviços públicos de saneamento básico serão prestados com base nos seguintes princípios fundamentais: universalização do acesso; integralidade, compreendida como o conjunto de todas as atividades e componentes de cada um dos diversos serviços de saneamento básico.\n\nBRASIL. Lei nº 14.026, de 15 de julho de 2020 – Novo Marco Legal do Saneamento (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"“Saneamento básico não é luxo, é saúde pública.” A frase, recorrente entre sanitaristas brasileiros, reflete um consenso técnico: a ausência de água tratada e esgotamento sanitário está diretamente ligada a doenças infecciosas, mortalidade infantil e perda de produtividade econômica nas regiões mais afetadas."}
+    {rotulo:"Texto 1", conteudo:"A rede de coleta de esgoto atendia 44,4% dos brasileiros em 2000 e 62,5% em 2022. Apesar do avanço, 49 milhões de pessoas, quase um quarto da população, ainda dependiam de soluções precárias, como fossas rudimentares, valas, rios e o mar.", fonte:"IBGE, Censo Demográfico 2022 (resumo)", url:"https://agenciagov.ebc.com.br/noticias/202402/domicilios-com-coleta-de-esgoto-crescem-18-pontos-percentuais-desde-2000"},
+    {rotulo:"Texto 2", conteudo:"Art. 11-B. Os contratos de prestação dos serviços públicos de saneamento básico deverão definir metas de universalização que garantam o atendimento de 99% (noventa e nove por cento) da população com água potável e de 90% (noventa por cento) da população com coleta e tratamento de esgotos até 31 de dezembro de 2033 [...].", fonte:"Lei nº 11.445/2007, com redação da Lei nº 14.026/2020", url:"https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14026.htm"},
+    {rotulo:"Texto 3", conteudo:"O acesso ao esgoto depende de onde se vive. No Sudeste, 86,2% dos moradores contavam com rede de coleta em 2022; no Norte, 22,8%. Nas cidades de até 5 mil habitantes, a cobertura era de 28,6%. A desigualdade também é racial: pretos e pardos são 68,6% das pessoas sem esgotamento adequado.", fonte:"IBGE, Censo Demográfico 2022 (resumo)", url:"https://educa.ibge.gov.br/jovens/materias-especiais/22064-caracteristicas-dos-domicilios-censo-2022.html"}
   ],
   dicas:{
     intro:{
@@ -7199,17 +7203,17 @@ const TEMAS = [
       evitar:"Evite abrir tratando saneamento como sinônimo apenas de 'água encanada' — o tema envolve também esgotamento sanitário e drenagem, e a introdução deve sinalizar essa amplitude."
     },
     dev1:{
-      dica:"📌 1º argumento: mostre a relação entre ausência de saneamento e problemas de saúde pública (doenças de veiculação hídrica, mortalidade infantil), sustentando com o dado regional do Texto 1.",
+      dica:"📌 1º argumento: mostre a relação entre ausência de saneamento e problemas de saúde pública (doenças de veiculação hídrica, mortalidade infantil), sustentando com o dado do Texto 1.",
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'Um dos efeitos mais graves dessa lacuna é'",
       evitar:"Não trate o problema apenas como 'falta de infraestrutura' de forma abstrata — conecte diretamente à saúde da população, que é o efeito mais grave e mensurável."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — mostre que, apesar do novo marco legal prever universalização até 2033 (Texto 2), a desigualdade de investimento entre regiões ricas e pobres ameaça cumprir essa meta, um problema de desigualdade regional/orçamentária.",
+      dica:"📌 2º argumento: mude de ângulo — mostre que, apesar do novo marco legal prever universalização até 2033 (Texto 2), a desigualdade entre regiões (Texto 3) ameaça cumprir essa meta, um problema de desigualdade regional/orçamentária.",
       conectivo:"'Ademais,' / 'Não obstante o novo marco legal,' / 'Some-se a isso'",
       evitar:"Evite repetir o argumento da saúde pública — este parágrafo deve tratar da desigualdade regional de investimento e da viabilidade da meta legal de universalização."
     },
     conclusao:{
-      dica:"📌 Proposta nos moldes da Competência 5: Agente (Ministério das Cidades, em parceria com estados e concessionárias de saneamento) + Ação (priorizar investimentos federais nas regiões com menor cobertura) + Meio (recursos do Fundo de Saneamento e parcerias público-privadas) + Finalidade (universalizar o acesso até o prazo legal) + efeito esperado.",
+      dica:"📌 Proposta nos moldes da Competência 5: Agente (Ministério das Cidades, em parceria com estados e concessionárias de saneamento) + Ação (priorizar investimentos federais nas regiões com menor cobertura) + Meio (recursos federais e parcerias público-privadas) + Finalidade (universalizar o acesso até o prazo legal) + efeito esperado.",
       conectivo:"'Diante do exposto,' / 'Portanto,' / 'É imprescindível, portanto,'",
       evitar:"Não deixe de detalhar o efeito esperado — dizer apenas 'o governo deve investir em saneamento' sem indicar prazo e prioridade regional enfraquece a proposta."
     }
@@ -8284,7 +8288,7 @@ function renderTemas(){
     const c=document.createElement('div');
     c.className='tema-card';
     c.style.setProperty('--cor',t.cor);
-    c.innerHTML='<span class="tema-icon-badge">'+temaRedacaoIconSVG(t.id)+'</span><h3>'+t.titulo+'</h3><p>'+t.textos[0].conteudo.substring(0,100)+'…</p>';
+    c.innerHTML='<span class="tema-icon-badge">'+temaRedacaoIconSVG(t.id)+'</span><h3>'+t.titulo+'</h3><p>'+t.textos[0].conteudo.substring(0,100)+'…</p>'+(t.rev?'<p class="tb-ok">✓ Textos conferidos na fonte</p>':'');
     c.onclick=()=>iniciarRedacao(t.id);
     grid.appendChild(c);
   });
@@ -8344,8 +8348,9 @@ function renderEssay(){
   let textosHtml='';
   if(S.etapa===1){
     textosHtml='<div class="textos-base">';
+    if(!S.tema.rev) textosHtml+='<p class="tb-aviso">Os textos deste tema ainda estão em revisão. Use-os para pensar no assunto, mas não copie dados, leis ou falas deles na redação sem conferir.</p>';
     S.tema.textos.forEach(t=>{
-      textosHtml+='<div class="texto-base-item"><div class="tb-titulo">'+t.rotulo+'</div>'+t.conteudo+'</div>';
+      textosHtml+='<div class="texto-base-item"><div class="tb-titulo">'+t.rotulo+'</div>'+t.conteudo+(t.fonte?'<div class="tb-fonte">Fonte: '+t.fonte+'. <a href="'+t.url+'" target="_blank" rel="noopener">Abrir a fonte</a></div>':'')+'</div>';
     });
     textosHtml+='</div>';
   }
