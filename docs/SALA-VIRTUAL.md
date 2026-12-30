@@ -9,6 +9,8 @@ Faça uma vez só, no computador. Leva uns 10 minutos.
 4. Apague o que está lá e cole todo o conteúdo de `docs/APPS-SCRIPT.gs`.
 5. Clique em salvar.
 6. Clique em **Implantar → Gerenciar implantações → lápis → Nova versão → Implantar**.
+   Se o Google pedir autorização, aceite com a sua conta: o código precisa da planilha e do Drive.
+   Se aparecer "O Google não verificou este app", toque em **Avançado** e siga: o app é o seu próprio código.
    Não use "Nova implantação": o endereço mudaria, e o portal deixaria de enviar resultados.
 
 ## 2. Criar a sua senha de professor
@@ -29,12 +31,14 @@ Faça uma vez só, no computador. Leva uns 10 minutos.
 
 ## No dia a dia
 - **Enviar:** escolha uma atividade do portal, escreva perguntas ou use as duas coisas.
+- **Fotos e arquivos:** marque "Pedir foto ou arquivo" ao criar a atividade. Eles vão para a pasta "Sala Virtual" do seu Drive, separados por turma e atividade, e abrem na tela de correção.
 - **Atividades:** veja quem entregou, corrija, dê nota ou devolva para refazer.
 - **Esqueceu o PIN:** Turmas → Alunos → **Zerar PIN**.
-- Tudo fica em quatro abas da planilha que começam com "Sala". Não mude os títulos das colunas.
+- Tudo fica em cinco abas da planilha que começam com "Sala". Não mude os títulos das colunas.
 
 ## Limites
 - Não há aviso automático no celular. Avise no grupo quando enviar algo.
-- O aluno não envia foto nem arquivo.
+- Até 5 arquivos por atividade, com 8 MB cada um: foto, PDF, Word, PowerPoint, Excel ou texto. Vídeo, só por link.
+- Os arquivos ocupam o espaço do seu Drive. No fim do ano, apague a pasta da turma.
 - O resultado do jogo só aparece se ele for feito no mesmo aparelho em que o aluno entrega.
-- Não compartilhe a planilha: ela tem nomes e respostas de menores. Combine o uso com a escola.
+- Não compartilhe a planilha nem a pasta do Drive: elas têm nomes e respostas de menores. Combine o uso com a escola.
