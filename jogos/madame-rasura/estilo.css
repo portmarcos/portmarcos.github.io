@@ -173,3 +173,29 @@ body:has(#dock) .trib .esc{padding-left:88px}body:has(#dock) .torre .vit{padding
 .torre #gr{background:none;padding:0;border-radius:0;box-shadow:none;color:#fff}
 @media(max-height:480px){body:has(#dock) .torre .vit button{width:15.5vw;height:42vh}.torre #gr{font-size:1.5rem}}
 @media(max-height:480px){#bolsa button{font-size:12px;line-height:1.2;grid-template-columns:30px 1fr auto}#bolsa button img{width:28px;height:30px}#bolsa{padding:7px 9px}body:has(#dock) .duel:not(.trib) .esc{padding-left:66px}}
+/* ===== painel das obras (capa) ===== */
+.painel{min-height:100dvh;background:var(--noite);color:#fff;padding-bottom:34px}
+.painel header{height:clamp(190px,34vh,330px);display:grid;align-content:end;padding:0 clamp(16px,4vw,56px) 14px;background:linear-gradient(rgba(29,26,43,.05) 20%,rgba(29,26,43,.72) 68%,var(--noite)),url(img/capa.webp) 60% 26%/cover}
+.painel h1{font-size:clamp(1.95rem,5vw,3.4rem);line-height:1.02;text-shadow:0 3px 18px #000;margin:0 0 6px}
+.painel header p{max-width:36rem;font-size:1.06rem;line-height:1.3;text-shadow:0 1px 8px #000;margin:0}
+.painel nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px clamp(16px,4vw,56px);background:var(--noite);border-bottom:1px solid #453d62;scrollbar-width:none}
+.painel nav>*{flex:none;min-height:42px;padding:8px 14px;border:1px solid #6d6390;border-radius:3px;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;max-width:12em;white-space:nowrap}
+.painel nav b{color:#ffd977}
+.painel main{padding:16px clamp(16px,4vw,56px) 0}
+.painel main>h2{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-size:1.7rem;margin:0}.painel main>h2 small{font:600 1rem var(--sans);color:#cfc8e2}
+.painel h3{font-size:1.18rem;margin:16px 0 9px;color:#ffd9b8}
+.obras{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+.obras button{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--papel);color:var(--tinta);border-radius:5px;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 6px 18px #0006;transition:transform .15s}
+.obras button:hover,.obras button:focus-visible{transform:translateY(-3px);outline:3px solid var(--rosa)}
+.obras img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.obras .tx{display:block;padding:9px 12px 12px}.obras b{display:block;font:800 1.18rem/1.1 var(--serif)}.obras small{display:block;font-size:.88rem;color:#5d5570;margin:2px 0 5px}.obras i{display:block;font-style:normal;font-weight:600;font-size:.98rem;line-height:1.22}
+.obras em{position:absolute;right:7px;top:7px;font-style:normal;font-weight:800;font-size:.82rem;background:#2f6b40;color:#fff;border-radius:3px;padding:3px 9px}.obras em.q{background:var(--azul)}
+.cacada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin-top:26px;background:var(--noite2);border-radius:5px;overflow:hidden}.cacada>img{width:100%;height:100%;object-fit:cover}.cacada>div{padding:18px 22px;display:grid;gap:11px;align-content:center}.cacada h2,.cacada p{margin:0}
+@media(max-width:600px){.obras{grid-template-columns:1fr 1fr;gap:11px}.obras .tx{padding:7px 9px 10px}.obras b{font-size:1.08rem}.obras i{font-size:.92rem}.cacada{grid-template-columns:1fr}.cacada>img{height:150px;object-position:60% 25%}}
+@media(max-height:480px){.painel header{height:150px}.obras{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}}
+#vira{cursor:pointer}
+@media(orientation:portrait) and (max-width:700px){.fuga #vira{align-content:center;gap:18px}.gira .fuga #vira::after{content:"Tocar para jogar em tela cheia";background:var(--rosa);color:#2a1016;font:800 1.05rem var(--sans);padding:13px 22px;border-radius:3px}}
+@media(max-width:600px){.cacada{grid-template-columns:minmax(0,1fr)}.cacada .quad img{width:42px;height:38px}.cacada .quad .ch{width:50px;height:46px;margin-left:2px}}
+@media(min-width:1000px){.obras{grid-template-columns:repeat(auto-fill,minmax(192px,1fr))}}
+@media(max-height:480px){.painel header{background-position:center,60% 34%}}
+@media(orientation:portrait) and (max-width:700px){body:has(.fuga #vira) #dock{top:auto;bottom:22px;left:0;right:0;transform:none;flex-direction:row;justify-content:center}body:has(.fuga #vira) #dock #bo{display:none}}
