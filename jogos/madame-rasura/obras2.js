@@ -8,6 +8,7 @@ const pares=(H,o,rel,fim,ok)=>{const p=palco(H,o.bg,'<div class="parz"><div>'+mi
  p.$$('[data-b]').forEach(b=>b.onclick=()=>{if(!a)return p.diz('Toque primeiro em um cartão da <b>esquerda</b>.');if(a.dataset.a!==b.dataset.b){if(errou(H,rel,fim))return;inf();return p.diz('<b>Esses dois não combinam (−2 horas).</b> Leia de novo.')}
   const z=o.l[+a.dataset.a];[a,b].forEach(x=>{x.disabled=true;x.classList.remove('sel');x.classList.add('ok');x.dataset.n=n+1});a=null;n++;rel.ac++;H.som('ok');inf();p.diz(z[2]);if(n===o.l.length)H.pausa(ok,4200)})};
 
+window.PALCO.pares=pares;
 /* ===== Policarpo Quaresma ===== */
 const TOMBO=[['Pede ao governo que o tupi seja a língua oficial.','Vira piada nos jornais e acaba no hospício.','O pedido é absurdo, mas a risada também é: ninguém discute a ideia, só o homem.'],
 ['Aprende violão para achar a música do país.','A vizinhança estranha: violão era tido como coisa de malandro.','Lima Barreto mostra o preconceito contra a cultura popular.'],
