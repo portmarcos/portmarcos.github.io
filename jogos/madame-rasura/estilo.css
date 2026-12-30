@@ -268,3 +268,16 @@ body:has(#dock) .trib .esc{padding-left:88px}body:has(#dock) .torre .vit{padding
 @media(min-width:561px){.baus:not(.sev),.jard,.cartz,.tars{grid-template-columns:repeat(3,1fr)}.q4{grid-template-columns:repeat(4,1fr)!important}.baus:not(.sev):not(.q4){grid-template-columns:repeat(4,1fr)}}
 @media(max-height:480px){.alvos{height:158px}.alvo{top:8px;padding:8px 14px}.fl{height:42px}.mira{bottom:46px}.mar{padding:6px 12px 30px}.forc{height:40px}.baus button{min-height:46px;padding:7px 9px;font-size:.95rem}.q4 button{min-height:64px}.jard button{min-height:74px;padding:7px 12px;font-size:.95rem}.cartz button{min-height:84px;padding:7px}.cartz em{font-size:.9rem;padding:6px}.vigia{padding:5px}.tars button{min-height:70px;padding:8px 11px}.jornal{padding:6px 14px 10px}.jornal h3{font-size:1.3rem;margin-top:5px}.praia img{height:100px}.saldo b{font-size:1.4rem}}
 @media(prefers-reduced-motion:reduce){.lv,.mar i{transition:none}}
+
+/* repertório para o ENEM */
+.rep header{background-size:cover;background-position:center}.rep h1{font-size:clamp(1.8rem,4.6vw,3rem)}
+.rep main{max-width:1120px;margin:auto;font-size:1.08rem;line-height:1.45}.rep main h2{margin:20px 0 6px;font-size:1.5rem}.rep main p{max-width:66ch;margin:0 0 10px}.rep .pq{color:#ddd6ee}
+.rep .bt.s{color:#fff;box-shadow:inset 0 0 0 2px #8c81b3}.rep .ini{margin:6px 0 18px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+.fichas article{background:var(--papel);color:var(--tinta);border-radius:4px;padding:16px 18px}.fichas h3{margin:0;color:var(--tinta);font-size:1.3rem;line-height:1.15}.fichas .au{color:#5b5170;font-weight:700}.fichas article p:last-child{margin:0}
+.tema{background:#ffd977;color:#2a1d08;border-radius:4px;padding:12px 18px}.tema small{display:block;font-size:.95rem}.tema b{font:800 1.4rem/1.2 var(--serif)}
+.escl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:10px;align-items:start}
+.fi{background:var(--papel);color:var(--tinta);border-radius:4px;overflow:hidden}.fi>button{display:block;width:100%;text-align:left;padding:13px 16px;background:none;color:inherit;font:inherit;cursor:pointer}.fi b{display:block;font:800 1.2rem/1.2 var(--serif)}.fi small{font-size:1rem;color:#5b5170}.fi>button[aria-expanded=true]{background:#fff}.fi>div{padding:4px 16px 14px;background:#fff}.fi.fora1{opacity:.6}
+.rep #rs{min-height:1.5em;margin:12px 0}.rep .op{color:var(--tinta)}.rep .op button{font:500 1.08rem/1.4 var(--sans);color:var(--tinta)}
+.cmp{display:block;margin:12px 0;font-weight:700}.cmp select,.cmp textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border:0;border-radius:3px;background:#fff;color:var(--tinta);font:500 1.05rem/1.4 var(--sans)}.conf{padding-left:1.2em;margin:0 0 16px}
+.rep.curto header{height:104px}.rep.curto h1{font-size:1.5rem}.rep.curto nav{padding-block:6px}
