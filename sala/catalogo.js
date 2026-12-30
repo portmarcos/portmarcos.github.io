@@ -158,6 +158,59 @@ window.CATALOGO=[
 ]
 ],
 [
+"Repertório para o ENEM",
+[
+[
+"/jogos/madame-rasura/?obra=repeduca",
+"Repertório: Educação e leitura"
+],
+[
+"/jogos/madame-rasura/?obra=repsaude",
+"Repertório: Saúde e saúde mental"
+],
+[
+"/jogos/madame-rasura/?obra=repambi",
+"Repertório: Meio ambiente e clima"
+],
+[
+"/jogos/madame-rasura/?obra=repraca",
+"Repertório: Racismo e povos tradicionais"
+],
+[
+"/jogos/madame-rasura/?obra=repdesig",
+"Repertório: Desigualdade, fome e moradia"
+],
+[
+"/jogos/madame-rasura/?obra=reptec",
+"Repertório: Tecnologia e redes sociais"
+],
+[
+"/jogos/madame-rasura/?obra=repcidad",
+"Repertório: Cidadania, política e democracia"
+],
+[
+"/jogos/madame-rasura/?obra=reptrab",
+"Repertório: Trabalho e trabalho doméstico"
+],
+[
+"/jogos/madame-rasura/?obra=repcuida",
+"Repertório: Infância, velhice e cuidado"
+],
+[
+"/jogos/madame-rasura/?obra=repviol",
+"Repertório: Violência, Justiça e direitos humanos"
+],
+[
+"/jogos/madame-rasura/?obra=repcult",
+"Repertório: Cultura, língua e identidade"
+],
+[
+"/jogos/madame-rasura/?obra=repsurpresa",
+"Repertório: Temas misturados"
+]
+]
+],
+[
 "Casos literários",
 [
 [
@@ -534,5 +587,17 @@ window.CONVERSA={
 "veredas": "Riobaldo é responsável pelo que fez, com pacto ou sem pacto?",
 "azevedo": "O que hoje parece “fada” na tela e é “lavadeira” na vida real?",
 "casimiro": "O que a saudade do poeta deixou de fora?",
-"tribunal": "Ache uma falácia em um comentário de rede social e explique o truque."
+"tribunal": "Ache uma falácia em um comentário de rede social e explique o truque.",
+"repeduca": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repsaude": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repambi": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repraca": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repdesig": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"reptec": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repcidad": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"reptrab": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repcuida": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repviol": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repcult": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema.",
+"repsurpresa": "Escolha um dos temas do treino e escreva um período que cite um livro, explique a ideia dele e a ligue ao tema."
 };
