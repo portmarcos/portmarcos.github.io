@@ -1,18 +1,19 @@
 /* GERADO: imitação da planilha para o modo ?teste=1. O miolo é cópia de docs/APPS-SCRIPT.gs.
    Mudou o .gs? Copie de novo aqui. Nada sai do aparelho. */
 (()=>{if(!/[?&]teste=1/.test(location.search)&&!window.SALA_TESTE)return;
-const K='sala-planilha-teste';let B={abas:{},props:{},cache:{}};try{B=JSON.parse(localStorage.getItem(K))||B}catch(e){}
+const K='sala-planilha-teste-2';let B={abas:{},props:{},cache:{}};try{B=JSON.parse(localStorage.getItem(K))||B}catch(e){}
 const salva=()=>{try{localStorage.setItem(K,JSON.stringify(B))}catch(e){}};
 class Aba{constructor(n){this.n=n}get l(){return B.abas[this.n]}getMaxRows(){return 1000}setFrozenRows(){}setFrozenColumns(){}setColumnWidths(){}getLastRow(){return this.l.length}
  appendRow(v){this.l.push(v.map(limpa));salva()}deleteRow(n){this.l.splice(n-1,1);salva()}getDataRange(){const l=this.l;return{getValues:()=>l.map(x=>x.slice())}}
  getRange(r,c,h,w){const t=this;const o={setNumberFormat:()=>o,setFontWeight:()=>o,setBackground:()=>o,setWrap:()=>o,setVerticalAlignment:()=>o,setValues(v){v.forEach((x,i)=>x.forEach((y,j)=>{(t.l[r-1+i]=t.l[r-1+i]||[])[c-1+j]=limpa(y)}));salva();return o}};return o}}
 const limpa=v=>typeof v==='string'&&v[0]==="'"?v.slice(1):v;
 const SS={getSheetByName:n=>B.abas[n]?new Aba(n):null,insertSheet:n=>{B.abas[n]=[];return new Aba(n)}};
-const SpreadsheetApp={getActiveSpreadsheet:()=>SS},ContentService={MimeType:{JSON:1},createTextOutput:t=>({t,setMimeType(){return this}})},PropertiesService={getScriptProperties:()=>({getProperty:k=>B.props[k]||null,setProperty:(k,v)=>{B.props[k]=v;salva()}})},CacheService={getScriptCache:()=>({get:k=>{const c=B.cache[k];return c&&c[1]>Date.now()?c[0]:null},put:(k,v,s)=>{B.cache[k]=[v,Date.now()+s*1000];salva()},remove:k=>{delete B.cache[k];salva()}})},LockService={getScriptLock:()=>({waitLock(){},releaseLock(){}})},
-Utilities={getUuid:()=>'xxxxxxxx-xxxx-4xxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16)),computeHmacSha256Signature:(a,b)=>{let h=5381;for(const c of a+'|'+b)h=(h*33^c.charCodeAt(0))>>>0;return String(h)},base64Encode:t=>btoa(t),formatDate:(d,z,f)=>{const s=d.toLocaleString('sv',{timeZone:z});return f.length>10?s.slice(0,16):s.slice(0,10)}};
+const pasta=id=>({getId:()=>id,isTrashed:()=>false,createFolder:n=>pasta(id+'/'+n),createFile:b=>({getId:()=>'f'+Utilities.getUuid(),getUrl:()=>'#teste',setTrashed(){},n:b.n})});
+const SpreadsheetApp={getActiveSpreadsheet:()=>SS},ContentService={MimeType:{JSON:1},createTextOutput:t=>({t,setMimeType(){return this}})},PropertiesService={getScriptProperties:()=>({getProperty:k=>B.props[k]||null,setProperty:(k,v)=>{B.props[k]=v;salva()}})},CacheService={getScriptCache:()=>({get:k=>{const c=B.cache[k];return c&&c[1]>Date.now()?c[0]:null},put:(k,v,s)=>{B.cache[k]=[v,Date.now()+s*1000];salva()},remove:k=>{delete B.cache[k];salva()}})},DriveApp={createFolder:n=>pasta(n),getFolderById:id=>pasta(id),getFileById:()=>({setTrashed(){}})},LockService={getScriptLock:()=>({waitLock(){},releaseLock(){}})},
+Utilities={getUuid:()=>'xxxxxxxx-xxxx-4xxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16)),computeHmacSha256Signature:(a,b)=>{let h=5381;for(const c of a+'|'+b)h=(h*33^c.charCodeAt(0))>>>0;return String(h)},base64Encode:t=>btoa(t),base64Decode:t=>[...atob(t)].map(c=>c.charCodeAt(0)<<24>>24),newBlob:(b,t,n)=>({n}),formatDate:(d,z,f)=>{const s=d.toLocaleString('sv',{timeZone:z});return f.length>10?s.slice(0,16):s.slice(0,10)}};
 /* ===== início da cópia ===== */
 /**
- * RECEPTOR DE RESULTADOS v5 (com a Sala) — Portal do Professor Marcos Cruz
+ * RECEPTOR DE RESULTADOS v6 (Sala com arquivos) — Portal do Professor Marcos Cruz
  * Cole na sua planilha (Extensões → Apps Script), salve e
  * reimplante: Implantar → Gerenciar implantações → ✏️ → Nova versão.
  * Depois, na planilha: menu "Sala virtual" → "Criar minha senha de professor".
@@ -73,22 +74,33 @@ function doPost(e) {
 
 /** Teste no navegador: abrir a URL deve mostrar a mensagem abaixo. */
 function doGet(e) {
-  if (e && e.parameter && e.parameter.sala) return salaJson_({ ok: true, sala: 5 });
+  if (e && e.parameter && e.parameter.sala) return salaJson_({ ok: true, sala: 6 });
   return ContentService.createTextOutput("✅ Receptor funcionando! Pode fechar esta página.");
 }
 
 /* ============================================================
    SALA VIRTUAL
-   Quatro abas: Sala Turmas, Sala Alunos, Sala Atividades, Sala Entregas.
+   Cinco abas: Sala Turmas, Sala Alunos, Sala Atividades, Sala Entregas, Sala Arquivos.
+   Fotos e arquivos dos alunos vão para o seu Drive, na pasta "Sala Virtual".
+   A pasta é só sua: não a compartilhe.
    A senha do professor fica só nas propriedades deste script,
    embaralhada. Ela nunca aparece no site nem na planilha.
    ============================================================ */
 const SALA_ABAS = {
   "Sala Turmas": ["codigo", "nome", "aberta", "criada"],
   "Sala Alunos": ["id", "turma", "nome", "pin", "sessao", "criado"],
-  "Sala Atividades": ["id", "turma", "titulo", "instrucoes", "link", "perguntas", "prazo", "situacao", "criada"],
-  "Sala Entregas": ["id", "atividade", "titulo", "turma", "aluno", "nome", "data", "atrasada", "respostas", "acertos", "total", "resultado", "situacao", "nota", "comentario"]
+  "Sala Atividades": ["id", "turma", "titulo", "instrucoes", "link", "perguntas", "prazo", "situacao", "criada", "arquivo"],
+  "Sala Entregas": ["id", "atividade", "titulo", "turma", "aluno", "nome", "data", "atrasada", "respostas", "acertos", "total", "resultado", "situacao", "nota", "comentario"],
+  "Sala Arquivos": ["id", "atividade", "aluno", "nome", "endereco", "tamanho", "data"]
 };
+const SALA_TIPOS = {
+  jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", pdf: "application/pdf", txt: "text/plain",
+  doc: "application/msword", odt: "application/vnd.oasis.opendocument.text",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+};
+const SALA_MAX_ARQUIVOS = 5, SALA_MAX_MB = 8;
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("Sala virtual")
@@ -102,6 +114,7 @@ function salaCriarSenha() {
   const s = r.getResponseText().trim();
   if (s.length < 8) { ui.alert("A senha precisa de pelo menos 8 caracteres. Tente de novo."); return; }
   PropertiesService.getScriptProperties().setProperty("SALA_SENHA", salaEmbaralha_("prof", s));
+  salaPasta_(null, "Sala Virtual"); /* já pede a autorização do Drive */
   ui.alert("Pronto! Entre em portmarcos.github.io/sala/professor.html com essa senha.");
 }
 
@@ -165,7 +178,74 @@ function salaNome_(n) {
 }
 function salaCodigo_(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
 
+/* pasta dentro de outra pasta; o id fica guardado, então você pode mudar o nome dela no Drive */
+function salaPasta_(mae, nome, chave) {
+  const p = PropertiesService.getScriptProperties(), k = "SALA_PASTA_" + (chave || "raiz"), id = p.getProperty(k);
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  const f = mae ? mae.createFolder(nome) : DriveApp.createFolder(nome);
+  p.setProperty(k, f.getId());
+  return f;
+}
+function salaTrancado_(f) {
+  const t = LockService.getScriptLock();
+  t.waitLock(25000);
+  try { return f(); } finally { t.releaseLock(); }
+}
+/* confere se o começo do arquivo combina com o tipo que ele diz ter */
+function salaConfereTipo_(ext, b) {
+  const n = i => (b[i] + 256) % 256, tem = l => l.every((v, i) => n(i) === v);
+  if (ext === "jpg" || ext === "jpeg") return tem([0xFF, 0xD8, 0xFF]);
+  if (ext === "png") return tem([0x89, 0x50, 0x4E, 0x47]);
+  if (ext === "webp") return tem([0x52, 0x49, 0x46, 0x46]);
+  if (ext === "pdf") return tem([0x25, 0x50, 0x44, 0x46]);
+  if (ext === "doc") return tem([0xD0, 0xCF, 0x11, 0xE0]);
+  if (ext === "txt") return true;
+  return tem([0x50, 0x4B]);
+}
+/* o arquivo sobe fora da trava: vários alunos podem enviar ao mesmo tempo */
+function salaAnexar_(d) {
+  const nome = String(d.nome || "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").trim().slice(-80), ext = (nome.match(/\.([a-z0-9]+)$/i) || ["", ""])[1].toLowerCase();
+  if (!SALA_TIPOS[ext]) throw salaErro_("Este tipo de arquivo não é aceito. Envie foto, PDF, Word, PowerPoint, Excel ou texto.");
+  const dados = String(d.dados || "");
+  if (!dados) throw salaErro_("O arquivo está vazio.");
+  if (dados.length * 0.75 > SALA_MAX_MB * 1048576) throw salaErro_("O arquivo passa de " + SALA_MAX_MB + " MB.");
+  const c = salaTrancado_(() => {
+    const a = salaAlunoDa_(d.sessao), at = salaPodeAnexar_(a, d.id), t = salaTentativa_("sala-arq-" + a.id, 40, 60);
+    if (salaArquivosDe_(at.id, a.id).length >= SALA_MAX_ARQUIVOS) throw salaErro_("O limite é de " + SALA_MAX_ARQUIVOS + " arquivos por atividade.");
+    t.errou();
+    const turma = salaLista_("Sala Turmas").find(x => x.codigo === a.turma);
+    const pt = salaPasta_(salaPasta_(null, "Sala Virtual"), turma ? turma.nome : a.turma, a.turma);
+    return { a: a, at: at, pasta: salaPasta_(pt, at.titulo, at.id) };
+  });
+  const bytes = Utilities.base64Decode(dados);
+  if (!salaConfereTipo_(ext, bytes)) throw salaErro_("Este arquivo parece estar com defeito. Tente outro.");
+  const f = c.pasta.createFile(Utilities.newBlob(bytes, SALA_TIPOS[ext], c.a.nome + " - " + nome));
+  const o = { id: f.getId(), atividade: c.at.id, aluno: c.a.id, nome: nome, endereco: f.getUrl(), tamanho: bytes.length, data: salaAgora_() };
+  try {
+    salaTrancado_(() => {
+      salaPodeAnexar_(c.a, c.at.id);
+      if (salaArquivosDe_(c.at.id, c.a.id).length >= SALA_MAX_ARQUIVOS) throw salaErro_("O limite é de " + SALA_MAX_ARQUIVOS + " arquivos por atividade.");
+      salaGrava_("Sala Arquivos", o);
+    });
+  } catch (e) { f.setTrashed(true); throw e; }
+  return { arquivo: { id: o.id, nome: o.nome } };
+}
+function salaArquivosDe_(atividade, aluno) {
+  return salaLista_("Sala Arquivos").filter(x => x.atividade === atividade && x.aluno === aluno);
+}
+function salaPodeAnexar_(a, id) {
+  const at = salaLista_("Sala Atividades").find(x => x.id === id && x.turma === a.turma && x.situacao === "aberta");
+  if (!at) throw salaErro_("Esta atividade foi encerrada.");
+  if (at.arquivo !== "sim") throw salaErro_("Esta atividade não pede arquivo.");
+  if (salaLista_("Sala Entregas").some(e => e.atividade === id && e.aluno === a.id && e.situacao !== "refazer")) throw salaErro_("Você já entregou esta atividade.");
+  return at;
+}
+
 function salaAtende_(d) {
+  if (d.acao === "anexar") {
+    try { return salaJson_(Object.assign({ ok: true }, salaAnexar_(d))); }
+    catch (e) { return salaJson_({ ok: false, erro: e.sala ? e.message : "O arquivo não chegou. Tente de novo.", sair: !!e.sair }); }
+  }
   const trava = LockService.getScriptLock();
   try {
     trava.waitLock(20000);
@@ -225,14 +305,15 @@ const SALA_ALUNO = {
   /* o aluno nunca recebe o gabarito antes de entregar */
   atividades(d) {
     const a = salaAlunoDa_(d.sessao);
-    const ent = salaLista_("Sala Entregas").filter(x => x.aluno === a.id);
+    const ent = salaLista_("Sala Entregas").filter(x => x.aluno === a.id), arq = salaLista_("Sala Arquivos").filter(x => x.aluno === a.id);
     const turma = salaLista_("Sala Turmas").find(t => t.codigo === a.turma);
     return {
       nome: a.nome, turma: turma ? turma.nome : a.turma,
       atividades: salaLista_("Sala Atividades").filter(x => x.turma === a.turma && x.situacao === "aberta").reverse().map(x => {
         const e = ent.find(y => y.atividade === x.id), feita = e && e.situacao !== "refazer";
         return {
-          id: x.id, titulo: x.titulo, instrucoes: x.instrucoes, link: x.link, prazo: x.prazo, criada: x.criada,
+          id: x.id, titulo: x.titulo, instrucoes: x.instrucoes, link: x.link, prazo: x.prazo, criada: x.criada, arquivo: x.arquivo === "sim",
+          arquivos: arq.filter(y => y.atividade === x.id).map(y => ({ id: y.id, nome: y.nome })),
           perguntas: salaPerguntas_(x).map(p => feita ? p : { t: p.t, o: p.o }),
           entrega: e ? { situacao: e.situacao, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), nota: e.nota, comentario: e.comentario } : null
         };
@@ -251,6 +332,7 @@ const SALA_ALUNO = {
       return String(r || "").trim().slice(0, 4000);
     });
     if (rs.some(r => r === null || r === "")) throw salaErro_("Responda a todas as perguntas antes de entregar.");
+    if (at.arquivo === "sim" && !salaArquivosDe_(at.id, a.id).length) throw salaErro_("Falta anexar a foto ou o arquivo.");
     const obj = ps.filter(p => p.o), ac = ps.filter((p, i) => p.o && rs[i] === p.c).length;
     const res = d.resultado ? JSON.stringify({ atividade: String(d.resultado.atividade || "").slice(0, 120), acertos: Number(d.resultado.acertos) || 0, total: Number(d.resultado.total) || 0 }) : "";
     const texto = JSON.stringify(rs);
@@ -260,6 +342,14 @@ const SALA_ALUNO = {
     Object.assign(e, { atividade: at.id, titulo: at.titulo, turma: a.turma, aluno: a.id, nome: a.nome, data: hoje, atrasada: at.prazo && hoje.slice(0, 10) > at.prazo ? "sim" : "não", respostas: texto, acertos: obj.length ? ac : "", total: obj.length || "", resultado: res, situacao: "entregue", nota: "" });
     salaGrava_("Sala Entregas", e);
     return { acertos: ac, total: obj.length };
+  },
+  tirarArquivo(d) {
+    const a = salaAlunoDa_(d.sessao), x = salaLista_("Sala Arquivos").find(y => y.id === d.arquivo && y.aluno === a.id);
+    if (!x) throw salaErro_("Arquivo não encontrado.");
+    salaPodeAnexar_(a, x.atividade);
+    try { DriveApp.getFileById(x.id).setTrashed(true); } catch (e) {}
+    salaAba_("Sala Arquivos").deleteRow(x._linha);
+    return {};
   }
 };
 
@@ -269,7 +359,7 @@ const SALA_PROF = {
     return {
       turmas: salaLista_("Sala Turmas").map(t => ({ codigo: t.codigo, nome: t.nome, aberta: t.aberta === "sim", alunos: al.filter(a => a.turma === t.codigo).map(a => ({ id: a.id, nome: a.nome, semPin: !a.pin })) })),
       atividades: salaLista_("Sala Atividades").reverse().map(a => ({
-        id: a.id, turma: a.turma, titulo: a.titulo, instrucoes: a.instrucoes, link: a.link, prazo: a.prazo, situacao: a.situacao, criada: a.criada, perguntas: salaPerguntas_(a),
+        id: a.id, turma: a.turma, titulo: a.titulo, instrucoes: a.instrucoes, link: a.link, prazo: a.prazo, situacao: a.situacao, criada: a.criada, arquivo: a.arquivo === "sim", perguntas: salaPerguntas_(a),
         entregas: en.filter(e => e.atividade === a.id && e.situacao !== "refazer").length,
         corrigir: en.filter(e => e.atividade === a.id && e.situacao === "entregue").length
       }))
@@ -304,12 +394,12 @@ const SALA_PROF = {
       }
       return q;
     });
-    if (!link && !ps.length) throw salaErro_("Escolha uma atividade do portal ou escreva uma pergunta.");
+    if (!link && !ps.length && !x.arquivo) throw salaErro_("Escolha uma atividade do portal, escreva uma pergunta ou peça um arquivo.");
     const perguntas = JSON.stringify(ps);
     if (perguntas.length > 40000) throw salaErro_("A atividade ficou longa demais. Divida em duas.");
     const turmas = salaLista_("Sala Turmas").map(t => t.codigo), alvo = (d.turmas || []).filter(t => turmas.indexOf(t) >= 0);
     if (!alvo.length) throw salaErro_("Escolha a turma.");
-    alvo.forEach(t => salaGrava_("Sala Atividades", { id: "t" + Utilities.getUuid(), turma: t, titulo: titulo.slice(0, 120), instrucoes: String(x.instrucoes || "").trim().slice(0, 4000), link: link, perguntas: perguntas, prazo: x.prazo || "", situacao: "aberta", criada: salaAgora_() }));
+    alvo.forEach(t => salaGrava_("Sala Atividades", { id: "t" + Utilities.getUuid(), turma: t, titulo: titulo.slice(0, 120), instrucoes: String(x.instrucoes || "").trim().slice(0, 4000), link: link, perguntas: perguntas, prazo: x.prazo || "", situacao: "aberta", criada: salaAgora_(), arquivo: x.arquivo ? "sim" : "não" }));
     return {};
   },
   situacao(d) {
@@ -318,7 +408,8 @@ const SALA_PROF = {
     a.situacao = d.aberta ? "aberta" : "encerrada"; salaGrava_("Sala Atividades", a); return {};
   },
   entregas(d) {
-    return { entregas: salaLista_("Sala Entregas").filter(e => e.atividade === d.id).map(e => ({ id: e.id, aluno: e.aluno, nome: e.nome, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), situacao: e.situacao, nota: e.nota, comentario: e.comentario })) };
+    const arq = salaLista_("Sala Arquivos").filter(x => x.atividade === d.id);
+    return { entregas: salaLista_("Sala Entregas").filter(e => e.atividade === d.id).map(e => ({ id: e.id, aluno: e.aluno, nome: e.nome, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), situacao: e.situacao, nota: e.nota, comentario: e.comentario, arquivos: arq.filter(x => x.aluno === e.aluno).map(x => ({ nome: x.nome, endereco: x.endereco })) })) };
   },
   corrigir(d) {
     const e = salaLista_("Sala Entregas").find(x => x.id === d.id);
@@ -335,7 +426,7 @@ const SALA_PROF = {
   removerAluno(d) {
     const a = salaLista_("Sala Alunos").find(x => x.id === d.id);
     if (!a) throw salaErro_("Aluno não encontrado.");
-    if (salaLista_("Sala Entregas").some(e => e.aluno === a.id)) throw salaErro_("Este aluno já entregou atividades. Para apagar os dados dele, use a planilha.");
+    if (salaLista_("Sala Entregas").concat(salaLista_("Sala Arquivos")).some(e => e.aluno === a.id)) throw salaErro_("Este aluno já entregou atividades. Para apagar os dados dele, use a planilha.");
     salaAba_("Sala Alunos").deleteRow(a._linha); return {};
   }
 };
@@ -343,5 +434,5 @@ const SALA_PROF = {
 /* ===== fim da cópia ===== */
 if(!B.props.SALA_SENHA)PropertiesService.getScriptProperties().setProperty('SALA_SENHA',salaEmbaralha_('prof','professor1'));
 if(!B.abas['Sala Turmas']){const s='professor1';SALA_PROF.criarTurma({nome:'Turma de teste'});const t=salaLista_('Sala Turmas')[0];t.codigo='TESTE';salaGrava_('Sala Turmas',t);
- SALA_PROF.salvarAtividade({turmas:['TESTE'],atividade:{titulo:'Vidas Secas: jogo e reflexão',instrucoes:'Jogue até o fim. Depois, responda às perguntas com as suas palavras.',link:'/jogos/madame-rasura/?obra=vidas',prazo:'',perguntas:[{t:'Por que as contas de Fabiano nunca batem com as do patrão?'},{t:'“Fabiano olhou o céu. Será que ia chover? Não ia.” A pergunta do meio é um exemplo de:',o:['discurso direto','discurso indireto livre','descrição objetiva','diálogo entre personagens'],c:1}]}})}
+ SALA_PROF.salvarAtividade({turmas:['TESTE'],atividade:{titulo:'Vidas Secas: jogo e reflexão',instrucoes:'Jogue até o fim. Depois, responda às perguntas com as suas palavras.',link:'/jogos/madame-rasura/?obra=vidas',prazo:'',arquivo:false,perguntas:[{t:'Por que as contas de Fabiano nunca batem com as do patrão?'},{t:'“Fabiano olhou o céu. Será que ia chover? Não ia.” A pergunta do meio é um exemplo de:',o:['discurso direto','discurso indireto livre','descrição objetiva','diálogo entre personagens'],c:1}]}});SALA_PROF.salvarAtividade({turmas:['TESTE'],atividade:{titulo:'Foto do caderno: resumo da aula',instrucoes:'Fotografe só o caderno, com boa luz e sem rostos.',arquivo:true,perguntas:[]}})}
 window.salaServidorTeste=async p=>{try{B=JSON.parse(localStorage.getItem(K))||B}catch(e){}await new Promise(r=>setTimeout(r,250));return JSON.parse(doPost({postData:{contents:JSON.stringify(p)}}).t)}})();
