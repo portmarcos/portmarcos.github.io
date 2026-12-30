@@ -1,7 +1,7 @@
 /* GERADO: imitação da planilha para o modo ?teste=1. O miolo é cópia de docs/APPS-SCRIPT.gs.
    Mudou o .gs? Copie de novo aqui. Nada sai do aparelho. */
 (()=>{if(!/[?&]teste=1/.test(location.search)&&!window.SALA_TESTE)return;
-const K='sala-planilha-teste-3';let B={abas:{},props:{},cache:{}};try{B=JSON.parse(localStorage.getItem(K))||B}catch(e){}
+const K='sala-planilha-teste-4';let B={abas:{},props:{},cache:{}};try{B=JSON.parse(localStorage.getItem(K))||B}catch(e){}
 const salva=()=>{try{localStorage.setItem(K,JSON.stringify(B))}catch(e){}};
 class Aba{constructor(n){this.n=n}get l(){return B.abas[this.n]}getMaxRows(){return 1000}getMaxColumns(){return 26}insertColumnsAfter(){}insertRowsAfter(){}setFrozenRows(){}setFrozenColumns(){}setColumnWidths(){}getLastColumn(){return(this.l[0]||[]).length}clearContents(){this.l.length=0}getLastRow(){return this.l.length}
  appendRow(v){this.l.push(v.map(limpa));salva()}deleteRow(n){this.l.splice(n-1,1);salva()}getDataRange(){const l=this.l;return{getValues:()=>l.map(x=>x.slice())}}
@@ -13,7 +13,7 @@ const SpreadsheetApp={getActiveSpreadsheet:()=>SS},ContentService={MimeType:{JSO
 Utilities={getUuid:()=>'xxxxxxxx-xxxx-4xxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16)),computeHmacSha256Signature:(a,b)=>{let h=5381;for(const c of a+'|'+b)h=(h*33^c.charCodeAt(0))>>>0;return String(h)},base64Encode:t=>btoa(t),base64Decode:t=>[...atob(t)].map(c=>c.charCodeAt(0)<<24>>24),newBlob:(b,t,n)=>({n}),formatDate:(d,z,f)=>{const s=d.toLocaleString('sv',{timeZone:z});return f.length>10?s.slice(0,16):s.slice(0,10)}};
 /* ===== início da cópia ===== */
 /**
- * RECEPTOR DE RESULTADOS v7 (Sala com arquivos e tabela de notas) — Portal do Professor Marcos Cruz
+ * RECEPTOR DE RESULTADOS v8 (Sala com arquivos, notas em papel e períodos) — Portal do Professor Marcos Cruz
  * Cole na sua planilha (Extensões → Apps Script), salve e
  * reimplante: Implantar → Gerenciar implantações → ✏️ → Nova versão.
  * Depois, na planilha: menu "Sala virtual" → "Criar minha senha de professor".
@@ -74,7 +74,7 @@ function doPost(e) {
 
 /** Teste no navegador: abrir a URL deve mostrar a mensagem abaixo. */
 function doGet(e) {
-  if (e && e.parameter && e.parameter.sala) return salaJson_({ ok: true, sala: 7 });
+  if (e && e.parameter && e.parameter.sala) return salaJson_({ ok: true, sala: 8 });
   return ContentService.createTextOutput("✅ Receptor funcionando! Pode fechar esta página.");
 }
 
@@ -89,10 +89,11 @@ function doGet(e) {
 const SALA_ABAS = {
   "Sala Turmas": ["codigo", "nome", "aberta", "criada"],
   "Sala Alunos": ["id", "turma", "nome", "pin", "sessao", "criado"],
-  "Sala Atividades": ["id", "turma", "titulo", "instrucoes", "link", "perguntas", "prazo", "situacao", "criada", "arquivo", "valor"],
+  "Sala Atividades": ["id", "turma", "titulo", "instrucoes", "link", "perguntas", "prazo", "situacao", "criada", "arquivo", "valor", "papel", "periodo"],
   "Sala Entregas": ["id", "atividade", "titulo", "turma", "aluno", "nome", "data", "atrasada", "respostas", "acertos", "total", "resultado", "situacao", "nota", "comentario"],
   "Sala Arquivos": ["id", "atividade", "aluno", "nome", "endereco", "tamanho", "data"]
 };
+const SALA_PERIODOS = ["1º bimestre", "2º bimestre", "3º bimestre", "4º bimestre", "1º trimestre", "2º trimestre", "3º trimestre"];
 const SALA_TIPOS = {
   jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", pdf: "application/pdf", txt: "text/plain",
   doc: "application/msword", odt: "application/vnd.oasis.opendocument.text",
@@ -194,10 +195,13 @@ function salaNumero_(t) {
   const s = String(t === undefined || t === null ? "" : t).trim().replace(",", ".");
   return /^\d+(\.\d+)?$/.test(s) ? Number(s) : null;
 }
+/* atividades sem período ficam no fim */
+function salaOrdem_(a) { const i = SALA_PERIODOS.indexOf(a.periodo); return i < 0 ? 99 : i; }
 /* tabela de notas de uma turma: alunos nas linhas, atividades nas colunas */
 function salaNotas_(codigo) {
   const en = salaLista_("Sala Entregas").filter(e => e.turma === codigo), hoje = salaAgora_().slice(0, 10);
-  const at = salaLista_("Sala Atividades").filter(a => a.turma === codigo).map(a => ({ id: a.id, titulo: a.titulo, valor: a.valor, prazo: a.prazo, aberta: a.situacao === "aberta" }));
+  const at = salaLista_("Sala Atividades").filter(a => a.turma === codigo).map(a => ({ id: a.id, titulo: a.titulo, valor: a.valor, prazo: a.prazo, papel: a.papel === "sim", periodo: a.periodo, aberta: a.situacao === "aberta" }))
+    .map((a, i) => [a, i]).sort((p, q) => salaOrdem_(p[0]) - salaOrdem_(q[0]) || p[1] - q[1]).map(p => p[0]);
   const al = salaLista_("Sala Alunos").filter(a => a.turma === codigo).sort((a, b) => salaNome_(a.nome) < salaNome_(b.nome) ? -1 : 1);
   return {
     atividades: at,
@@ -207,6 +211,7 @@ function salaNotas_(codigo) {
         const e = en.find(y => y.atividade === x.id && y.aluno === a.id);
         if (e && e.situacao === "corrigida") { soma += salaNumero_(e.nota) || 0; return { id: e.id, s: "corrigida", nota: e.nota }; }
         if (e && e.situacao === "entregue") return { id: e.id, s: "entregue" };
+        if (x.papel) return { s: "papel" };
         faltam++;
         return { s: e ? "refazer" : !x.aberta || (x.prazo && x.prazo < hoje) ? "atrasada" : "falta" };
       });
@@ -220,9 +225,20 @@ function salaAbaNotas_(codigo, t) {
   if (!turma) return;
   const ss = SpreadsheetApp.getActiveSpreadsheet(), nome = ("Notas " + turma.nome.replace(/[\[\]*?\/\\:']/g, " ")).slice(0, 80) + " (" + codigo + ")";
   t = t || salaNotas_(codigo);
-  const aba = ss.getSheetByName(nome) || ss.insertSheet(nome), NOME = { entregue: "Corrigir", refazer: "Refazer", falta: "Falta", atrasada: "Não entregou" };
-  const cab = ["Aluno"].concat(t.atividades.map(a => salaTexto_(a.titulo + (a.valor ? " (" + a.valor + ")" : ""), 150)), ["Total", "Faltam"]);
-  const linhas = t.alunos.map(a => [salaTexto_(a.nome)].concat(a.notas.map(n => {
+  const aba = ss.getSheetByName(nome) || ss.insertSheet(nome), NOME = { entregue: "Corrigir", refazer: "Refazer", falta: "Falta", atrasada: "Não entregou", papel: "Sem nota" };
+  /* colunas: atividades de cada período, com a soma dele, e o total no fim */
+  const per = t.atividades.map(a => a.periodo || "").filter((p, i, l) => l.indexOf(p) === i), col = [];
+  per.forEach(p => {
+    t.atividades.forEach((a, i) => { if ((a.periodo || "") === p) col.push({ i: i }); });
+    if (p) col.push({ soma: p });
+  });
+  const cab = ["Aluno"].concat(col.map(c => {
+    if (c.soma) return "Soma do " + c.soma;
+    const a = t.atividades[c.i]; return salaTexto_(a.titulo + (a.valor ? " (" + a.valor + ")" : ""), 150);
+  }), ["Total", "Faltam"]);
+  const linhas = t.alunos.map(a => [salaTexto_(a.nome)].concat(col.map(c => {
+    if (c.soma) return Math.round(a.notas.reduce((s, n, i) => s + (t.atividades[i].periodo === c.soma && n.s === "corrigida" ? salaNumero_(n.nota) || 0 : 0), 0) * 100) / 100;
+    const n = a.notas[c.i];
     if (n.s !== "corrigida") return NOME[n.s];
     const v = salaNumero_(n.nota); return v === null ? salaTexto_(n.nota || "Corrigida") : v;
   }), [a.soma, a.faltam]));
@@ -284,7 +300,7 @@ function salaArquivosDe_(atividade, aluno) {
 }
 function salaPodeAnexar_(a, id) {
   const at = salaLista_("Sala Atividades").find(x => x.id === id && x.turma === a.turma && x.situacao === "aberta");
-  if (!at) throw salaErro_("Esta atividade foi encerrada.");
+  if (!at || at.papel === "sim") throw salaErro_("Esta atividade foi encerrada.");
   if (at.arquivo !== "sim") throw salaErro_("Esta atividade não pede arquivo.");
   if (salaLista_("Sala Entregas").some(e => e.atividade === id && e.aluno === a.id && e.situacao !== "refazer")) throw salaErro_("Você já entregou esta atividade.");
   return at;
@@ -361,10 +377,10 @@ const SALA_ALUNO = {
       atividades: salaLista_("Sala Atividades").filter(x => x.turma === a.turma).reverse().map(x => {
         const e = ent.find(y => y.atividade === x.id), feita = e && e.situacao !== "refazer", aberta = x.situacao === "aberta";
         return {
-          id: x.id, titulo: x.titulo, instrucoes: x.instrucoes, link: x.link, prazo: x.prazo, criada: x.criada, valor: x.valor, aberta: aberta, arquivo: x.arquivo === "sim",
+          id: x.id, titulo: x.titulo, instrucoes: x.instrucoes, link: x.link, prazo: x.prazo, criada: x.criada, valor: x.valor, papel: x.papel === "sim", periodo: x.periodo, aberta: aberta, arquivo: x.arquivo === "sim",
           arquivos: arq.filter(y => y.atividade === x.id).map(y => ({ id: y.id, nome: y.nome })),
           perguntas: feita ? salaPerguntas_(x) : aberta ? salaPerguntas_(x).map(p => ({ t: p.t, o: p.o })) : [],
-          entrega: e ? { situacao: e.situacao, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), nota: e.nota, comentario: e.comentario } : null
+          entrega: e ? { mao: !e.respostas, situacao: e.situacao, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), nota: e.nota, comentario: e.comentario } : null
         };
       })
     };
@@ -373,6 +389,7 @@ const SALA_ALUNO = {
     const a = salaAlunoDa_(d.sessao);
     const at = salaLista_("Sala Atividades").find(x => x.id === d.id && x.turma === a.turma && x.situacao === "aberta");
     if (!at) throw salaErro_("Esta atividade foi encerrada.");
+    if (at.papel === "sim") throw salaErro_("Esta atividade é feita em sala.");
     let e = salaLista_("Sala Entregas").find(x => x.atividade === at.id && x.aluno === a.id);
     if (e && e.situacao !== "refazer") throw salaErro_("Você já entregou esta atividade.");
     const ps = salaPerguntas_(at), rs = ps.map((p, i) => {
@@ -408,7 +425,7 @@ const SALA_PROF = {
     return {
       turmas: salaLista_("Sala Turmas").map(t => ({ codigo: t.codigo, nome: t.nome, aberta: t.aberta === "sim", alunos: al.filter(a => a.turma === t.codigo).map(a => ({ id: a.id, nome: a.nome, semPin: !a.pin })) })),
       atividades: salaLista_("Sala Atividades").reverse().map(a => ({
-        id: a.id, turma: a.turma, titulo: a.titulo, instrucoes: a.instrucoes, link: a.link, prazo: a.prazo, situacao: a.situacao, criada: a.criada, valor: a.valor, arquivo: a.arquivo === "sim", perguntas: salaPerguntas_(a),
+        id: a.id, turma: a.turma, titulo: a.titulo, instrucoes: a.instrucoes, link: a.link, prazo: a.prazo, situacao: a.situacao, criada: a.criada, valor: a.valor, papel: a.papel === "sim", periodo: a.periodo, arquivo: a.arquivo === "sim", perguntas: salaPerguntas_(a),
         entregas: en.filter(e => e.atividade === a.id && e.situacao !== "refazer").length,
         corrigir: en.filter(e => e.atividade === a.id && e.situacao === "entregue").length
       }))
@@ -440,7 +457,8 @@ const SALA_PROF = {
     if (x.prazo && !/^\d{4}-\d\d-\d\d$/.test(x.prazo)) throw salaErro_("Prazo inválido.");
     const valor = String(x.valor || "").trim();
     if (valor && !(salaNumero_(valor) > 0)) throw salaErro_("Escreva o valor em números, como 5 ou 2,5.");
-    const ps = (x.perguntas || []).map(p => {
+    if (x.periodo && SALA_PERIODOS.indexOf(x.periodo) < 0) throw salaErro_("Período inválido.");
+    const ps = (x.papel ? [] : x.perguntas || []).map(p => {
       const q = { t: String(p.t || "").trim() };
       if (!q.t) throw salaErro_("Há uma pergunta sem texto.");
       if (p.o) {
@@ -450,12 +468,12 @@ const SALA_PROF = {
       }
       return q;
     });
-    if (!link && !ps.length && !x.arquivo) throw salaErro_("Escolha uma atividade do portal, escreva uma pergunta ou peça um arquivo.");
+    if (!x.papel && !link && !ps.length && !x.arquivo) throw salaErro_("Escolha uma atividade do portal, escreva uma pergunta ou peça um arquivo.");
     const perguntas = JSON.stringify(ps);
     if (perguntas.length > 40000) throw salaErro_("A atividade ficou longa demais. Divida em duas.");
     const turmas = salaLista_("Sala Turmas").map(t => t.codigo), alvo = (d.turmas || []).filter(t => turmas.indexOf(t) >= 0);
     if (!alvo.length) throw salaErro_("Escolha a turma.");
-    alvo.forEach(t => salaGrava_("Sala Atividades", { id: "t" + Utilities.getUuid(), turma: t, titulo: titulo.slice(0, 120), instrucoes: String(x.instrucoes || "").trim().slice(0, 4000), link: link, perguntas: perguntas, prazo: x.prazo || "", situacao: "aberta", criada: salaAgora_(), arquivo: x.arquivo ? "sim" : "não", valor: valor }));
+    alvo.forEach(t => salaGrava_("Sala Atividades", { id: "t" + Utilities.getUuid(), turma: t, titulo: titulo.slice(0, 120), instrucoes: String(x.instrucoes || "").trim().slice(0, 4000), link: x.papel ? "" : link, perguntas: perguntas, prazo: x.prazo || "", situacao: "aberta", criada: salaAgora_(), arquivo: x.arquivo && !x.papel ? "sim" : "não", valor: valor, papel: x.papel ? "sim" : "não", periodo: x.periodo || "" }));
     return {};
   },
   situacao(d) {
@@ -463,9 +481,49 @@ const SALA_PROF = {
     if (!a) throw salaErro_("Atividade não encontrada.");
     a.situacao = d.aberta ? "aberta" : "encerrada"; salaGrava_("Sala Atividades", a); return {};
   },
+  /* corrige prazo, valor e período de uma atividade já enviada */
+  ajustar(d) {
+    const a = salaLista_("Sala Atividades").find(x => x.id === d.id), valor = String(d.valor || "").trim();
+    if (!a) throw salaErro_("Atividade não encontrada.");
+    if (d.prazo && !/^\d{4}-\d\d-\d\d$/.test(d.prazo)) throw salaErro_("Prazo inválido.");
+    if (valor && !(salaNumero_(valor) > 0)) throw salaErro_("Escreva o valor em números, como 5 ou 2,5.");
+    if (d.periodo && SALA_PERIODOS.indexOf(d.periodo) < 0) throw salaErro_("Período inválido.");
+    if (valor && salaLista_("Sala Entregas").some(e => e.atividade === a.id && salaNumero_(e.nota) > salaNumero_(valor))) throw salaErro_("Já existe nota maior que " + valor + " nesta atividade.");
+    a.prazo = d.prazo || ""; a.valor = valor; a.periodo = d.periodo || "";
+    salaGrava_("Sala Atividades", a);
+    try { salaAbaNotas_(a.turma); } catch (x) {}
+    return {};
+  },
+  /* notas da turma de uma vez: prova em papel, seminário, caderno visto em sala */
+  lancar(d) {
+    const at = salaLista_("Sala Atividades").find(x => x.id === d.id);
+    if (!at) throw salaErro_("Atividade não encontrada.");
+    const al = salaLista_("Sala Alunos").filter(a => a.turma === at.turma), en = salaLista_("Sala Entregas").filter(e => e.atividade === at.id);
+    const lote = (d.notas || []).slice(0, 200).map(n => {
+      const a = al.find(x => x.id === n.aluno), nota = String(n.nota || "").trim().slice(0, 10);
+      if (!a) throw salaErro_("Aluno não encontrado. Atualize a página.");
+      if (nota && at.valor) {
+        const v = salaNumero_(nota);
+        if (v === null) throw salaErro_("Confira a nota de " + a.nome + ": use números, como 4 ou 3,5.");
+        if (v > salaNumero_(at.valor)) throw salaErro_("Confira a nota de " + a.nome + ": a atividade vale " + at.valor + ".");
+      }
+      return { a: a, nota: nota, e: en.find(e => e.aluno === a.id) };
+    });
+    const apaga = [];
+    lote.forEach(l => {
+      const e = l.e;
+      if (!l.nota) { if (e && !e.respostas) apaga.push(e._linha); return; } /* só apaga nota lançada à mão */
+      if (e && e.nota === l.nota && e.situacao === "corrigida") return;
+      if (e) { e.nota = l.nota; e.situacao = "corrigida"; salaGrava_("Sala Entregas", e); }
+      else salaGrava_("Sala Entregas", { id: "e" + Utilities.getUuid(), atividade: at.id, titulo: at.titulo, turma: at.turma, aluno: l.a.id, nome: l.a.nome, data: salaAgora_(), atrasada: "não", situacao: "corrigida", nota: l.nota });
+    });
+    apaga.sort((a, b) => b - a).forEach(n => salaAba_("Sala Entregas").deleteRow(n));
+    try { salaAbaNotas_(at.turma); } catch (x) {}
+    return {};
+  },
   entregas(d) {
     const arq = salaLista_("Sala Arquivos").filter(x => x.atividade === d.id);
-    return { entregas: salaLista_("Sala Entregas").filter(e => e.atividade === d.id).map(e => ({ id: e.id, aluno: e.aluno, nome: e.nome, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), situacao: e.situacao, nota: e.nota, comentario: e.comentario, arquivos: arq.filter(x => x.aluno === e.aluno).map(x => ({ nome: x.nome, endereco: x.endereco })) })) };
+    return { entregas: salaLista_("Sala Entregas").filter(e => e.atividade === d.id).map(e => ({ id: e.id, mao: !e.respostas, aluno: e.aluno, nome: e.nome, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), situacao: e.situacao, nota: e.nota, comentario: e.comentario, arquivos: arq.filter(x => x.aluno === e.aluno).map(x => ({ nome: x.nome, endereco: x.endereco })) })) };
   },
   corrigir(d) {
     const e = salaLista_("Sala Entregas").find(x => x.id === d.id);
@@ -498,5 +556,5 @@ const SALA_PROF = {
 /* ===== fim da cópia ===== */
 if(!B.props.SALA_SENHA)PropertiesService.getScriptProperties().setProperty('SALA_SENHA',salaEmbaralha_('prof','professor1'));
 if(!B.abas['Sala Turmas']){const s='professor1';SALA_PROF.criarTurma({nome:'Turma de teste'});const t=salaLista_('Sala Turmas')[0];t.codigo='TESTE';salaGrava_('Sala Turmas',t);SALA_PROF.criarTurma({nome:'Informática'});const t2=salaLista_('Sala Turmas')[1];t2.codigo='INFO';salaGrava_('Sala Turmas',t2);
- SALA_PROF.salvarAtividade({turmas:['TESTE'],atividade:{titulo:'Vidas Secas: jogo e reflexão',instrucoes:'Jogue até o fim. Depois, responda às perguntas com as suas palavras.',link:'/jogos/madame-rasura/?obra=vidas',prazo:'',arquivo:false,valor:'5',perguntas:[{t:'Por que as contas de Fabiano nunca batem com as do patrão?'},{t:'“Fabiano olhou o céu. Será que ia chover? Não ia.” A pergunta do meio é um exemplo de:',o:['discurso direto','discurso indireto livre','descrição objetiva','diálogo entre personagens'],c:1}]}});SALA_PROF.salvarAtividade({turmas:['TESTE'],atividade:{titulo:'Foto do caderno: resumo da aula',instrucoes:'Fotografe só o caderno, com boa luz e sem rostos.',arquivo:true,valor:'3',perguntas:[]}})}
+ SALA_PROF.salvarAtividade({turmas:['TESTE'],atividade:{titulo:'Vidas Secas: jogo e reflexão',instrucoes:'Jogue até o fim. Depois, responda às perguntas com as suas palavras.',link:'/jogos/madame-rasura/?obra=vidas',prazo:'',arquivo:false,valor:'5',periodo:'1º bimestre',perguntas:[{t:'Por que as contas de Fabiano nunca batem com as do patrão?'},{t:'“Fabiano olhou o céu. Será que ia chover? Não ia.” A pergunta do meio é um exemplo de:',o:['discurso direto','discurso indireto livre','descrição objetiva','diálogo entre personagens'],c:1}]}});SALA_PROF.salvarAtividade({turmas:['TESTE'],atividade:{titulo:'Foto do caderno: resumo da aula',instrucoes:'Fotografe só o caderno, com boa luz e sem rostos.',arquivo:true,valor:'3',periodo:'2º bimestre',perguntas:[]}})}
 window.salaServidorTeste=async p=>{try{B=JSON.parse(localStorage.getItem(K))||B}catch(e){}await new Promise(r=>setTimeout(r,250));return JSON.parse(doPost({postData:{contents:JSON.stringify(p)}}).t)}})();
