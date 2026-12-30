@@ -1,5 +1,5 @@
 /**
- * RECEPTOR DE RESULTADOS v6 (Sala com arquivos) — Portal do Professor Marcos Cruz
+ * RECEPTOR DE RESULTADOS v7 (Sala com arquivos e tabela de notas) — Portal do Professor Marcos Cruz
  * Cole na sua planilha (Extensões → Apps Script), salve e
  * reimplante: Implantar → Gerenciar implantações → ✏️ → Nova versão.
  * Depois, na planilha: menu "Sala virtual" → "Criar minha senha de professor".
@@ -60,7 +60,7 @@ function doPost(e) {
 
 /** Teste no navegador: abrir a URL deve mostrar a mensagem abaixo. */
 function doGet(e) {
-  if (e && e.parameter && e.parameter.sala) return salaJson_({ ok: true, sala: 6 });
+  if (e && e.parameter && e.parameter.sala) return salaJson_({ ok: true, sala: 7 });
   return ContentService.createTextOutput("✅ Receptor funcionando! Pode fechar esta página.");
 }
 
@@ -75,7 +75,7 @@ function doGet(e) {
 const SALA_ABAS = {
   "Sala Turmas": ["codigo", "nome", "aberta", "criada"],
   "Sala Alunos": ["id", "turma", "nome", "pin", "sessao", "criado"],
-  "Sala Atividades": ["id", "turma", "titulo", "instrucoes", "link", "perguntas", "prazo", "situacao", "criada", "arquivo"],
+  "Sala Atividades": ["id", "turma", "titulo", "instrucoes", "link", "perguntas", "prazo", "situacao", "criada", "arquivo", "valor"],
   "Sala Entregas": ["id", "atividade", "titulo", "turma", "aluno", "nome", "data", "atrasada", "respostas", "acertos", "total", "resultado", "situacao", "nota", "comentario"],
   "Sala Arquivos": ["id", "atividade", "aluno", "nome", "endereco", "tamanho", "data"]
 };
@@ -90,7 +90,8 @@ const SALA_MAX_ARQUIVOS = 5, SALA_MAX_MB = 8;
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("Sala virtual")
-    .addItem("Criar minha senha de professor", "salaCriarSenha").addToUi();
+    .addItem("Criar minha senha de professor", "salaCriarSenha")
+    .addItem("Atualizar as tabelas de notas", "salaTodasAsNotas").addToUi();
 }
 
 function salaCriarSenha() {
@@ -136,6 +137,9 @@ function salaAba_(nome) {
     aba.getRange(1, 1, aba.getMaxRows(), cab.length).setNumberFormat("@");
     aba.getRange(1, 1, 1, cab.length).setValues([cab]).setFontWeight("bold").setBackground("#E8F0FE");
     aba.setFrozenRows(1);
+  } else if (aba.getLastColumn() < cab.length) { /* versão nova trouxe colunas a mais */
+    aba.getRange(1, 1, aba.getMaxRows(), cab.length).setNumberFormat("@");
+    aba.getRange(1, 1, 1, cab.length).setValues([cab]).setFontWeight("bold").setBackground("#E8F0FE");
   }
   return aba;
 }
@@ -172,6 +176,51 @@ function salaPasta_(mae, nome, chave) {
   p.setProperty(k, f.getId());
   return f;
 }
+function salaNumero_(t) {
+  const s = String(t === undefined || t === null ? "" : t).trim().replace(",", ".");
+  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : null;
+}
+/* tabela de notas de uma turma: alunos nas linhas, atividades nas colunas */
+function salaNotas_(codigo) {
+  const en = salaLista_("Sala Entregas").filter(e => e.turma === codigo), hoje = salaAgora_().slice(0, 10);
+  const at = salaLista_("Sala Atividades").filter(a => a.turma === codigo).map(a => ({ id: a.id, titulo: a.titulo, valor: a.valor, prazo: a.prazo, aberta: a.situacao === "aberta" }));
+  const al = salaLista_("Sala Alunos").filter(a => a.turma === codigo).sort((a, b) => salaNome_(a.nome) < salaNome_(b.nome) ? -1 : 1);
+  return {
+    atividades: at,
+    alunos: al.map(a => {
+      let soma = 0, faltam = 0;
+      const notas = at.map(x => {
+        const e = en.find(y => y.atividade === x.id && y.aluno === a.id);
+        if (e && e.situacao === "corrigida") { soma += salaNumero_(e.nota) || 0; return { id: e.id, s: "corrigida", nota: e.nota }; }
+        if (e && e.situacao === "entregue") return { id: e.id, s: "entregue" };
+        faltam++;
+        return { s: e ? "refazer" : !x.aberta || (x.prazo && x.prazo < hoje) ? "atrasada" : "falta" };
+      });
+      return { id: a.id, nome: a.nome, notas: notas, soma: Math.round(soma * 100) / 100, faltam: faltam };
+    })
+  };
+}
+/* cópia da tabela em uma aba por turma, para imprimir ou lançar no diário */
+function salaAbaNotas_(codigo, t) {
+  const turma = salaLista_("Sala Turmas").find(x => x.codigo === codigo);
+  if (!turma) return;
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), nome = ("Notas " + turma.nome.replace(/[\[\]*?\/\\:']/g, " ")).slice(0, 80) + " (" + codigo + ")";
+  t = t || salaNotas_(codigo);
+  const aba = ss.getSheetByName(nome) || ss.insertSheet(nome), NOME = { entregue: "Corrigir", refazer: "Refazer", falta: "Falta", atrasada: "Não entregou" };
+  const cab = ["Aluno"].concat(t.atividades.map(a => salaTexto_(a.titulo + (a.valor ? " (" + a.valor + ")" : ""), 150)), ["Total", "Faltam"]);
+  const linhas = t.alunos.map(a => [salaTexto_(a.nome)].concat(a.notas.map(n => {
+    if (n.s !== "corrigida") return NOME[n.s];
+    const v = salaNumero_(n.nota); return v === null ? salaTexto_(n.nota || "Corrigida") : v;
+  }), [a.soma, a.faltam]));
+  aba.clearContents();
+  if (aba.getMaxColumns() < cab.length) aba.insertColumnsAfter(aba.getMaxColumns(), cab.length - aba.getMaxColumns());
+  if (aba.getMaxRows() < linhas.length + 1) aba.insertRowsAfter(aba.getMaxRows(), linhas.length + 1 - aba.getMaxRows());
+  aba.getRange(1, 1, linhas.length + 1, cab.length).setValues([cab].concat(linhas));
+  aba.getRange(1, 1, 1, cab.length).setFontWeight("bold").setBackground("#E8F0FE").setWrap(true);
+  aba.setFrozenRows(1); aba.setFrozenColumns(1);
+}
+function salaTodasAsNotas() { salaLista_("Sala Turmas").forEach(t => salaAbaNotas_(t.codigo)); }
+
 function salaTrancado_(f) {
   const t = LockService.getScriptLock();
   t.waitLock(25000);
@@ -295,12 +344,12 @@ const SALA_ALUNO = {
     const turma = salaLista_("Sala Turmas").find(t => t.codigo === a.turma);
     return {
       nome: a.nome, turma: turma ? turma.nome : a.turma,
-      atividades: salaLista_("Sala Atividades").filter(x => x.turma === a.turma && x.situacao === "aberta").reverse().map(x => {
-        const e = ent.find(y => y.atividade === x.id), feita = e && e.situacao !== "refazer";
+      atividades: salaLista_("Sala Atividades").filter(x => x.turma === a.turma).reverse().map(x => {
+        const e = ent.find(y => y.atividade === x.id), feita = e && e.situacao !== "refazer", aberta = x.situacao === "aberta";
         return {
-          id: x.id, titulo: x.titulo, instrucoes: x.instrucoes, link: x.link, prazo: x.prazo, criada: x.criada, arquivo: x.arquivo === "sim",
+          id: x.id, titulo: x.titulo, instrucoes: x.instrucoes, link: x.link, prazo: x.prazo, criada: x.criada, valor: x.valor, aberta: aberta, arquivo: x.arquivo === "sim",
           arquivos: arq.filter(y => y.atividade === x.id).map(y => ({ id: y.id, nome: y.nome })),
-          perguntas: salaPerguntas_(x).map(p => feita ? p : { t: p.t, o: p.o }),
+          perguntas: feita ? salaPerguntas_(x) : aberta ? salaPerguntas_(x).map(p => ({ t: p.t, o: p.o })) : [],
           entrega: e ? { situacao: e.situacao, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), nota: e.nota, comentario: e.comentario } : null
         };
       })
@@ -345,11 +394,16 @@ const SALA_PROF = {
     return {
       turmas: salaLista_("Sala Turmas").map(t => ({ codigo: t.codigo, nome: t.nome, aberta: t.aberta === "sim", alunos: al.filter(a => a.turma === t.codigo).map(a => ({ id: a.id, nome: a.nome, semPin: !a.pin })) })),
       atividades: salaLista_("Sala Atividades").reverse().map(a => ({
-        id: a.id, turma: a.turma, titulo: a.titulo, instrucoes: a.instrucoes, link: a.link, prazo: a.prazo, situacao: a.situacao, criada: a.criada, arquivo: a.arquivo === "sim", perguntas: salaPerguntas_(a),
+        id: a.id, turma: a.turma, titulo: a.titulo, instrucoes: a.instrucoes, link: a.link, prazo: a.prazo, situacao: a.situacao, criada: a.criada, valor: a.valor, arquivo: a.arquivo === "sim", perguntas: salaPerguntas_(a),
         entregas: en.filter(e => e.atividade === a.id && e.situacao !== "refazer").length,
         corrigir: en.filter(e => e.atividade === a.id && e.situacao === "entregue").length
       }))
     };
+  },
+  notas(d) {
+    const t = salaNotas_(d.codigo);
+    try { salaAbaNotas_(d.codigo, t); } catch (e) {}
+    return t;
   },
   criarTurma(d) {
     const nome = String(d.nome || "").trim().slice(0, 60);
@@ -370,6 +424,8 @@ const SALA_PROF = {
     if (!titulo) throw salaErro_("Dê um título à atividade.");
     if (link && !/^(https:\/\/|\/(?!\/))/.test(link)) throw salaErro_("O link precisa começar com https://");
     if (x.prazo && !/^\d{4}-\d\d-\d\d$/.test(x.prazo)) throw salaErro_("Prazo inválido.");
+    const valor = String(x.valor || "").trim();
+    if (valor && !(salaNumero_(valor) > 0)) throw salaErro_("Escreva o valor em números, como 5 ou 2,5.");
     const ps = (x.perguntas || []).map(p => {
       const q = { t: String(p.t || "").trim() };
       if (!q.t) throw salaErro_("Há uma pergunta sem texto.");
@@ -385,7 +441,7 @@ const SALA_PROF = {
     if (perguntas.length > 40000) throw salaErro_("A atividade ficou longa demais. Divida em duas.");
     const turmas = salaLista_("Sala Turmas").map(t => t.codigo), alvo = (d.turmas || []).filter(t => turmas.indexOf(t) >= 0);
     if (!alvo.length) throw salaErro_("Escolha a turma.");
-    alvo.forEach(t => salaGrava_("Sala Atividades", { id: "t" + Utilities.getUuid(), turma: t, titulo: titulo.slice(0, 120), instrucoes: String(x.instrucoes || "").trim().slice(0, 4000), link: link, perguntas: perguntas, prazo: x.prazo || "", situacao: "aberta", criada: salaAgora_(), arquivo: x.arquivo ? "sim" : "não" }));
+    alvo.forEach(t => salaGrava_("Sala Atividades", { id: "t" + Utilities.getUuid(), turma: t, titulo: titulo.slice(0, 120), instrucoes: String(x.instrucoes || "").trim().slice(0, 4000), link: link, perguntas: perguntas, prazo: x.prazo || "", situacao: "aberta", criada: salaAgora_(), arquivo: x.arquivo ? "sim" : "não", valor: valor }));
     return {};
   },
   situacao(d) {
@@ -400,9 +456,17 @@ const SALA_PROF = {
   corrigir(d) {
     const e = salaLista_("Sala Entregas").find(x => x.id === d.id);
     if (!e) throw salaErro_("Entrega não encontrada.");
-    e.nota = String(d.nota || "").trim().slice(0, 10); e.comentario = String(d.comentario || "").trim().slice(0, 2000);
+    const at = salaLista_("Sala Atividades").find(x => x.id === e.atividade), nota = String(d.nota || "").trim();
+    if (!d.refazer && nota && at && at.valor) {
+      const n = salaNumero_(nota);
+      if (n === null) throw salaErro_("Escreva a nota em números, como 4 ou 3,5.");
+      if (n > salaNumero_(at.valor)) throw salaErro_("Esta atividade vale " + at.valor + ". A nota passou do valor.");
+    }
+    e.nota = nota.slice(0, 10); e.comentario = String(d.comentario || "").trim().slice(0, 2000);
     e.situacao = d.refazer ? "refazer" : "corrigida"; if (d.refazer) e.nota = "";
-    salaGrava_("Sala Entregas", e); return {};
+    salaGrava_("Sala Entregas", e);
+    try { salaAbaNotas_(e.turma); } catch (x) {}
+    return {};
   },
   zerarPin(d) {
     const a = salaLista_("Sala Alunos").find(x => x.id === d.id);

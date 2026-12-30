@@ -31,6 +31,9 @@ Faça uma vez só, no computador. Leva uns 10 minutos.
 
 ## No dia a dia
 - **Enviar:** escolha uma atividade do portal, escreva perguntas ou use as duas coisas.
+- **Notas:** cada turma tem a sua tabela, com quem falta entregar. O aluno vê só as próprias notas. A cópia fica na planilha, em abas que começam com "Notas"; não edite nelas, porque a Sala escreve por cima.
+- **Valor:** diga quantos pontos a atividade vale para a Sala somar.
+- **Aluno em mais de uma turma:** ele toca em **Entrar em outra turma** e usa o código da outra.
 - **Fotos e arquivos:** marque "Pedir foto ou arquivo" ao criar a atividade. Eles vão para a pasta "Sala Virtual" do seu Drive, separados por turma e atividade, e abrem na tela de correção.
 - **Atividades:** veja quem entregou, corrija, dê nota ou devolva para refazer.
 - **Esqueceu o PIN:** Turmas → Alunos → **Zerar PIN**.
