@@ -14,9 +14,11 @@ async function pede(acao,d={}){const p={tipo:'sala',acao,...d};let r;
  if(!r.ok){const e=Error(r.erro);e.sair=r.sair;throw e}return r}
 /* trava o botão enquanto a planilha responde */
 async function espera(b,f){const t=b&&b.textContent;if(b){b.disabled=true;b.textContent='Aguarde…'}try{return await f()}catch(e){aviso(e.message,1);if(e.sair&&window.salaSair)window.salaSair();return null}finally{if(b&&b.isConnected){b.disabled=false;b.textContent=t}}}
-const PERIODOS=['1º bimestre','2º bimestre','3º bimestre','4º bimestre','1º trimestre','2º trimestre','3º trimestre'],num=t=>{const s=String(t??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(s)?+s:null},br=n=>String(Math.round(n*100)/100).replace('.',',');
+const PERIODOS=['1º trimestre','2º trimestre','3º trimestre'],num=t=>{const s=String(t??'').trim().replace(',','.');return /^\d+(\.\d+)?$/.test(s)?+s:null},br=n=>String(Math.round(n*100)/100).replace('.',',');
 const hoje=()=>new Date().toLocaleDateString('sv',{timeZone:'America/Sao_Paulo'}),dia=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
 const quando=d=>d?dia(d)+(d.length>10?' às '+d.slice(11,16):''):'';
 const prazo=d=>{if(!d)return '<span class="eti">Sem prazo</span>';const n=Math.round((Date.parse(d)-Date.parse(hoje()))/864e5);return n<0?'<span class="eti at">Venceu em '+dia(d)+'</span>':n===0?'<span class="eti hj">Entregar hoje</span>':n===1?'<span class="eti hj">Entregar amanhã</span>':'<span class="eti">Entregar até '+dia(d)+'</span>'};
 if(TESTE){document.documentElement.dataset.teste=1;addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.className='te';const pf=/professor/.test(location.pathname);d.innerHTML='Modo de teste, sem planilha. <a href="'+(pf?'index.html?teste=1&turma=TESTE':'professor.html?teste=1')+'" style="color:inherit">Ver como '+(pf?'aluno':'professor')+'</a>';document.body.prepend(d)})}
-return{PERIODOS,num,br,TESTE,$,$$,esc,guarda,aviso,pede,espera,hoje,dia,quando,prazo}})();
+/* manda um texto pelo app que a pessoa escolher (WhatsApp, por exemplo) ou copia */
+const manda=async(tx,ok='Mensagem copiada. Cole no grupo da turma.')=>{try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);aviso(ok)}}catch(e){if(e.name!=='AbortError'){const d=document.createElement('div');d.className='resp';d.textContent=tx;$('#app').prepend(d);scrollTo(0,0);aviso('Copie a mensagem no alto da página.')}}};
+return{manda,PERIODOS,num,br,TESTE,$,$$,esc,guarda,aviso,pede,espera,hoje,dia,quando,prazo}})();

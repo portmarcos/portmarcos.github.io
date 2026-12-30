@@ -407,3 +407,22 @@ window.CATALOGO=[
 ]
 ]
 ];
+/* pergunta aberta sugerida para cada obra (a mesma do guia do professor) */
+window.CONVERSA={
+"fuga": "No romance, Susana se recusa a fugir. O que essa escolha diz sobre ela?",
+"alienista": "Que regra de hoje divide as pessoas em normais e diferentes?",
+"cortico": "Por que Bertoleza aparece em quase todas as contas?",
+"casmurro": "Conte uma das cenas na voz de Capitu, só com o que Bento viu.",
+"sertoes": "Em que trechos Euclides admira o sertanejo e em quais o diminui?",
+"macunaima": "Reescreva um aviso da escola em linguagem empolada e depois em linguagem simples.",
+"vidas": "Escreva o que Fabiano pensou e não disse, sem usar “ele pensou que”.",
+"despejo": "Conte um dia seu em dez linhas, com uma cena concreta e um pensamento próprio.",
+"duelo": "Que figura pública de hoje mereceria uma sátira, e com que recurso?",
+"bilac": "O quarteto ficou perfeito na forma. O que falta a ele?",
+"simbolos": "Que cor teria o som da sua rua? Justifique em um verso.",
+"pasargada": "Que objeto da mala final resume melhor o poeta? Por quê?",
+"drummond": "Qual é a pedra no caminho da sua turma?",
+"cecilia": "O que muda devagar demais para a gente perceber?",
+"repente": "Escreva a quinta sextilha do desafio.",
+"tribunal": "Ache uma falácia em um comentário de rede social e explique o truque."
+};

@@ -52,3 +52,9 @@ input[type=radio],input[type=checkbox]{width:22px;height:22px;flex:none;margin:1
 @media(max-width:420px){.abas button{font-size:.98rem;padding:8px 3px}}
 .pr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 2px 8px}
 .pauta label{margin:0;flex:1;overflow-wrap:anywhere}.pauta input:not([type=radio]):not([type=checkbox]){width:92px;flex:none;margin:0;text-align:center;font-weight:700}
+summary{cursor:pointer;min-height:36px;font-weight:700}.lk{color:var(--verde);font-weight:700}#cri{margin-top:14px}
+.crit{display:grid;grid-template-columns:1fr 62px auto 62px;gap:8px;align-items:center;margin-top:8px}.crit input:not([type=radio]):not([type=checkbox]){margin:0;padding:8px}.crit input+input,.crit span+input{text-align:center}
+.folha table{width:100%;border-collapse:collapse;margin-top:6px}.folha th,.folha td{border:1px solid var(--linha);padding:7px 9px;text-align:left}.folha h3{margin-top:16px}.assi{border-top:1px solid var(--tinta);margin:54px auto 0;max-width:320px;text-align:center;font-size:.95rem;padding-top:4px}
+.cart{text-align:center}.cart h2{font-size:2rem}.cart .gde{font-size:1.4rem;font-weight:700;margin-top:6px}.cart svg{width:min(100%,380px);height:auto;display:block;margin:8px auto}.cart ol{text-align:left;max-width:380px;margin:0 auto 14px;font-size:1.15rem}.cart .cod{font-size:2.4rem;margin-top:10px}
+@media print{body{background:#fff;padding:0}.topo,.abas,.te,.nimp,#av{display:none!important}main{padding:0;max-width:none}.folha{border:0;padding:0;break-after:page;break-inside:avoid}.folha:last-child{break-after:auto}.cart svg{width:11cm}}
+@page{margin:1.6cm}
