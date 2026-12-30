@@ -35,7 +35,7 @@ Faça uma vez só, no computador. Leva uns 10 minutos.
 - **Prova em papel, seminário, caderno:** em **Enviar**, escolha "Em papel ou em sala". Depois, abra a atividade e toque em **Lançar notas**. Serve também para quem entregou em papel uma atividade do celular.
 - **Período:** marque o trimestre da atividade. A Sala soma cada um em separado.
 - **Errou alguma coisa?** Abra a atividade e toque em **Mudar atividade**. Depois da primeira entrega, dá para corrigir textos, gabarito, prazo e valor, mas não acrescentar nem tirar partes. Sem entregas, dá para apagar.
-- **Redação:** em **Enviar**, escolha **Redação** e um dos 50 temas do portal, ou escreva o seu. A correção usa as 5 competências do ENEM (0 a 1000) e converte para o valor da atividade. Os temas com ✓ têm dados e leis conferidos na fonte, com link. Nos outros, revise ou troque os textos motivadores antes de enviar.
+- **Redação:** em **Enviar**, escolha **Redação** e um dos 50 temas do portal, ou escreva o seu. A correção usa as 5 competências do ENEM (0 a 1000) e converte para o valor da atividade. Os 50 temas têm dados e leis conferidos na fonte, com link (dezembro de 2026). Os números mudam com o tempo: vale abrir o link antes de reutilizar um tema em outro ano.
 - **Valor:** diga quantos pontos a atividade vale para a Sala somar.
 - **Aluno em mais de uma turma:** ele toca em **Entrar em outra turma** e usa o código da outra.
 - **Avisar no grupo:** ao enviar uma atividade ou dentro dela, há recados prontos para o WhatsApp.

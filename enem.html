@@ -5665,7 +5665,7 @@ const TEMA_EIXOS = {
   env:'familia', cuidado:'familia', paternidade:'familia',
   lgpd:'tecnologia', exclusaodigital:'tecnologia',
   cotas:'educacao', rural:'educacao',
-  suicidio:'saude', dengue:'saude',
+  acolhimento:'saude', dengue:'saude',
   lixoeletronico:'ambiente', hidrica:'ambiente',
   prisional:'direitos', semteto:'direitos', refugiados:'direitos',
   criativa:'trabalho',
@@ -5710,7 +5710,7 @@ const TEMA_REDACAO_ICONS = {
   exclusaodigital:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><path d="M12 19v.01"/></svg>`,
   cotas:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-4 10 4-10 4-10-4Z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>`,
   rural:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg>`,
-  suicidio:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 5c-2.5 4.5-9.5 9-9.5 9Z"/><path d="M9 12h2l1-2 2 4 1-2h2"/></svg>`,
+  acolhimento:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 5c-2.5 4.5-9.5 9-9.5 9Z"/><path d="M9 12h2l1-2 2 4 1-2h2"/></svg>`,
   dengue:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/><path d="M9.5 15.5l2.5-2.5 2.5 2.5"/></svg>`,
   lixoeletronico:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1 13H6L5 7Z"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 10v4"/><path d="M9.5 11.5h5"/></svg>`,
   hidrica:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg>`,
@@ -6290,16 +6290,16 @@ const TEMAS = [
   }
 },
 {
-  id:'lgbt', emoji:'', cor:'#BE185D',
+  rev:1, id:'lgbt', emoji:'', cor:'#BE185D',
   titulo:'Os desafios para a aceitação da população LGBTQIA+ na sociedade brasileira',
   textos:[
-    {rotulo:'Texto 1',conteudo:'Levantamento do Grupo Gay da Bahia, organização que monitora crimes de ódio no país há mais de quatro décadas, aponta que o Brasil registra uma das maiores taxas de violência contra pessoas LGBTQIA+ do mundo, com uma morte violenta motivada por homofobia ou transfobia a cada poucos dias, segundo dados compilados de boletins de ocorrência e notícias.\n\nDisponível em: www.direitosemdebate.org.br. Acesso em: 28 jun. 2023 (adaptado).'},
-    {rotulo:'Texto 2',conteudo:'A discriminação por orientação sexual e identidade de gênero é considerada crime, com penas equiparadas às da Lei do Racismo, incluindo reclusão e multa, aplicando-se tanto a ofensas cometidas por indivíduos quanto por pessoas jurídicas, conforme decisão do Supremo Tribunal Federal que reconheceu a omissão legislativa sobre o tema.\n\nBRASIL. Supremo Tribunal Federal. Ação Direta de Inconstitucionalidade por Omissão nº 26. Brasília, 2019 (fragmento, adaptado).'},
-    {rotulo:'Texto 3',conteudo:'"Ninguém nasce odiando outra pessoa por causa da cor de sua pele, ou de sua origem, ou ainda por sua religião. Para odiar, as pessoas precisam aprender", escreveu Nelson Mandela — frase frequentemente retomada por ativistas de direitos humanos no debate sobre LGBTfobia. A ideia central é a de que a rejeição à diversidade sexual e de gênero é construída socialmente, e não natural, o que também significa que pode ser desconstruída pela educação.'}
+    {rotulo:"Texto 1", conteudo:"Em dez anos, de 2015 a 2024, os serviços de saúde do Brasil registraram 59.790 casos de violência contra pessoas homossexuais e bissexuais. O total anual cresceu 212,7% no período. Parte da alta pode vir de registros mais completos, mas os autores do estudo avaliam que a violência também aumentou.", fonte:"Ipea e Fórum Brasileiro de Segurança Pública, Atlas da Violência 2026 (resumo)", url:"https://almapreta.com.br/sessao/cotidiano/populacao-lgbtqiapn-atlas-da-violencia-2026/"},
+    {rotulo:"Texto 2", conteudo:"Art. 3º Constituem objetivos fundamentais da República Federativa do Brasil: [...] IV - promover o bem de todos, sem preconceitos de origem, raça, sexo, cor, idade e quaisquer outras formas de discriminação. [...] Art. 5º Todos são iguais perante a lei, sem distinção de qualquer natureza [...].", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"Na primeira pesquisa do IBGE sobre o tema, feita em 2019, 2,9 milhões de adultos (1,8%) se declararam homossexuais ou bissexuais. Um número ainda maior, 3,6 milhões, preferiu não responder. Para a coordenadora da pesquisa, o silêncio pode vir do receio de falar sobre o assunto com um estranho, do contexto familiar ou da vida em cidade pequena.", fonte:"IBGE, Pesquisa Nacional de Saúde 2019 (resumo)", url:"https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/33785-em-pesquisa-inedita-do-ibge-2-9-milhoes-de-adultos-se-declararam-homossexuais-ou-bissexuais-em-2019"}
   ],
   dicas:{
     intro:{
-      dica:'📌 Contextualize os altos índices de violência contra a população LGBTQIA+ com o Texto 1 → apresente o paradoxo (o Brasil é um dos países com maior visibilidade de eventos como a Parada do Orgulho LGBT, mas também um dos mais violentos do mundo para essa população) → feche com uma tese sobre o principal desafio para a aceitação plena dessa população.',
+      dica:'📌 Contextualize os altos índices de violência contra a população LGBTQIA+ com o Texto 1 → apresente o paradoxo (o Brasil é um dos países com maior visibilidade de eventos como a Parada do Orgulho LGBT, mas os registros de violência contra essa população mais que triplicaram em dez anos) → feche com uma tese sobre o principal desafio para a aceitação plena dessa população.',
       conectivo:"Abra com algo como: 'Ainda que o Brasil seja reconhecido internacionalmente por sua diversidade,...' ou 'Apesar dos avanços jurídicos recentes,'",
       evitar:'Evite tratar o tema como uma questão apenas de "opinião" ou "estilo de vida" na introdução — a discussão deve partir do reconhecimento de direitos humanos e da violência documentada, tema já pacificado juridicamente (Texto 2).'
     },
@@ -6309,7 +6309,7 @@ const TEMAS = [
       evitar:'Não normalize a violência como "incidentes isolados" — os dados mostram um padrão sistemático que precisa ser tratado como problema estrutural.'
     },
     dev2:{
-      dica:'📌 2º argumento: mude de ângulo — trate da invisibilidade e do apagamento da população LGBTQIA+ em espaços como currículos escolares, ambientes de trabalho e representação midiática, diferente da violência física do parágrafo anterior.',
+      dica:'📌 2º argumento: mude de ângulo — trate da invisibilidade (Texto 3) e do apagamento da população LGBTQIA+ em espaços como currículos escolares, ambientes de trabalho e representação midiática, diferente da violência física do parágrafo anterior.',
       conectivo:"'Ademais,' / 'Soma-se a isso' / 'Não obstante,'",
       evitar:'Evite repetir o argumento da violência com outras palavras — busque o ângulo da invisibilidade social/institucional, não o mesmo problema reforçado.'
     },
@@ -6476,21 +6476,21 @@ const TEMAS = [
   }
 },
 {
-  id:"crimorg", emoji:"", cor:"#1E3A8A",
+  rev:1, id:"crimorg", emoji:"", cor:"#1E3A8A",
   titulo:"Segurança pública e os desafios do combate ao crime organizado no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Relatório do Fórum Brasileiro de Segurança Pública indica que organizações criminosas ampliaram sua presença em pelo menos um quarto dos municípios brasileiros na última década, com atuação que vai do tráfico de drogas à exploração de serviços públicos informais em territórios de baixa presença estatal. O documento associa essa expansão à ausência histórica de políticas sociais e de segurança integradas nessas regiões.\n\nDisponível em: www.forumseguranca.org.br. Acesso em: 17 jan. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 1º da Lei nº 12.850/2013. Considera-se organização criminosa a associação de 4 (quatro) ou mais pessoas estruturalmente ordenada e caracterizada pela divisão de tarefas, ainda que informalmente, com objetivo de obter, direta ou indiretamente, vantagem de qualquer natureza, mediante a prática de infrações penais.\n\nBRASIL. Lei nº 12.850, 2013 (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"\"Combater o crime organizado apenas com força policial é tratar o sintoma, não a doença\", afirma um pesquisador especializado em segurança pública e políticas urbanas. Para ele, o enfraquecimento duradouro dessas estruturas depende de presença estatal contínua — em serviços, educação e emprego — nos territórios onde o Estado historicamente esteve ausente."}
+    {rotulo:"Texto 1", conteudo:"Quatro em cada dez brasileiros com 16 anos ou mais (41,2%) percebem a presença de facções ou milícias no bairro onde moram, o que representa cerca de 68,7 milhões de pessoas. Nas capitais, a proporção passa da metade.", fonte:"Datafolha e Fórum Brasileiro de Segurança Pública, maio de 2026 (resumo)", url:"https://agenciabrasil.ebc.com.br/radioagencia-nacional/seguranca/audio/2026-05/4-em-cada-10-brasileiros-convivem-com-faccoes-no-bairro-diz-pesquisa"},
+    {rotulo:"Texto 2", conteudo:"Art. 1º [...] § 1º Considera-se organização criminosa a associação de 4 (quatro) ou mais pessoas estruturalmente ordenada e caracterizada pela divisão de tarefas, ainda que informalmente, com objetivo de obter, direta ou indiretamente, vantagem de qualquer natureza, mediante a prática de infrações penais cujas penas máximas sejam superiores a 4 (quatro) anos, ou que sejam de caráter transnacional.", fonte:"Lei nº 12.850/2013", url:"https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12850.htm"},
+    {rotulo:"Texto 3", conteudo:"Os efeitos do crime organizado vão além dos assaltos. A mesma pesquisa mostra que ele altera a rotina dos bairros: moradores convivem com o medo da violência e chegam a contratar serviços impostos pelos grupos. Entre quem percebe essa presença, um em cada quatro a considera muito visível.", fonte:"Fórum Brasileiro de Segurança Pública, maio de 2026 (resumo)", url:"https://www.diariodepernambuco.com.br/brasil/2026/05/11713943-41-dos-brasileiros-convivem-com-o-crime-organizado-na-vizinhanca.html"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize a expansão territorial do crime organizado citando o Texto 1 → apresente o paradoxo (o crime ocupa espaços onde o Estado deveria estar presente, mas historicamente não está) → feche com uma tese sobre qual é o principal desafio estrutural do combate ao crime organizado no Brasil, sem apologia à violência de nenhum dos lados.",
+      dica:"📌 Contextualize a expansão territorial do crime organizado citando o Texto 1 (presença nos bairros) → apresente o paradoxo (o crime ocupa espaços onde o Estado deveria estar presente, mas historicamente não está) → feche com uma tese sobre qual é o principal desafio estrutural do combate ao crime organizado no Brasil, sem apologia à violência de nenhum dos lados.",
       conectivo:"Abra com algo como: 'Historicamente marcado pela desigualdade territorial no acesso a serviços públicos,...' ou 'A expansão de organizações criminosas pelo território nacional...'",
       evitar:"Evite abrir descrevendo cenas de violência ou confrontos armados de forma detalhada — o texto deve discutir causas estruturais, não narrar episódios com apelo sensacionalista."
     },
     dev1:{
-      dica:"📌 1º argumento: mostre como a ausência histórica do Estado (serviços públicos, oportunidades de emprego, educação) em determinados territórios cria as condições para a expansão de organizações criminosas, com base no Texto 1.",
+      dica:"📌 1º argumento: mostre como a ausência histórica do Estado (serviços públicos, oportunidades de emprego, educação) em determinados territórios cria as condições para a expansão de organizações criminosas, com base nos Textos 1 e 3.",
       conectivo:"'Em primeiro lugar,' / 'Isso se deve, em grande medida,' / 'É nesse contexto que'",
       evitar:"Não trate o crime organizado como um problema exclusivamente policial ou moral ('falta de caráter') — a banca espera uma análise das condições estruturais que permitem sua expansão."
     },
@@ -6631,16 +6631,16 @@ const TEMAS = [
   }
 },
 {
-  id:"paternidade", emoji:"", cor:"#EC4899",
+  rev:1, id:"paternidade", emoji:"", cor:"#EC4899",
   titulo:"Os desafios da paternidade ativa e do cuidado compartilhado entre pais e mães no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Dados do Instituto Brasileiro de Geografia e Estatística mostram que, entre os pais que trabalham e têm filhos pequenos, apenas uma minoria reduz sua jornada profissional para se dedicar aos cuidados infantis, enquanto entre as mães essa proporção é significativamente maior. Pesquisadores associam o dado à persistência de papéis de gênero que atribuem à mulher a responsabilidade primária pelo cuidado, mesmo diante do aumento da participação feminina no mercado de trabalho.\n\nDisponível em: www.ibge.gov.br. Acesso em: 2 jun. 2023 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 473, inciso III, da Consolidação das Leis do Trabalho. O empregado poderá deixar de comparecer ao serviço, sem prejuízo do salário, por 5 (cinco) dias, em razão de nascimento de filho, no decorrer da primeira semana. Especialistas apontam que a licença-paternidade brasileira, uma das mais curtas entre países comparáveis, dificulta o estabelecimento de vínculos de cuidado desde os primeiros dias de vida da criança.\n\nBRASIL. Consolidação das Leis do Trabalho, Decreto-Lei nº 5.452/1943 (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"\"Paternidade ativa não é ajudar a mãe — é dividir, de fato, a responsabilidade pelo filho\", afirma um pesquisador que estuda relações familiares e masculinidades contemporâneas. Para ele, a linguagem do \"ajudar\" revela como o cuidado ainda é visto, culturalmente, como tarefa primária da mãe e secundária do pai."}
+    {rotulo:"Texto 1", conteudo:"Em 2025, 88,4% das brasileiras e 71,9% dos brasileiros de 14 anos ou mais fizeram tarefas domésticas. A distância maior está no tempo: somados casa e cuidado de pessoas, elas dedicaram 25 horas por semana, e eles, 12,9.", fonte:"IBGE, PNAD Contínua, dezembro de 2026 (resumo)", url:"https://viva.com.br/estilo-de-vida/ibge-mulheres-dedicam-12-horas-a-mais-as-tarefas-domesticas-do-que-homens.html"},
+    {rotulo:"Texto 2", conteudo:"Art. 7º São direitos dos trabalhadores urbanos e rurais, além de outros que visem à melhoria de sua condição social: [...] XIX - licença-paternidade, nos termos fixados em lei; [...] Art. 229. Os pais têm o dever de assistir, criar e educar os filhos menores [...].", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"A licença-paternidade, que era de cinco dias, vai crescer aos poucos. Pela Lei nº 15.371, sancionada em 2026, passa a dez dias em janeiro de 2027, a 15 em 2028 e a 20 em 2029. A regra vale para nascimento, adoção e guarda para adoção, sem perda do salário.", fonte:"Agência Senado, abril de 2026 (resumo)", url:"https://www12.senado.leg.br/noticias/materias/2026/04/01/sancionado-o-aumento-gradual-da-licenca-paternidade"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize a desigualdade na divisão do cuidado entre pais e mães citando o Texto 1 (dado sobre redução de jornada por cuidado infantil) → apresente o paradoxo (a paternidade é socialmente celebrada, mas raramente exercida de forma ativa e cotidiana) → feche com uma tese sobre qual é o principal desafio para consolidar o cuidado compartilhado no Brasil.",
+      dica:"📌 Contextualize a desigualdade na divisão do cuidado entre pais e mães citando o Texto 1 (dado sobre horas de cuidado e de casa) → apresente o paradoxo (a paternidade é socialmente celebrada, mas raramente exercida de forma ativa e cotidiana) → feche com uma tese sobre qual é o principal desafio para consolidar o cuidado compartilhado no Brasil.",
       conectivo:"Abra com algo como: 'Ainda que o discurso sobre paternidade tenha mudado nas últimas décadas,...' ou 'Apesar dos avanços no debate sobre papéis de gênero,'",
       evitar:"Evite abrir com afirmações vagas do tipo 'a família mudou muito ao longo do tempo' sem conectar diretamente ao problema específico da paternidade ativa."
     },
@@ -6650,12 +6650,12 @@ const TEMAS = [
       evitar:"Não trate a ausência paterna apenas como uma escolha individual de 'pais irresponsáveis' — a banca espera uma análise estrutural dos papéis de gênero, não um julgamento moral isolado."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — trate da limitação legal e institucional, como a licença-paternidade curta em comparação a outros países (Texto 2), que dificulta a construção de vínculo e rotina de cuidado desde o início da vida da criança.",
+      dica:"📌 2º argumento: mude de ângulo — trate da limitação legal e institucional, como a licença-paternidade, que só chegará a 20 dias em 2029 (Texto 3), que dificulta a construção de vínculo e rotina de cuidado desde o início da vida da criança.",
       conectivo:"'Ademais,' / 'Soma-se a isso' / 'Não menos relevante,'",
       evitar:"Evite repetir o argumento dos papéis de gênero do parágrafo anterior — aqui o foco deve ser a limitação concreta imposta pela legislação trabalhista, um obstáculo institucional distinto."
     },
     conclusao:{
-      dica:"📌 Monte a proposta com os 5 elementos da C5: Agente (ex.: Congresso Nacional em articulação com o Ministério do Trabalho) + Ação (ampliar o tempo da licença-paternidade e incentivar sua utilização) + Meio (campanhas de conscientização em empresas e incentivos fiscais) + Finalidade (consolidar o cuidado compartilhado desde a primeira infância) + efeito esperado.",
+      dica:"📌 Monte a proposta com os 5 elementos da C5: Agente (ex.: Congresso Nacional em articulação com o Ministério do Trabalho) + Ação (garantir a nova licença-paternidade e incentivar sua utilização) + Meio (campanhas de conscientização em empresas e incentivos fiscais) + Finalidade (consolidar o cuidado compartilhado desde a primeira infância) + efeito esperado.",
       conectivo:"'Diante do exposto,' / 'Portanto,' / 'Torna-se necessário, dessa forma,'",
       evitar:"Não deixe de detalhar o efeito esperado da proposta — apenas dizer que 'os pais devem participar mais' sem indicar o mecanismo institucional que viabiliza essa mudança enfraquece a proposta de intervenção."
     }
@@ -6786,33 +6786,33 @@ const TEMAS = [
   }
 },
 {
-  id:"suicidio", emoji:"", cor:"#1D4ED8",
-  titulo:"Desafios do enfrentamento do suicídio entre jovens no Brasil",
+  rev:1, id:"acolhimento", emoji:"", cor:"#1D4ED8",
+  titulo:"Desafios do acolhimento e da saúde emocional nas escolas brasileiras",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Dados do Ministério da Saúde indicam que o suicídio é a segunda maior causa de morte entre jovens de 15 a 29 anos no Brasil, atrás apenas dos acidentes de trânsito. Especialistas apontam que grande parte dos casos está associada a transtornos mentais não diagnosticados ou não tratados, agravados pela dificuldade de acesso a serviços de saúde mental, especialmente fora dos grandes centros urbanos.\n\nDisponível em: www.saudementaljovem.org.br. Acesso em: 9 set. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 3º A Política Nacional de Prevenção da Automutilação e do Suicídio tem como diretrizes a promoção da saúde mental, a articulação intersetorial entre educação, saúde e assistência social e o fortalecimento de estratégias de identificação precoce de sinais de risco.\n\nBRASIL. Lei nº 13.819, de 26 de abril de 2019, que institui a Política Nacional de Prevenção da Automutilação e do Suicídio (fragmento)."},
-    {rotulo:"Texto 3",conteudo:'"Falar sobre suicídio de forma responsável salva vidas: o silêncio é que mata duas vezes", afirma psiquiatra ligado a campanhas de prevenção como o Setembro Amarelo. A frase resume a mudança de abordagem defendida por especialistas: romper o tabu em torno do tema, sem sensacionalismo, e ampliar o acesso a redes de escuta e apoio, como o Centro de Valorização da Vida (CVV).'}
+    {rotulo:"Texto 1", conteudo:"Menos da metade dos estudantes brasileiros de 13 a 17 anos frequentava, em 2024, uma escola com algum tipo de apoio psicológico. A oferta alcançava 58,2% dos alunos da rede privada e 45,8% dos da rede pública. Um profissional de saúde mental na equipe da escola era ainda mais raro: só 34,1% contavam com ele.", fonte:"IBGE, Pesquisa Nacional de Saúde do Escolar (PeNSE) 2024 (resumo)", url:"https://www.ibge.gov.br/estatisticas/sociais/educacao/9134-pense.html"},
+    {rotulo:"Texto 2", conteudo:"A Lei nº 14.819, de 2024, criou a Política Nacional de Atenção Psicossocial nas Comunidades Escolares. Entre os objetivos estão promover a saúde mental de alunos, professores, funcionários e famílias, garantir o acesso à atenção psicossocial e integrar os serviços de educação, saúde e assistência social.", fonte:"Lei nº 14.819/2024 (resumo)", url:"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14819.htm"},
+    {rotulo:"Texto 3", conteudo:"Ter com quem contar faz bem à saúde. A Organização Mundial da Saúde associa os vínculos sociais a uma vida mais saudável e estima que até um em cada quatro adolescentes viva em isolamento social. Para fortalecer esses laços, recomenda investir em espaços de convivência, como bibliotecas e centros comunitários.", fonte:"Organização Mundial da Saúde, Comissão sobre Conexão Social, 2025 (resumo)", url:"https://www.paho.org/pt/noticias/30-6-2025-conexao-social-e-associada-melhoria-da-saude-e-reducao-do-risco-morte-prematura"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize com o Texto 1 a gravidade do problema entre os jovens → apresente o paradoxo entre a dimensão estatística do problema e o tabu que ainda cerca o tema → feche com uma tese sobre a importância de romper o silêncio e fortalecer redes de apoio. ATENÇÃO: trate o tema com seriedade e responsabilidade, sem detalhar métodos e sem sensacionalismo do início ao fim do texto.",
-      conectivo:"Abra com algo como: 'Apesar de a saúde mental ganhar espaço crescente no debate público,...' ou 'Ainda cercado de silêncio e estigma,'",
-      evitar:"Evite qualquer abertura sensacionalista ou que detalhe métodos, casos ou circunstâncias específicas — o texto deve manter tom sóbrio e focado em prevenção, nunca romantizando ou naturalizando o suicídio."
+      dica:"📌 Contextualize com o Texto 1 a falta de apoio psicológico em muitas escolas → apresente o paradoxo (já existe uma lei de atenção psicossocial nas escolas, mas menos da metade dos estudantes conta com esse apoio) → feche com uma tese sobre o principal desafio para que a escola também seja lugar de acolhimento.",
+      conectivo:"Abra com algo como: 'A escola é, para muitos jovens, o principal espaço de convivência,...' ou 'Aprender exige também sentir-se acolhido,'",
+      evitar:"Evite começar com frases genéricas como 'a saúde mental é muito importante' — vá direto ao recorte da escola."
     },
     dev1:{
-      dica:"📌 1º argumento: trate do estigma em torno da saúde mental, que impede muitos jovens de pedir ajuda ou de serem levados a sério quando pedem. Use o Texto 3 como base.",
+      dica:"📌 1º argumento: trate da falta de profissionais e de tempo para a escuta nas escolas, sobretudo na rede pública. Use os Textos 1 e 2: a lei existe, mas o atendimento ainda não chega a todos.",
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'Cumpre destacar que'",
-      evitar:"Evite descrever sintomas, métodos ou casos específicos de forma detalhada — o foco deve ser a causa social (o estigma), não o ato em si."
+      evitar:"Não culpe professores nem famílias — o foco do argumento é a falta de estrutura e de política pública."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — aborde a fragilidade da rede de saúde mental (CAPS, psicólogos escolares), sobretudo fora dos grandes centros urbanos. Use os Textos 1 e 2.",
+      dica:"📌 2º argumento: mude de ângulo — mostre o valor da convivência (amizade, esporte, arte, grêmio, roda de conversa) para o bem-estar dos jovens. Use o Texto 3.",
       conectivo:"'Ademais,' / 'Some-se a isso' / 'Não obstante,'",
-      evitar:"Não repita o argumento do estigma; explore a causa estrutural de acesso a serviços, sempre evitando sugerir que a solução é simples ou puramente individual."
+      evitar:"Não repita a falta de psicólogos; aqui o assunto é a convivência do dia a dia, que toda a comunidade escolar pode fortalecer."
     },
     conclusao:{
-      dica:"📌 Proposta de intervenção: Agente (ex: Ministério da Saúde em parceria com o Ministério da Educação) + Ação (ampliar equipes de saúde mental e psicólogos escolares) + Meio (Rede de Atenção Psicossocial integrada às escolas) + Finalidade (identificação precoce e acolhimento) + Detalhamento. Mencione canais reais de apoio, como o CVV (188), como parte da proposta.",
-      conectivo:"'Diante do exposto,' / 'Portanto,' / 'É urgente, assim,'",
-      evitar:"Não encerre o texto sem indicar uma rede de apoio concreta (CVV, CAPS) nem deixe de manter o tom empático e responsável até a última linha."
+      dica:"📌 Proposta de intervenção: Agente (ex: Ministério da Educação em parceria com o Ministério da Saúde e as secretarias) + Ação (formar equipes de psicologia e serviço social e criar espaços de escuta) + Meio (aplicação da Lei nº 14.819/2024 e parceria com os postos de saúde) + Finalidade (acolher os estudantes desde cedo) + Detalhamento (efeito esperado na convivência e na aprendizagem).",
+      conectivo:"'Diante do exposto,' / 'Portanto,' / 'É necessário, assim,'",
+      evitar:"Não escreva só 'o governo deve investir em saúde mental' — diga quem faz, o que faz, como e para quê."
     }
   }
 },
@@ -6910,12 +6910,12 @@ const TEMAS = [
   }
 },
 {
-  id:"prisional", emoji:"", cor:"#3F3F46",
+  rev:1, id:"prisional", emoji:"", cor:"#3F3F46",
   titulo:"Desafios do sistema prisional brasileiro e da ressocialização",
   textos:[
-    {rotulo:"Texto 1",conteudo:"O Brasil possui a terceira maior população carcerária do mundo, com mais de 830 mil pessoas privadas de liberdade, segundo dados do Departamento Penitenciário Nacional. O sistema opera com déficit de vagas superior a 30%, o que resulta em superlotação crônica e dificulta o acesso a programas de trabalho, educação e assistência psicossocial previstos em lei.\n\nDisponível em: www.dadospenitenciarios.org.br. Acesso em: 8 nov. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 10. A assistência ao preso e ao internado é dever do Estado, objetivando prevenir o crime e orientar o retorno à convivência em sociedade, compreendendo a assistência material, à saúde, jurídica, educacional, social e religiosa.\n\nBRASIL. Lei nº 7.210, de 11 de julho de 1984 (Lei de Execução Penal) (fragmento)."},
-    {rotulo:"Texto 3",conteudo:'"Uma sociedade que não investe em ressocialização está apenas adiando o problema para depois da soltura", afirma pesquisador de políticas penitenciárias. A frase chama atenção para a lógica de curto prazo que costuma orientar o debate público sobre segurança, deixando em segundo plano o que acontece depois do cumprimento da pena.'}
+    {rotulo:"Texto 1", conteudo:"O Brasil tinha 960.976 pessoas no sistema prisional em 2025, para 679.763 vagas. Faltavam, portanto, mais de 280 mil. Na última década, essa população cresceu em média 3,54% ao ano. Nesse ritmo, chegará a um milhão em 2027.", fonte:"Anuário Brasileiro de Segurança Pública 2026, em Humanista, UFRGS (resumo)", url:"https://www.ufrgs.br/humanista/?p=30725"},
+    {rotulo:"Texto 2", conteudo:"Art. 1º A execução penal tem por objetivo efetivar as disposições de sentença ou decisão criminal e proporcionar condições para a harmônica integração social do condenado e do internado.", fonte:"Lei de Execução Penal, Lei nº 7.210/1984", url:"https://www.planalto.gov.br/ccivil_03/leis/l7210.htm"},
+    {rotulo:"Texto 3", conteudo:"Apenas 21,62% da população prisional brasileira trabalha, somadas as unidades e a prisão domiciliar, e 41,9% de quem trabalha não recebe pagamento. O resultado varia muito: no Maranhão, que investiu em ressocialização por quase uma década, cerca de 65% têm atividade; em outros estados, a proporção não chega a 10%.", fonte:"Secretaria Nacional de Políticas Penais, em ES Hoje, agosto de 2026 (resumo)", url:"https://eshoje.com.br/seguranca/justica/2026/08/quase-80-da-populacao-prisional-nao-trabalha-egressos-enfrentam-barreiras-para-conseguir-emprego/"}
   ],
   dicas:{
     intro:{
@@ -6924,12 +6924,12 @@ const TEMAS = [
       evitar:"Evite clichês como 'a criminalidade é um problema antigo no Brasil' e qualquer tom que naturalize a violência dentro dos presídios ou desumanize a população carcerária."
     },
     dev1:{
-      dica:"📌 1º argumento: trate da superlotação e da falta de acesso a trabalho e educação dentro do sistema prisional. Use os Textos 1 e 2 como base.",
+      dica:"📌 1º argumento: trate da superlotação e da falta de acesso a trabalho e educação dentro do sistema prisional. Use os Textos 1 e 3 como base.",
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'Cumpre destacar que'",
       evitar:"Evite qualquer tom que sugira que a solução é apenas endurecer penas — o parágrafo deve discutir as condições estruturais do cumprimento da pena."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — aborde o estigma social e a dificuldade de reinserção no mercado de trabalho após a soltura. Use o Texto 3 como base.",
+      dica:"📌 2º argumento: mude de ângulo — aborde o estigma social e a dificuldade de reinserção no mercado de trabalho após a soltura. Use o Texto 2 (o objetivo da pena é também a integração social) como base.",
       conectivo:"'Ademais,' / 'Some-se a isso' / 'Não obstante,'",
       evitar:"Evite repetir o argumento da superlotação — este parágrafo deve tratar do que acontece depois do cárcere, o estigma e a reinserção social."
     },
@@ -6972,26 +6972,26 @@ const TEMAS = [
   }
 },
 {
-  id:"refugiados", emoji:"", cor:"#9A3412",
+  rev:1, id:"refugiados", emoji:"", cor:"#9A3412",
   titulo:"Desafios do acolhimento de imigrantes e refugiados no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"O Brasil abriga atualmente mais de 500 mil refugiados e imigrantes reconhecidos, segundo levantamento do Comitê Nacional para os Refugiados (Conare) em parceria com a Agência da ONU para Refugiados. Ainda assim, estima-se que menos de um terço desse contingente consiga inserção formal no mercado de trabalho nos dois primeiros anos após a chegada ao país, o que aprofunda a vulnerabilidade social dessa população.\n\nDisponível em: www.acnur.org.br. Acesso em: 10 mar. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 1º Será reconhecido como refugiado todo indivíduo que, devido a fundados temores de perseguição por motivos de raça, religião, nacionalidade, grupo social ou opiniões políticas, encontre-se fora de seu país de nacionalidade e não possa ou não queira acolher-se à proteção de tal país.\n\nBRASIL. Lei nº 9.474, de 22 de julho de 1997 (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"“Nenhum ser humano é ilegal. Refugiados não escolhem partir — são forçados pelas circunstâncias.” A frase, atribuída a representantes do Alto Comissariado das Nações Unidas para Refugiados, sintetiza o desafio brasileiro: garantir não apenas o acolhimento formal, mas condições reais de dignidade, trabalho e integração para quem chega ao país em busca de proteção."}
+    {rotulo:"Texto 1", conteudo:"O Brasil recebeu 75,6 mil pedidos de refúgio em 2025, 10,9% a mais que no ano anterior, e já reconheceu mais de 165 mil refugiados. Pela primeira vez, os cubanos fizeram a maior parte dos pedidos (55,4%), à frente dos venezuelanos (28,1%).", fonte:"OBMigra e ACNUR, Refúgio em Números 2026 (resumo)", url:"https://www.acnur.org/br/node/4413"},
+    {rotulo:"Texto 2", conteudo:"Art. 1º Será reconhecido como refugiado todo indivíduo que: I - devido a fundados temores de perseguição por motivos de raça, religião, nacionalidade, grupo social ou opiniões políticas encontre-se fora de seu país de nacionalidade e não possa ou não queira acolher-se à proteção de tal país; [...] III - devido a grave e generalizada violação de direitos humanos, é obrigado a deixar seu país de nacionalidade para buscar refúgio em outro país.", fonte:"Lei nº 9.474/1997", url:"https://www.planalto.gov.br/ccivil_03/leis/l9474.htm"},
+    {rotulo:"Texto 3", conteudo:"Somados imigrantes e refugiados, vivem no Brasil pouco mais de 2 milhões de pessoas, e cerca de 414 mil têm emprego formal. O acolhimento, porém, depende muito de cada cidade: menos de 5% dos municípios têm políticas estruturadas para atender essa população.", fonte:"OBMigra e ACNUR, maio de 2026 (resumo)", url:"https://www.acnur.org/br/node/4383"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize com o dado do Texto 1 (o volume de refugiados no Brasil) → apresente o paradoxo entre uma legislação de acolhimento reconhecida internacionalmente e a integração social ainda precária → feche com uma tese sobre qual é o principal entrave à integração desses imigrantes.",
+      dica:"📌 Contextualize com o dado do Texto 1 (pedidos de refúgio e refugiados reconhecidos) → apresente o paradoxo entre uma legislação de acolhimento reconhecida internacionalmente e a integração social ainda precária → feche com uma tese sobre qual é o principal entrave à integração desses imigrantes.",
       conectivo:"Abra com algo como: 'O Brasil, historicamente marcado por fluxos migratórios,...' ou 'Nas últimas décadas, o país tornou-se destino de milhares de refugiados,'",
       evitar:"Evite abrir com 'desde os primórdios da humanidade o homem migra' — é um clichê genérico demais que não avança a discussão específica sobre refúgio no Brasil."
     },
     dev1:{
-      dica:"📌 1º argumento: mostre a dificuldade de inserção no mercado de trabalho formal e a barreira da língua/revalidação de diplomas, usando o dado do Texto 1 como sustentação.",
+      dica:"📌 1º argumento: mostre a dificuldade de inserção no mercado de trabalho formal e a barreira da língua/revalidação de diplomas, usando o dado do Texto 3 como sustentação.",
       conectivo:"'Em primeiro lugar,' / 'Nesse cenário,' / 'É nesse contexto que se insere'",
       evitar:"Não generalize afirmando que 'todo brasileiro é xenófobo' — isso é uma simplificação que a banca penaliza; prefira tratar a barreira estrutural (revalidação de diploma, idioma, falta de rede de apoio)."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — mostre que, apesar de uma lei de refúgio avançada (Texto 2), falta estrutura municipal e federal para aplicá-la na prática, o que é uma causa institucional, diferente da causa social do parágrafo anterior.",
+      dica:"📌 2º argumento: mude de ângulo — mostre que, apesar de uma lei de refúgio avançada (Texto 2), falta estrutura nos municípios para aplicá-la na prática (Texto 3), o que é uma causa institucional, diferente da causa social do parágrafo anterior.",
       conectivo:"'Ademais,' / 'Some-se a isso' / 'Não obstante,'",
       evitar:"Evite repetir o argumento do mercado de trabalho com outras palavras — este parágrafo precisa tratar da lacuna entre legislação e aplicação prática, não do emprego em si."
     },
@@ -7003,12 +7003,12 @@ const TEMAS = [
   }
 },
 {
-  id:"criativa", emoji:"", cor:"#A21CAF",
+  rev:1, id:"criativa", emoji:"", cor:"#A21CAF",
   titulo:"Desafios da valorização da economia criativa e do trabalho artístico no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"A economia criativa já responde por cerca de 2,6% do Produto Interno Bruto brasileiro, segundo dados compilados pelo Instituto de Pesquisa Econômica Aplicada (Ipea), movimentando setores como audiovisual, música, moda e artesanato. Apesar disso, pesquisas do setor indicam que mais de 60% dos profissionais criativos atuam na informalidade, sem acesso a previdência, crédito ou proteção trabalhista.\n\nDisponível em: www.ipea.gov.br. Acesso em: 22 abr. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 2º A Política Nacional de Cultura Viva tem como objetivo reconhecer, apoiar e fortalecer iniciativas culturais oriundas da sociedade civil, garantindo o acesso de artistas e coletivos a recursos públicos por meio de editais, prêmios e fomento continuado.\n\nBRASIL. Lei nº 13.018, de 22 de julho de 2014 (fragmento/adaptado)."},
-    {rotulo:"Texto 3",conteudo:"“Um país que não investe em cultura investe em esquecimento.” A frase, atribuída a gestores culturais brasileiros, ilustra um debate recorrente: embora a produção criativa nacional seja reconhecida internacionalmente, os artistas e produtores que a sustentam ainda enfrentam informalidade, instabilidade de renda e pouco reconhecimento como categoria profissional formal."}
+    {rotulo:"Texto 1", conteudo:"A cultura empregava 5,9 milhões de brasileiros em 2024, 5,8% de todos os trabalhadores e o maior número desde 2014. O setor acrescentou R$ 387,9 bilhões à economia, perto de 3% do Produto Interno Bruto.", fonte:"IBGE, Sistema de Informações e Indicadores Culturais (resumo)", url:"https://agenciagov.ebc.com.br/noticias/202603/cultura-5-9-milhoes-trabalhadores-r-387-9-bilhoes-economia-ibge"},
+    {rotulo:"Texto 2", conteudo:"Art. 215. O Estado garantirá a todos o pleno exercício dos direitos culturais e acesso às fontes da cultura nacional, e apoiará e incentivará a valorização e a difusão das manifestações culturais.", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"Quem trabalha com cultura estuda mais, mas tem menos proteção. No setor, 30,1% dos trabalhadores têm ensino superior, contra 23,4% no conjunto das ocupações. Mesmo assim, a informalidade é maior: 44,6%, diante de 40,6% na média do país. Quatro em cada dez trabalham por conta própria.", fonte:"IBGE, Sistema de Informações e Indicadores Culturais, 2024 (resumo)", url:"https://www.abcdoabc.com.br/empregos-no-setor-cultural/"}
   ],
   dicas:{
     intro:{
@@ -7017,12 +7017,12 @@ const TEMAS = [
       evitar:"Evite abrir com 'a arte sempre esteve presente na história da humanidade' — é vago e não conecta com o recorte específico do trabalho artístico brasileiro."
     },
     dev1:{
-      dica:"📌 1º argumento: aborde a informalidade e a ausência de proteção social do trabalhador criativo, sustentando com o percentual do Texto 1.",
+      dica:"📌 1º argumento: aborde a informalidade e a ausência de proteção social do trabalhador criativo, sustentando com o percentual do Texto 3.",
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'Um primeiro fator que evidencia esse cenário é'",
       evitar:"Não trate 'artista' como sinônimo apenas de músico ou ator famoso — a informalidade atinge sobretudo artesãos, produtores e profissionais menos visíveis; generalizar para o estrelato desvirtua o argumento."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — mostre que, mesmo havendo política pública de fomento (Texto 2), o acesso a editais e recursos ainda é concentrado em grandes centros urbanos, deixando regiões periféricas e do interior sem alcance.",
+      dica:"📌 2º argumento: mude de ângulo — mostre que, mesmo sendo dever do Estado apoiar a cultura (Texto 2), o acesso a editais e recursos ainda é concentrado em grandes centros urbanos, deixando regiões periféricas e do interior sem alcance.",
       conectivo:"'Ademais,' / 'Paralelamente,' / 'Não obstante a existência de marcos legais,'",
       evitar:"Evite repetir o argumento da informalidade — este parágrafo deve tratar da desigualdade de acesso às políticas de fomento, um problema institucional/geográfico, não trabalhista."
     },
@@ -7065,26 +7065,26 @@ const TEMAS = [
   }
 },
 {
-  id:"esporte", emoji:"", cor:"#C2410C",
+  rev:1, id:"esporte", emoji:"", cor:"#C2410C",
   titulo:"O papel do esporte como ferramenta de inclusão social no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Levantamento do Ministério do Esporte em parceria com institutos de pesquisa social aponta que jovens de 12 a 17 anos participantes de projetos esportivos comunitários têm taxa de evasão escolar até 40% menor do que a média de seus territórios. Ainda assim, menos de 15% dos municípios brasileiros oferecem programas esportivos gratuitos e continuados voltados a crianças e adolescentes em situação de vulnerabilidade.\n\nDisponível em: www.gov.br/esporte. Acesso em: 18 jun. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 217 É dever do Estado fomentar práticas desportivas formais e não formais, como direito de cada um, observados a destinação de recursos públicos e o tratamento diferenciado para o desporto profissional e o não profissional.\n\nBRASIL. Constituição da República Federativa do Brasil, 1988 (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"“O esporte tem o poder de mudar o mundo. Tem o poder de inspirar. Tem o poder de unir as pessoas de uma forma que pouca coisa mais consegue.” A frase, atribuída ao ex-presidente sul-africano Nelson Mandela, é frequentemente citada para ilustrar o potencial do esporte como instrumento de transformação social, sobretudo em contextos de desigualdade e vulnerabilidade juvenil."}
+    {rotulo:"Texto 1", conteudo:"Em 2024, 36,6% das escolas brasileiras com turmas de 6º a 9º ano não tinham quadra de esportes. Elas atendiam 19% dos alunos dessa etapa. Quadra coberta, que permite aula com sol forte ou chuva, existia em apenas metade das escolas (50,6%).", fonte:"Revista Movimento, UFRGS, com dados do Censo Escolar 2007-2024 (resumo)", url:"https://seer.ufrgs.br/index.php/Movimento/article/download/149684/100066/715763"},
+    {rotulo:"Texto 2", conteudo:"Art. 217. É dever do Estado fomentar práticas desportivas formais e não-formais, como direito de cada um, observados: [...] II - a destinação de recursos públicos para a promoção prioritária do desporto educacional e, em casos específicos, para a do desporto de alto rendimento.", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"O apoio público aparece nos resultados do esporte paralímpico. Dos 279 atletas brasileiros nas Paralimpíadas de Paris, em 2024, 274 recebiam o Bolsa Atleta, programa do governo federal. O país terminou em quinto lugar, com 89 medalhas, 25 delas de ouro, seu recorde.", fonte:"Agência Gov, fevereiro de 2026 (resumo)", url:"https://agenciagov.ebc.com.br/noticias/202602/brasil-tem-maior-rede-de-infraestrutura-esportiva-da-historia-em-construcao-afirma-andre-fufuca"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize com o dado de redução da evasão escolar do Texto 1 → apresente o paradoxo entre o potencial comprovado do esporte como ferramenta social e a baixa oferta de programas públicos → feche com uma tese sobre o que falta para o esporte cumprir esse papel no Brasil.",
+      dica:"📌 Contextualize com o dado do Texto 1 sobre escolas sem quadra → apresente o paradoxo entre o sucesso do Brasil no esporte de alto rendimento (Texto 3) e a falta de quadras nas escolas (Texto 1) → feche com uma tese sobre o que falta para o esporte cumprir esse papel no Brasil.",
       conectivo:"Abra com algo como: 'Para além da competição, o esporte carrega um potencial transformador...' ou 'Nas periferias brasileiras, o esporte frequentemente...'",
       evitar:"Evite abrir citando apenas grandes eventos esportivos (Copa, Olimpíadas) de forma genérica — o tema pede foco em inclusão social de base, não em espetáculo esportivo."
     },
     dev1:{
-      dica:"📌 1º argumento: mostre como o esporte comunitário atua como fator de proteção social — afastando jovens da criminalidade e da evasão escolar —, sustentando com o dado do Texto 1.",
+      dica:"📌 1º argumento: mostre como o esporte comunitário atua como fator de proteção social — criando vínculos, rotina e inclusão, como a das pessoas com deficiência —, usando o Texto 3.",
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'É nesse contexto que se evidencia'",
       evitar:"Não reduza o argumento a 'esporte tira jovem da rua' de forma clichê e vaga — explique o mecanismo (disciplina, pertencimento, rotina, rede de apoio) que sustenta esse efeito."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — mostre que, apesar do dever constitucional do Estado (Texto 2), a infraestrutura esportiva pública é escassa e mal distribuída, concentrando-se em bairros de maior renda.",
+      dica:"📌 2º argumento: mude de ângulo — mostre que, apesar do dever constitucional do Estado (Texto 2), a infraestrutura esportiva ainda é escassa nas escolas (Texto 1).",
       conectivo:"'Ademais,' / 'Paralelamente,' / 'Não obstante a garantia constitucional,'",
       evitar:"Evite repetir o argumento da evasão escolar — este parágrafo deve tratar da desigualdade de acesso à infraestrutura esportiva, um problema institucional/geográfico distinto."
     },
@@ -7220,26 +7220,26 @@ const TEMAS = [
   }
 },
 {
-  id:"solidao", emoji:"", cor:"#581C87",
+  rev:1, id:"solidao", emoji:"", cor:"#581C87",
   titulo:"Solidão e isolamento social entre idosos no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Cerca de um em cada quatro idosos brasileiros vive sozinho, segundo dados da Pesquisa Nacional por Amostra de Domicílios Contínua, do IBGE, e esse número tende a crescer com o envelhecimento populacional acelerado do país. Estudos da área de saúde associam o isolamento social prolongado ao aumento do risco de depressão, declínio cognitivo e agravamento de doenças crônicas na terceira idade.\n\nDisponível em: www.ibge.gov.br. Acesso em: 20 nov. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 3º É obrigação da família, da comunidade, da sociedade e do Poder Público assegurar ao idoso, com absoluta prioridade, a efetivação do direito à vida, à saúde, à alimentação, à cultura, ao esporte, ao lazer, ao respeito e à convivência familiar e comunitária.\n\nBRASIL. Lei nº 10.741, de 1º de outubro de 2003 – Estatuto do Idoso (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"“Envelhecer não deveria significar desaparecer do convívio social.” A frase, recorrente entre gerontologistas brasileiros, chama atenção para um fenômeno silencioso: famílias cada vez menores e mais dispersas geograficamente, aliadas à falta de espaços comunitários voltados a idosos, aprofundam o isolamento numa fase da vida em que o convívio social é essencial para a saúde mental."}
+    {rotulo:"Texto 1", conteudo:"Um em cada cinco domicílios brasileiros tinha um só morador em 2025. Em 41,2% deles, essa pessoa tinha 60 anos ou mais, embora os idosos sejam 16,6% da população. Entre as mulheres que moram sozinhas, mais da metade já passou dessa idade.", fonte:"IBGE, PNAD Contínua, abril de 2026 (resumo)", url:"https://jornaldebrasilia.com.br/noticias/brasil/populacao-que-mora-sozinha-mais-que-dobra-no-brasil-desde-2012/"},
+    {rotulo:"Texto 2", conteudo:"Art. 230. A família, a sociedade e o Estado têm o dever de amparar as pessoas idosas, assegurando sua participação na comunidade, defendendo sua dignidade e bem-estar e garantindo-lhes o direito à vida.", fonte:"Constituição Federal de 1988", url:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"},
+    {rotulo:"Texto 3", conteudo:"Morar sozinho não é o mesmo que sentir solidão. Para a Organização Mundial da Saúde, solidão é o sofrimento de quem gostaria de ter mais vínculos do que tem; isolamento é a falta concreta de contato com outras pessoas. O isolamento pode atingir até uma em cada três pessoas idosas no mundo.", fonte:"Organização Mundial da Saúde, Comissão sobre Conexão Social, 2025 (resumo)", url:"https://www.paho.org/pt/noticias/30-6-2025-conexao-social-e-associada-melhoria-da-saude-e-reducao-do-risco-morte-prematura"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize com o dado de isolamento do Texto 1 → apresente o paradoxo entre o direito à convivência garantido pelo Estatuto do Idoso (Texto 2) e a solidão crescente enfrentada por essa população → feche com uma tese sobre o que precisa mudar para enfrentar esse isolamento.",
+      dica:"📌 Contextualize com o dado de isolamento do Texto 1 → apresente o paradoxo entre o direito à convivência garantido pela Constituição (Texto 2) e a solidão crescente enfrentada por essa população → feche com uma tese sobre o que precisa mudar para enfrentar esse isolamento.",
       conectivo:"Abra com algo como: 'Com o envelhecimento acelerado da população brasileira,...' ou 'Por trás do aumento da expectativa de vida no Brasil, esconde-se...'",
       evitar:"Evite abrir com generalizações como 'os idosos merecem respeito' sem conectar imediatamente ao recorte específico de solidão e isolamento social."
     },
     dev1:{
-      dica:"📌 1º argumento: mostre a relação entre isolamento social e agravamento de problemas de saúde física e mental na terceira idade, sustentando com o dado do Texto 1.",
+      dica:"📌 1º argumento: mostre a relação entre isolamento social e agravamento de problemas de saúde física e mental na terceira idade, sustentando com o Texto 3.",
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'Um dos efeitos mais preocupantes desse cenário é'",
       evitar:"Não trate a solidão do idoso como problema meramente individual ou de caráter pessoal — o argumento deve situar causas sociais (famílias menores, urbanização, mudança de arranjos domésticos)."
     },
     dev2:{
-      dica:"📌 2º argumento: mude de ângulo — mostre que, apesar do Estatuto do Idoso prever o direito à convivência comunitária (Texto 2), faltam espaços públicos, centros de convivência e programas municipais voltados a essa faixa etária, sobretudo fora dos grandes centros.",
+      dica:"📌 2º argumento: mude de ângulo — mostre que, apesar de a Constituição garantir a participação da pessoa idosa na comunidade (Texto 2), faltam espaços públicos, centros de convivência e programas municipais voltados a essa faixa etária, sobretudo fora dos grandes centros.",
       conectivo:"'Ademais,' / 'Não obstante o amparo legal,' / 'Some-se a isso'",
       evitar:"Evite repetir o argumento sobre saúde mental — este parágrafo deve tratar da ausência de estrutura pública e comunitária, um ângulo institucional distinto."
     },
@@ -7251,21 +7251,21 @@ const TEMAS = [
   }
 },
 {
-  id:"adocao", emoji:"", cor:"#BE123C",
+  rev:1, id:"adocao", emoji:"", cor:"#BE123C",
   titulo:"Desafios da adoção tardia e do direito à convivência familiar no Brasil",
   textos:[
-    {rotulo:"Texto 1",conteudo:"Mais de 30 mil crianças e adolescentes aguardam adoção no Brasil, segundo o Cadastro Nacional de Adoção, do Conselho Nacional de Justiça, mas a maioria dos pretendentes cadastrados busca bebês de até três anos. Como resultado, crianças mais velhas, grupos de irmãos e adolescentes permanecem, em média, anos a mais em instituições de acolhimento à espera de uma família.\n\nDisponível em: www.cnj.jus.br. Acesso em: 8 dez. 2024 (adaptado)."},
-    {rotulo:"Texto 2",conteudo:"Art. 19 É direito da criança e do adolescente ser criado e educado no seio de sua família e, excepcionalmente, em família substituta, assegurada a convivência familiar e comunitária, em ambiente que garanta seu desenvolvimento integral.\n\nBRASIL. Lei nº 8.069, de 13 de julho de 1990 – Estatuto da Criança e do Adolescente (fragmento)."},
-    {rotulo:"Texto 3",conteudo:"“Toda criança tem o direito de crescer sentindo que pertence a alguém.” A frase, recorrente entre especialistas em acolhimento institucional, resume o que está em jogo na adoção tardia: quanto mais tempo uma criança permanece sem vínculo familiar definitivo, maiores os desafios emocionais enfrentados no seu desenvolvimento e na própria adaptação a uma futura família adotiva."}
+    {rotulo:"Texto 1", conteudo:"O Brasil tem mais de 32 mil pretendentes habilitados a adotar e cerca de 6 mil crianças e adolescentes à espera de uma família. A conta não fecha porque os perfis não combinam: a procura se concentra em crianças pequenas, e a maioria dos que esperam já é mais velha.", fonte:"Conselho Nacional de Justiça, maio de 2026 (resumo)", url:"https://portaldeprefeitura.com.br/pernambuco/2026/05/25/pernambuco-lidera-adocoes-no-nordeste-mostra-levantamento-do-cnj.html"},
+    {rotulo:"Texto 2", conteudo:"Art. 19. É direito da criança e do adolescente ser criado e educado no seio de sua família e, excepcionalmente, em família substituta, assegurada a convivência familiar e comunitária, em ambiente que garanta seu desenvolvimento integral.", fonte:"Estatuto da Criança e do Adolescente, Lei nº 8.069/1990", url:"https://www.planalto.gov.br/ccivil_03/leis/l8069.htm"},
+    {rotulo:"Texto 3", conteudo:"Mais velhos, grupos de irmãos e crianças com deficiência esperam mais por uma família. Em novembro de 2026, 2.040 crianças e adolescentes estavam na busca ativa, estratégia que os apresenta a quem já pode adotar; 1.737 tinham mais de 10 anos. Esse trabalho já tornou possíveis 2.130 adoções.", fonte:"Conselho Nacional de Justiça, 2026 (resumo)", url:"https://www.cnj.jus.br/dia-mundial-da-adocao-aplicativo-a-dot-sna-viabilizou-mais-de-300-adocoes-em-seis-meses-de-nacionalizacao/"}
   ],
   dicas:{
     intro:{
-      dica:"📌 Contextualize com o dado de crianças à espera de adoção do Texto 1 → apresente o paradoxo entre o direito à convivência familiar garantido pelo ECA (Texto 2) e a preferência dos adotantes por perfis específicos, que deixa milhares sem família → feche com uma tese sobre o principal obstáculo à adoção tardia, tratada com sensibilidade.",
+      dica:"📌 Contextualize com o dado de crianças à espera de adoção do Texto 1 → apresente o paradoxo entre o direito à convivência familiar garantido pelo ECA (Texto 2) e a preferência dos adotantes por perfis específicos, que deixa cerca de 6 mil crianças e adolescentes à espera → feche com uma tese sobre o principal obstáculo à adoção tardia, tratada com sensibilidade.",
       conectivo:"Abra com algo como: 'Garantido por lei, o direito à convivência familiar ainda...' ou 'Enquanto milhares de crianças aguardam por uma família,...'",
       evitar:"Trate o tema com empatia e sem estigmatizar crianças mais velhas ou grupos de irmãos — evite expressões que sugiram que elas são 'menos desejáveis', e mantenha o foco nas causas estruturais da preferência dos adotantes."
     },
     dev1:{
-      dica:"📌 1º argumento: mostre como a chamada 'cultura do bebê perfeito' — preferência por crianças pequenas, de determinado perfil — prolonga a espera de crianças mais velhas e grupos de irmãos, sustentando com o dado do Texto 1.",
+      dica:"📌 1º argumento: mostre como a chamada 'cultura do bebê perfeito' — preferência por crianças pequenas, de determinado perfil — prolonga a espera de crianças mais velhas e grupos de irmãos, sustentando com os dados dos Textos 1 e 3.",
       conectivo:"'Em primeiro lugar,' / 'Nesse sentido,' / 'Um dos fatores que explicam esse cenário é'",
       evitar:"Não culpabilize individualmente os pretendentes à adoção de forma agressiva — trate a preferência por perfis específicos como resultado de idealizações culturais e falta de preparo, não de má-fé."
     },
