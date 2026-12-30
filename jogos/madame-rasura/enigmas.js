@@ -45,6 +45,7 @@ joaodorio:['O meu esconderijo não tem parede. Quem escreve sobre ele anda a pé
 clara:['Ensinaram modinhas à moça, e não como o mundo tratava moças como ela. O sedutor toca violão e conta com a cor dele para se safar.','Lima Barreto denuncia <b>racismo e machismo</b> no subúrbio carioca.'],
 simoes:['Um velho vaqueano conta causos a um moço. Num deles, um homem perde o dinheiro do patrão, e o que está em jogo é a honra.','O <b>narrador popular</b> fala a língua do pampa: a oralidade é o estilo.'],
 cobranorato:['O herói vence uma cobra, veste a pele dela e entra pela floresta atrás de uma moça.','<b>Antropofagia</b>: mito amazônico, verso livre e fala popular no lugar do modelo europeu.'],
+casimiro:['Um adulto olha para trás e só vê flores. O verso embala como rede, sempre no mesmo passo.','<b>Idealização da infância</b> e redondilha maior: a saudade em ritmo de cantiga, na segunda geração romântica.'],
 saobernardo:['Ele mede tudo pelo que vale, até as pessoas. Escreve o livro para entender o que perdeu.','<b>Reificação</b>: tratar gente como coisa. A narração é a confissão de quem só soube possuir.'],
 engenho:['O neto do coronel vê a casa-grande por dentro e vê também a usina chegar. O mundo que ele chora era bom para poucos.','Decadência dos <b>engenhos</b>: memória, saudade e crítica social no Romance de 30.'],
 capitaes:['Os jornais os chamam de ladrões. O livro os chama pelo nome e os põe num carrossel.','Jorge Amado mostra a <b>infância abandonada</b> e quem a transforma em caso de polícia.'],

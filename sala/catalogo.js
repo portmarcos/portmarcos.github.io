@@ -32,12 +32,28 @@ window.CATALOGO=[
 "Vidas Secas"
 ],
 [
+"/jogos/madame-rasura/?obra=saobernardo",
+"São Bernardo"
+],
+[
+"/jogos/madame-rasura/?obra=veredas",
+"Grande Sertão: Veredas"
+],
+[
 "/jogos/madame-rasura/?obra=despejo",
 "Quarto de Despejo"
 ],
 [
 "/jogos/madame-rasura/?obra=duelo",
 "Gregório de Matos"
+],
+[
+"/jogos/madame-rasura/?obra=azevedo",
+"Álvares de Azevedo"
+],
+[
+"/jogos/madame-rasura/?obra=casimiro",
+"Casimiro de Abreu"
 ],
 [
 "/jogos/madame-rasura/?obra=bilac",
@@ -424,5 +440,9 @@ window.CONVERSA={
 "drummond": "Qual é a pedra no caminho da sua turma?",
 "cecilia": "O que muda devagar demais para a gente perceber?",
 "repente": "Escreva a quinta sextilha do desafio.",
+"saobernardo": "Que parte da vida de Madalena o narrador não consegue nos contar?",
+"veredas": "Riobaldo é responsável pelo que fez, com pacto ou sem pacto?",
+"azevedo": "O que hoje parece “fada” na tela e é “lavadeira” na vida real?",
+"casimiro": "O que a saudade do poeta deixou de fora?",
 "tribunal": "Ache uma falácia em um comentário de rede social e explique o truque."
 };
