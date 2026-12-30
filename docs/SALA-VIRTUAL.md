@@ -3,7 +3,7 @@
 Faça uma vez só, no computador. Leva uns 10 minutos.
 
 ## 1. Atualizar o código da planilha
-1. Abra a planilha que recebe os resultados do portal.
+1. Abra a planilha da Sala, criada em 30/12/2026. Ela só guarda a Sala; quizzes e jogos continuam na planilha antiga.
 2. Clique em **Extensões → Apps Script**.
 3. Copie o código atual para um arquivo de texto. É a sua cópia de segurança.
 4. Apague o que está lá e cole todo o conteúdo de `docs/APPS-SCRIPT.gs`.
@@ -11,7 +11,7 @@ Faça uma vez só, no computador. Leva uns 10 minutos.
 6. Clique em **Implantar → Gerenciar implantações → lápis → Nova versão → Implantar**.
    Se o Google pedir autorização, aceite com a sua conta: o código precisa da planilha e do Drive.
    Se aparecer "O Google não verificou este app", toque em **Avançado** e siga: o app é o seu próprio código.
-   Não use "Nova implantação": o endereço mudaria, e o portal deixaria de enviar resultados.
+   Não use "Nova implantação": o endereço mudaria, e a Sala deixaria de funcionar.
 
 ## 2. Criar a sua senha de professor
 1. Volte à planilha e recarregue a página.
