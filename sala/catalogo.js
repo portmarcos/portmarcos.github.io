@@ -4,12 +4,32 @@ window.CATALOGO=[
 "Madame Rasura: jogar uma obra",
 [
 [
+"/jogos/madame-rasura/?obra=caminha",
+"Carta de Caminha"
+],
+[
 "/jogos/madame-rasura/?obra=fuga",
 "Úrsula"
 ],
 [
+"/jogos/madame-rasura/?obra=iracema",
+"Iracema"
+],
+[
+"/jogos/madame-rasura/?obra=senhora",
+"Senhora"
+],
+[
+"/jogos/madame-rasura/?obra=bras",
+"Memórias Póstumas de Brás Cubas"
+],
+[
 "/jogos/madame-rasura/?obra=alienista",
 "O Alienista"
+],
+[
+"/jogos/madame-rasura/?obra=ateneu",
+"O Ateneu"
 ],
 [
 "/jogos/madame-rasura/?obra=cortico",
@@ -44,6 +64,14 @@ window.CATALOGO=[
 "Sítio do Picapau Amarelo"
 ],
 [
+"/jogos/madame-rasura/?obra=quinze",
+"O Quinze"
+],
+[
+"/jogos/madame-rasura/?obra=capitaes",
+"Capitães da Areia"
+],
+[
 "/jogos/madame-rasura/?obra=vidas",
 "Vidas Secas"
 ],
@@ -60,12 +88,24 @@ window.CATALOGO=[
 "Grande Sertão: Veredas"
 ],
 [
+"/jogos/madame-rasura/?obra=clarice",
+"Laços de Família"
+],
+[
 "/jogos/madame-rasura/?obra=despejo",
 "Quarto de Despejo"
 ],
 [
+"/jogos/madame-rasura/?obra=marilia",
+"Marília de Dirceu"
+],
+[
 "/jogos/madame-rasura/?obra=duelo",
 "Gregório de Matos"
+],
+[
+"/jogos/madame-rasura/?obra=exilio",
+"Canção do Exílio"
 ],
 [
 "/jogos/madame-rasura/?obra=azevedo",
@@ -74,6 +114,10 @@ window.CATALOGO=[
 [
 "/jogos/madame-rasura/?obra=casimiro",
 "Casimiro de Abreu"
+],
+[
+"/jogos/madame-rasura/?obra=navio",
+"O Navio Negreiro"
 ],
 [
 "/jogos/madame-rasura/?obra=bilac",
@@ -98,6 +142,10 @@ window.CATALOGO=[
 [
 "/jogos/madame-rasura/?obra=cecilia",
 "Cecília Meireles"
+],
+[
+"/jogos/madame-rasura/?obra=severina",
+"Morte e Vida Severina"
 ],
 [
 "/jogos/madame-rasura/?obra=repente",
@@ -464,6 +512,18 @@ window.CONVERSA={
 "drummond": "Qual é a pedra no caminho da sua turma?",
 "cecilia": "O que muda devagar demais para a gente perceber?",
 "repente": "Escreva a quinta sextilha do desafio.",
+"iracema": "Que indígena aparece nos livros e qual aparece nas notícias de hoje?",
+"senhora": "O que, hoje, faz um relacionamento parecer negócio?",
+"bras": "Que frase de rede social Brás Cubas escreveria?",
+"ateneu": "O que uma escola diz de si e o que o aluno vive nela?",
+"quinze": "Quem deixou só três?",
+"capitaes": "Como a escolha de uma palavra muda quem parece culpado?",
+"clarice": "Que cena comum já fez você parar?",
+"caminha": "Como seria a mesma carta escrita da praia?",
+"marilia": "Que fantasia as pessoas vestem hoje para parecer simples?",
+"exilio": "O que a sua Canção do Exílio teria no lugar do sabiá?",
+"navio": "Quem fala no poema e quem não fala?",
+"severina": "Que adjetivo o nome da sua cidade daria?",
 "canaa": "Que discurso de hoje parece ciência e é preconceito?",
 "policarpo": "É possível amar o país e criticá-lo ao mesmo tempo?",
 "urupes": "Que rótulo a sua comunidade recebe de quem olha de longe?",
