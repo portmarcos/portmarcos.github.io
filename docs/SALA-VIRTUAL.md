@@ -19,6 +19,13 @@ Faça uma vez só, no computador. Leva uns 10 minutos.
 3. O Google pede autorização na primeira vez. Aceite com a sua conta e repita o passo 2.
 4. Escolha uma senha com 8 caracteres ou mais. Não use a senha do seu e-mail.
 
+### Avisos no celular
+Faça nesta ordem, para a Sala não parar no meio do caminho:
+1. Cole o código novo no Apps Script e salve. **Ainda não implante.**
+2. Recarregue a planilha e clique em **Sala virtual → Ligar avisos no celular**. Aceite a autorização (a novidade é "conectar-se a um serviço externo", que é o envio do aviso) e clique de novo no menu, até aparecer "Avisos ligados!".
+3. Volte ao Apps Script: **Implantar → Gerenciar implantações → lápis → Nova versão → Implantar**.
+4. Cada aluno abre a Sala e toca em **Ligar avisos**. No iPhone, primeiro ele adiciona a Sala à Tela de Início.
+
 ## 3. Criar a turma
 1. Abra https://portmarcos.github.io/sala/professor.html e entre com a senha.
 2. Em **Turmas**, crie a turma e toque em **Convidar a turma**.
@@ -46,10 +53,11 @@ Faça uma vez só, no computador. Leva uns 10 minutos.
 - **Fotos e arquivos:** marque "Pedir foto ou arquivo" ao criar a atividade. Eles vão para a pasta "Sala Virtual" do seu Drive, separados por turma e atividade, e abrem na tela de correção.
 - **Atividades:** veja quem entregou, corrija, dê nota ou devolva para refazer.
 - **Esqueceu o PIN:** Turmas → Alunos → **Zerar PIN**.
-- Tudo fica em cinco abas da planilha que começam com "Sala". Não mude os títulos das colunas.
+- **Avisos:** saem sozinhos quando você envia atividade, corrige, devolve ou lança nota. Dentro da atividade, há **Lembrar no celular quem falta entregar** (uma vez a cada 3 horas).
+- Tudo fica nas abas da planilha que começam com "Sala". Não mude os títulos das colunas.
 
 ## Limites
-- Não há aviso automático no celular. Avise no grupo quando enviar algo.
+- O aviso só chega a quem tocou em Ligar avisos, e a economia de bateria pode atrasá-lo. Mantenha o recado no grupo.
 - Até 5 arquivos por atividade, com 8 MB cada um: foto, PDF, Word, PowerPoint, Excel ou texto. Vídeo, só por link.
 - Os arquivos ocupam o espaço do seu Drive. No fim do ano, apague a pasta da turma.
 - O resultado do jogo só aparece se ele for feito no mesmo aparelho em que o aluno entrega.
