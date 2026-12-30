@@ -58,3 +58,6 @@ summary{cursor:pointer;min-height:36px;font-weight:700}.lk{color:var(--verde);fo
 .cart{text-align:center}.cart h2{font-size:2rem}.cart .gde{font-size:1.4rem;font-weight:700;margin-top:6px}.cart svg{width:min(100%,380px);height:auto;display:block;margin:8px auto}.cart ol{text-align:left;max-width:380px;margin:0 auto 14px;font-size:1.15rem}.cart .cod{font-size:2.4rem;margin-top:10px}
 @media print{body{background:#fff;padding:0}.topo,.abas,.te,.nimp,#av{display:none!important}main{padding:0;max-width:none}.folha{border:0;padding:0;break-after:page;break-inside:avoid}.folha:last-child{break-after:auto}.cart svg{width:11cm}}
 @page{margin:1.6cm}
+.tema{font:800 1.25rem/1.25 Alegreya,Georgia,serif}.pq details{margin:10px 0}.mot{font-size:1rem}.reda{min-height:52vh!important;line-height:1.6!important}.texto{line-height:1.65;background:#fff;border:1px solid var(--linha)}.che{padding-left:20px;margin:6px 0 10px}.che li{margin:6px 0}
+.comp{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;border-top:1px solid var(--linha);padding:10px 0}.comp label{margin:0}.comp small{display:block}.comp select{margin:0}
+#av{pointer-events:none}main{padding-bottom:120px}@media print{main{padding:0!important}}

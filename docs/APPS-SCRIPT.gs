@@ -1,5 +1,5 @@
 /**
- * RECEPTOR DE RESULTADOS v8 (Sala com arquivos, notas em papel e períodos) — Portal do Professor Marcos Cruz
+ * RECEPTOR DE RESULTADOS v9 (Sala com arquivos, notas, redação e edição) — Portal do Professor Marcos Cruz
  * Cole na sua planilha (Extensões → Apps Script), salve e
  * reimplante: Implantar → Gerenciar implantações → ✏️ → Nova versão.
  * Depois, na planilha: menu "Sala virtual" → "Criar minha senha de professor".
@@ -60,7 +60,7 @@ function doPost(e) {
 
 /** Teste no navegador: abrir a URL deve mostrar a mensagem abaixo. */
 function doGet(e) {
-  if (e && e.parameter && e.parameter.sala) return salaJson_({ ok: true, sala: 8 });
+  if (e && e.parameter && e.parameter.sala) return salaJson_({ ok: true, sala: 9 });
   return ContentService.createTextOutput("✅ Receptor funcionando! Pode fechar esta página.");
 }
 
@@ -365,7 +365,7 @@ const SALA_ALUNO = {
         return {
           id: x.id, titulo: x.titulo, instrucoes: x.instrucoes, link: x.link, prazo: x.prazo, criada: x.criada, valor: x.valor, papel: x.papel === "sim", periodo: x.periodo, aberta: aberta, arquivo: x.arquivo === "sim",
           arquivos: arq.filter(y => y.atividade === x.id).map(y => ({ id: y.id, nome: y.nome })),
-          perguntas: feita ? salaPerguntas_(x) : aberta ? salaPerguntas_(x).map(p => ({ t: p.t, o: p.o })) : [],
+          perguntas: feita ? salaPerguntas_(x) : aberta ? salaPerguntas_(x).map(p => ({ t: p.t, o: p.o, r: p.r, m: p.m })) : [],
           entrega: e ? { mao: !e.respostas, situacao: e.situacao, data: e.data, atrasada: e.atrasada === "sim", respostas: salaJsonDe_(e.respostas, []), acertos: e.acertos, total: e.total, resultado: salaJsonDe_(e.resultado, null), nota: e.nota, comentario: e.comentario } : null
         };
       })
@@ -381,7 +381,7 @@ const SALA_ALUNO = {
     const ps = salaPerguntas_(at), rs = ps.map((p, i) => {
       const r = (d.respostas || [])[i];
       if (p.o) { const n = Number(r); return r !== null && r !== "" && r !== undefined && n >= 0 && n < p.o.length ? n : null; }
-      return String(r || "").trim().slice(0, 4000);
+      return String(r || "").trim().slice(0, p.r ? 12000 : 4000);
     });
     if (rs.some(r => r === null || r === "")) throw salaErro_("Responda a todas as perguntas antes de entregar.");
     if (at.arquivo === "sim" && !salaArquivosDe_(at.id, a.id).length) throw salaErro_("Falta anexar a foto ou o arquivo.");
@@ -404,6 +404,33 @@ const SALA_ALUNO = {
     return {};
   }
 };
+
+/* confere os campos de uma atividade nova ou mudada */
+function salaValida_(x) {
+  const titulo = String(x.titulo || "").trim(), link = x.papel ? "" : String(x.link || "").trim();
+  if (!titulo) throw salaErro_("Dê um título à atividade.");
+  if (link && !/^(https:\/\/|\/(?!\/))/.test(link)) throw salaErro_("O link precisa começar com https://");
+  if (x.prazo && !/^\d{4}-\d\d-\d\d$/.test(x.prazo)) throw salaErro_("Prazo inválido.");
+  const valor = String(x.valor || "").trim();
+  if (valor && !(salaNumero_(valor) > 0)) throw salaErro_("Escreva o valor em números, como 5 ou 2,5.");
+  if (x.periodo && SALA_PERIODOS.indexOf(x.periodo) < 0) throw salaErro_("Período inválido.");
+  const ps = (x.papel ? [] : x.perguntas || []).map(p => {
+    const q = { t: String(p.t || "").trim() };
+    if (!q.t) throw salaErro_(p.r ? "Escreva o tema da redação." : "Há uma pergunta sem texto.");
+    if (p.r) { q.r = 1; q.m = String(p.m || "").trim().slice(0, 15000); }
+    else if (p.o) {
+      q.o = p.o.map(o => String(o || "").trim()); q.c = Number(p.c);
+      if (q.o.length < 2 || q.o.some(o => !o)) throw salaErro_("Preencha todas as alternativas.");
+      if (!(q.c >= 0 && q.c < q.o.length)) throw salaErro_("Marque a alternativa certa de cada questão.");
+    }
+    return q;
+  });
+  if (!x.papel && !link && !ps.length && !x.arquivo) throw salaErro_("Escolha uma atividade do portal, escreva uma pergunta ou peça um arquivo.");
+  if (ps.some(p => p.r) && !valor) throw salaErro_("Diga quantos pontos a redação vale.");
+  const perguntas = JSON.stringify(ps);
+  if (perguntas.length > 40000) throw salaErro_("A atividade ficou longa demais. Divida em duas.");
+  return { titulo: titulo.slice(0, 120), instrucoes: String(x.instrucoes || "").trim().slice(0, 4000), link: link, perguntas: perguntas, prazo: x.prazo || "", valor: valor, periodo: x.periodo || "", papel: x.papel ? "sim" : "não", arquivo: x.arquivo && !x.papel ? "sim" : "não" };
+}
 
 const SALA_PROF = {
   painel() {
@@ -437,48 +464,47 @@ const SALA_PROF = {
     t.aberta = d.aberta ? "sim" : "não"; salaGrava_("Sala Turmas", t); return {};
   },
   salvarAtividade(d) {
-    const x = d.atividade || {}, titulo = String(x.titulo || "").trim(), link = String(x.link || "").trim();
-    if (!titulo) throw salaErro_("Dê um título à atividade.");
-    if (link && !/^(https:\/\/|\/(?!\/))/.test(link)) throw salaErro_("O link precisa começar com https://");
-    if (x.prazo && !/^\d{4}-\d\d-\d\d$/.test(x.prazo)) throw salaErro_("Prazo inválido.");
-    const valor = String(x.valor || "").trim();
-    if (valor && !(salaNumero_(valor) > 0)) throw salaErro_("Escreva o valor em números, como 5 ou 2,5.");
-    if (x.periodo && SALA_PERIODOS.indexOf(x.periodo) < 0) throw salaErro_("Período inválido.");
-    const ps = (x.papel ? [] : x.perguntas || []).map(p => {
-      const q = { t: String(p.t || "").trim() };
-      if (!q.t) throw salaErro_("Há uma pergunta sem texto.");
-      if (p.o) {
-        q.o = p.o.map(o => String(o || "").trim()); q.c = Number(p.c);
-        if (q.o.length < 2 || q.o.some(o => !o)) throw salaErro_("Preencha todas as alternativas.");
-        if (!(q.c >= 0 && q.c < q.o.length)) throw salaErro_("Marque a alternativa certa de cada questão.");
-      }
-      return q;
-    });
-    if (!x.papel && !link && !ps.length && !x.arquivo) throw salaErro_("Escolha uma atividade do portal, escreva uma pergunta ou peça um arquivo.");
-    const perguntas = JSON.stringify(ps);
-    if (perguntas.length > 40000) throw salaErro_("A atividade ficou longa demais. Divida em duas.");
+    const a = salaValida_(d.atividade || {});
     const turmas = salaLista_("Sala Turmas").map(t => t.codigo), alvo = (d.turmas || []).filter(t => turmas.indexOf(t) >= 0);
     if (!alvo.length) throw salaErro_("Escolha a turma.");
-    alvo.forEach(t => salaGrava_("Sala Atividades", { id: "t" + Utilities.getUuid(), turma: t, titulo: titulo.slice(0, 120), instrucoes: String(x.instrucoes || "").trim().slice(0, 4000), link: x.papel ? "" : link, perguntas: perguntas, prazo: x.prazo || "", situacao: "aberta", criada: salaAgora_(), arquivo: x.arquivo && !x.papel ? "sim" : "não", valor: valor, papel: x.papel ? "sim" : "não", periodo: x.periodo || "" }));
+    alvo.forEach(t => salaGrava_("Sala Atividades", Object.assign({ id: "t" + Utilities.getUuid(), turma: t, situacao: "aberta", criada: salaAgora_() }, a)));
+    return {};
+  },
+  /* muda uma atividade já enviada; depois da primeira entrega, a estrutura das perguntas não muda */
+  editar(d) {
+    const a = salaLista_("Sala Atividades").find(x => x.id === d.id);
+    if (!a) throw salaErro_("Atividade não encontrada.");
+    const n = salaValida_(d.atividade || {}), en = salaLista_("Sala Entregas").filter(e => e.atividade === a.id), feitas = en.filter(e => e.respostas);
+    if (en.length && n.papel !== a.papel) throw salaErro_("Já há notas ou entregas. Não dá para trocar o tipo da atividade.");
+    const antes = salaPerguntas_(a), ps = salaJsonDe_(n.perguntas, []);
+    if (feitas.length) {
+      const forma = l => JSON.stringify(l.map(p => [p.o ? p.o.length : 0, p.r ? 1 : 0]));
+      if (forma(antes) !== forma(ps) || n.link !== a.link || n.arquivo !== (a.arquivo || "não")) throw salaErro_("Alguém já entregou. Você pode corrigir textos, gabarito, prazo e valor, mas não acrescentar nem tirar partes.");
+    }
+    const v = salaNumero_(n.valor);
+    if (v !== null && en.some(e => salaNumero_(e.nota) > v)) throw salaErro_("Já existe nota maior que " + n.valor + " nesta atividade.");
+    Object.assign(a, n);
+    salaGrava_("Sala Atividades", a);
+    /* título e gabarito novos valem também para quem já entregou */
+    en.forEach(e => {
+      const rs = salaJsonDe_(e.respostas, []), ac = ps.some(p => p.o) && e.respostas ? String(ps.filter((p, i) => p.o && rs[i] === p.c).length) : e.acertos;
+      if (e.titulo !== a.titulo || e.acertos !== ac) { e.titulo = a.titulo; e.acertos = ac; salaGrava_("Sala Entregas", e); }
+    });
+    try { salaAbaNotas_(a.turma); } catch (x) {}
+    return {};
+  },
+  apagar(d) {
+    const a = salaLista_("Sala Atividades").find(x => x.id === d.id);
+    if (!a) throw salaErro_("Atividade não encontrada.");
+    if (salaLista_("Sala Entregas").concat(salaLista_("Sala Arquivos")).some(e => e.atividade === a.id)) throw salaErro_("Já há entregas, arquivos ou notas. Use Encerrar atividade.");
+    salaAba_("Sala Atividades").deleteRow(a._linha);
+    try { salaAbaNotas_(a.turma); } catch (x) {}
     return {};
   },
   situacao(d) {
     const a = salaLista_("Sala Atividades").find(x => x.id === d.id);
     if (!a) throw salaErro_("Atividade não encontrada.");
     a.situacao = d.aberta ? "aberta" : "encerrada"; salaGrava_("Sala Atividades", a); return {};
-  },
-  /* corrige prazo, valor e período de uma atividade já enviada */
-  ajustar(d) {
-    const a = salaLista_("Sala Atividades").find(x => x.id === d.id), valor = String(d.valor || "").trim();
-    if (!a) throw salaErro_("Atividade não encontrada.");
-    if (d.prazo && !/^\d{4}-\d\d-\d\d$/.test(d.prazo)) throw salaErro_("Prazo inválido.");
-    if (valor && !(salaNumero_(valor) > 0)) throw salaErro_("Escreva o valor em números, como 5 ou 2,5.");
-    if (d.periodo && SALA_PERIODOS.indexOf(d.periodo) < 0) throw salaErro_("Período inválido.");
-    if (valor && salaLista_("Sala Entregas").some(e => e.atividade === a.id && salaNumero_(e.nota) > salaNumero_(valor))) throw salaErro_("Já existe nota maior que " + valor + " nesta atividade.");
-    a.prazo = d.prazo || ""; a.valor = valor; a.periodo = d.periodo || "";
-    salaGrava_("Sala Atividades", a);
-    try { salaAbaNotas_(a.turma); } catch (x) {}
-    return {};
   },
   /* notas da turma de uma vez: prova em papel, seminário, caderno visto em sala */
   lancar(d) {

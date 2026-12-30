@@ -21,4 +21,5 @@ const prazo=d=>{if(!d)return '<span class="eti">Sem prazo</span>';const n=Math.r
 if(TESTE){document.documentElement.dataset.teste=1;addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.className='te';const pf=/professor/.test(location.pathname);d.innerHTML='Modo de teste, sem planilha. <a href="'+(pf?'index.html?teste=1&turma=TESTE':'professor.html?teste=1')+'" style="color:inherit">Ver como '+(pf?'aluno':'professor')+'</a>';document.body.prepend(d)})}
 /* manda um texto pelo app que a pessoa escolher (WhatsApp, por exemplo) ou copia */
 const manda=async(tx,ok='Mensagem copiada. Cole no grupo da turma.')=>{try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);aviso(ok)}}catch(e){if(e.name!=='AbortError'){const d=document.createElement('div');d.className='resp';d.textContent=tx;$('#app').prepend(d);scrollTo(0,0);aviso('Copie a mensagem no alto da página.')}}};
-return{manda,PERIODOS,num,br,TESTE,$,$$,esc,guarda,aviso,pede,espera,hoje,dia,quando,prazo}})();
+const palavras=t=>(String(t).match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu)||[]).length,paragrafos=t=>String(t).split(/\n+/).filter(x=>x.trim()).length;
+return{palavras,paragrafos,manda,PERIODOS,num,br,TESTE,$,$$,esc,guarda,aviso,pede,espera,hoje,dia,quando,prazo}})();
