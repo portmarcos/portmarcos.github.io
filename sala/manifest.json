@@ -1,0 +1,18 @@
+{
+  "id": "/sala/",
+  "name": "Sala do Prof. Marcos",
+  "short_name": "Sala Marcos",
+  "description": "Atividades do Prof. Marcos Cruz no celular.",
+  "lang": "pt-BR",
+  "start_url": "/sala/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f5a46",
+  "theme_color": "#1f5a46",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
