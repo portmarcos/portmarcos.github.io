@@ -1091,3 +1091,5 @@ Motor compartilhado `misterios/personagens.js` (`window.Pers`: `init/enter/updat
 
 **Consertos gerais (30/dez/2026)** — as 25 imagens embutidas em base64 no `enem.html` agora são arquivos em `assets/img/questoes/enem/q-<hash>.jpg|png`, com caminho absoluto (`/assets/...`) e os mesmos bytes; a página passou de 2,8 MB para 1 MB. Imagem nova de questão: salvar nessa pasta, não embutir em base64. Sem `loading="lazy"`, para não sair em branco na prova impressa. Em `misterios/caso-originais/index.html`, `LIBERAR_TUDO=false`: cada capítulo abre depois do anterior (`true` só para teste do professor).
 **Planilha da Sala (30/dez/2026)** — a Sala usa uma planilha própria do professor: o endereço é `SALA_URL`, em `sala/sala.js`. Os demais envios do portal seguem em `SHEETS_URL`. Conferir a versão: abrir o endereço com `?sala=1`.
+
+**Sala do aluno no menu (30/dez/2026)** — link `/sala/` no menu de `index.html`, `informatica/`, `portugues/`, `jogos/` e `misterios/`, e o botão do alto da capa virou "Entrar na Sala" (no celular ele é o único item visível do topo). Capa e Informática são hidratadas: o link está também nos chunks `index-*.js` e `informatica-*.js`.
