@@ -104,6 +104,8 @@ window.__r={get C(){return C},SV};
 try{if(!SV.nome&&!TESTE){SV.nome=localStorage.getItem('aluno-nome')||'';SV.turma=SV.turma||localStorage.getItem('aluno-turma')||''}}catch(e){}
 capa();
 /* ?obra=vidas: link direto para uma obra, para mandar aos alunos */
+/* ?estante=enem: abre a biblioteca já na estante de repertórios (cards do portal) */
+if(new URLSearchParams(location.search).get('estante')==='enem'){const e=$('#est .estante'),n=$('.bib nav');e.style.scrollMarginTop=(n?n.offsetHeight:0)+14+'px';e.scrollIntoView()}
 {const q=new URLSearchParams(location.search).get('livro');if(q&&L[q]&&!L[q].jogo)folheia(q)}
 {const q=(new URLSearchParams(location.search).get('obra')||'').replace(/^rep/,'§').split('§')[1];if(q&&(q==='surpresa'||window.EIXOS.some(e=>e[0]===q)))RP.abre(q)}
 const DIR=LISTA.find(o=>o[0]===new URLSearchParams(location.search).get('obra'));if(DIR){const m=modal('<div class="duo"><img src="img/'+CENA[DIR[0]]+'.webp" alt=""><div><h2>'+DIR[1]+'</h2><p>'+DIR[2]+'</p><p><b>'+DIR[3]+'.</b></p><div class="lin"><button class="bt" id="jd">Jogar</button><button class="bt s" id="x">Ver todas as obras</button></div></div></div>');$('#x',m).onclick=()=>modal();$('#jd',m).onclick=()=>{modal();comNome(()=>joga(DIR[0]))}}})();
