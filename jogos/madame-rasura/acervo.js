@@ -1,9 +1,9 @@
 /* Acervo da biblioteca: livros acrescentados ao mapa, fases da terceira leva e as estantes por época.
    Livro novo: entrada em LUG (dados.js ou aqui), GEO, ENIG e na estante certa. Com "jogo", abre a fase; sem "jogo", o aluno folheia. */
 (()=>{const L=window.LUG,G=window.GEO,E=window.ENIG;
-Object.entries({bras:'bras',iracema:'iracema',coimbra:'exilio',castro:'navio',vilarica:'marilia',senhora:'senhora',ateneu:'ateneu',quinze:'quinze',capitaes:'capitaes',severina:'severina',clarice:'clarice',caminha:'caminha'}).forEach(([k,j])=>L[k].jogo=j);
+Object.entries({bras:'bras',iracema:'iracema',coimbra:'exilio',castro:'navio',vilarica:'marilia',senhora:'senhora',ateneu:'ateneu',quinze:'quinze',capitaes:'capitaes',severina:'severina',clarice:'clarice',caminha:'caminha',guarani:'guarani',torto:'torto'}).forEach(([k,j])=>L[k].jogo=j);
 const N={
-vieira:{n:'São Luís do Maranhão, 1654',o:'Sermões, de Padre Antônio Vieira',e:'Barroco',bg:'bg-escadaria',gente:[['missionario','O pregador'],['marinheiro','O marinheiro']],geo:[-45.6,-3.4,1654],
+vieira:{n:'São Luís do Maranhão, 1654',o:'Sermões, de Padre Antônio Vieira',e:'Barroco',bg:'bg-escadaria',jogo:'vieira',gente:[['missionario','O pregador'],['marinheiro','O marinheiro']],geo:[-45.6,-3.4,1654],
  pistas:['Procurava um homem que fez um discurso inteiro para os peixes.','Queria argumentos encaixados como degraus de uma escada.','Falou de um pregador que brigou com os colonos por causa dos indígenas.','Perguntou pelos sermões do Padre Vieira.'],
  calmo:['Falei aos homens, e não ouviram. Os peixes, ao menos, ficam quietos.','Embarco amanhã. Ladra, a bordo, não vi.'],
  eni:['Cansado de falar a quem não ouve, ele prega aos peixes. Cada peixe é um defeito de gente.','<b>Conceptismo</b>: o Barroco do raciocínio, com argumento, exemplo e conclusão. O <i>Sermão de Santo Antônio aos Peixes</i> critica a exploração por meio de alegoria.']},
@@ -31,7 +31,7 @@ gullar:{n:'São Luís, lembrada de Buenos Aires, 1975',o:'Poema Sujo, de Ferreir
  pistas:['Procurava um poema que saiu do país gravado em fita.','Queria ouvir uma cidade inteira guardada na memória de um exilado.','Falou de infância, ditadura e medo de morrer longe.','Perguntou por um poeta maranhense chamado Ferreira Gullar.'],
  calmo:['Escrevo como se fosse o meu último poema.','Aquele menino da quitanda virou poeta, acredita?'],
  eni:['Exilado, com medo de ser preso, ele tenta pôr a vida inteira e a sua cidade em um poema só.','<b>Memória e resistência</b> na ditadura. “Sujo” porque aceita tudo: o corpo, a rua, a política.']},
-estrela:{n:'Rio de Janeiro, 1977',o:'A Hora da Estrela, de Clarice Lispector',e:'Modernismo, 3ª fase',bg:'bg-pensionato',gente:[['datilografa','A datilógrafa alagoana'],['cronista','O narrador']],geo:[-44.6,-23.9,1977],
+estrela:{n:'Rio de Janeiro, 1977',o:'A Hora da Estrela, de Clarice Lispector',e:'Modernismo, 3ª fase',bg:'bg-pensionato',jogo:'estrela',gente:[['datilografa','A datilógrafa alagoana'],['cronista','O narrador']],geo:[-44.6,-23.9,1977],
  pistas:['Procurava uma moça que gosta de ouvir curiosidades no rádio.','Queria ver um narrador com vergonha de contar a história.','Falou de uma datilógrafa alagoana que nem sabe que é infeliz.','Perguntou por Macabéa.'],
  calmo:['Desculpe perguntar… o que quer dizer “cultura”?','Invento essa moça e, às vezes, tenho medo dela.'],
  eni:['Um narrador homem e culto inventa uma moça pobre e não sabe se tem o direito de falar por ela.','<b>Metalinguagem</b> e crítica social: Rodrigo S. M. conta como conta. Macabéa é invisível na cidade grande.']},
