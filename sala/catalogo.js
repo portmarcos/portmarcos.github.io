@@ -92,6 +92,22 @@ window.CATALOGO=[
 "Laços de Família"
 ],
 [
+"/jogos/madame-rasura/?obra=guarani",
+"O Guarani"
+],
+[
+"/jogos/madame-rasura/?obra=vieira",
+"Sermões, de Padre Vieira"
+],
+[
+"/jogos/madame-rasura/?obra=estrela",
+"A Hora da Estrela"
+],
+[
+"/jogos/madame-rasura/?obra=torto",
+"Torto Arado"
+],
+[
 "/jogos/madame-rasura/?obra=despejo",
 "Quarto de Despejo"
 ],
@@ -571,6 +587,10 @@ window.CONVERSA={
 "ateneu": "O que uma escola diz de si e o que o aluno vive nela?",
 "quinze": "Quem deixou só três?",
 "capitaes": "Como a escolha de uma palavra muda quem parece culpado?",
+"guarani": "Que indígena os livros elogiam, e qual eles esquecem?",
+"vieira": "Que peixe de Vieira aparece mais nas notícias de hoje?",
+"estrela": "Quem é invisível na nossa cidade?",
+"torto": "O que muda quando quem viveu conta a história?",
 "clarice": "Que cena comum já fez você parar?",
 "caminha": "Como seria a mesma carta escrita da praia?",
 "marilia": "Que fantasia as pessoas vestem hoje para parecer simples?",
