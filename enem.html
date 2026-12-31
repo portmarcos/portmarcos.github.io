@@ -77,6 +77,16 @@ h1,h2,h3,h4,.num{font-family:'Space Grotesk','Inter',sans-serif}
 .dc-refazer{display:block;margin-top:10px;padding:6px 14px;border-radius:20px;border:2px solid var(--verde);background:transparent;color:var(--verde);font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;font-size:.72rem;cursor:pointer;transition:.2s}
 .dc-refazer:hover{background:var(--vd-c)}
 .dc-desc{font-size:.78rem;color:var(--tx3);margin:4px 0}
+.rep-chama{display:grid;grid-template-columns:200px 1fr;max-width:720px;margin:-28px auto 16px;background:var(--card);border:1px solid var(--borda);border-radius:var(--r);overflow:hidden;color:var(--tx);text-decoration:none;position:relative;box-shadow:var(--shadow2)}
+.rep-chama:hover,.rep-chama:focus-visible{border-color:var(--az)}
+.rep-chama img{width:100%;height:100%;object-fit:cover;display:block}
+.rep-chama span{padding:18px 20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rep-chama b{font-family:'Space Grotesk','Inter',sans-serif;font-size:1.1rem}
+.rep-chama small{font-size:.85rem;color:var(--tx2);line-height:1.45}
+.rep-chama em{font-style:normal;font-weight:700;font-size:.82rem;color:var(--az);margin-top:4px}
+.rep-chama+.dash-cards{margin-top:0}
+@media(max-width:760px){.rep-chama{margin-left:20px;margin-right:20px}}
+@media(max-width:480px){.rep-chama{grid-template-columns:1fr}.rep-chama img{height:120px}}
 .dash-acoes{display:flex;gap:10px;justify-content:center;max-width:760px;margin:0 auto 40px;padding:0 20px;flex-wrap:wrap}
 
 /* ── SEÇÃO HEADER ── */
@@ -562,6 +572,7 @@ body:has(#sc-prova.ativo) > *:not(#sc-prova){display:none!important}
     <h2>Olá, <span id="dashNome">—</span>! <svg class="wave-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V10"/><path d="M10 10V5a1.5 1.5 0 0 1 3 0v5"/><path d="M13 10V6a1.5 1.5 0 0 1 3 0v7"/><path d="M16 9a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-4.243-1.757L4 14.5a1.5 1.5 0 0 1 2.12-2.12L7.5 14"/></svg> <button id="btnEditarId" class="dash-editar-id" onclick="editarIdentidade()" title="Editar nome e turma">✏️</button></h2>
     <p id="dashTurma">—</p>
   </div>
+  <a class="rep-chama" href="/jogos/madame-rasura/?estante=enem"><img src="/assets/img/home/repertorio.webp" alt="" width="640" height="360"><span><b>Repertório para o ENEM</b><small>125 livros, filmes e leis em 11 eixos. Conheça e treine a ligação com o tema da redação.</small><em>Abrir a estante</em></span></a>
   <div class="dash-cards" id="dashCards"></div>
   <div class="dash-acoes">
     <button class="btn btn-pri" onclick="irProgresso()">📊 Meu Desempenho</button>
